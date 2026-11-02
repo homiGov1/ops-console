@@ -1,7 +1,7 @@
 "use client"
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
-import { StarIcon, UserPlusIcon, XCircleIcon } from "lucide-react"
+import { KeyRoundIcon, RefreshCwIcon, StarIcon, UserPlusIcon, XCircleIcon } from "lucide-react"
 import Link from "next/link"
 import { useState } from "react"
 import { toast } from "sonner"
@@ -19,7 +19,10 @@ import { api, call } from "@/lib/api/client"
 import { dateTime, label, money, phone, slot, time } from "@/lib/format"
 
 const ASSIGNABLE = ["searching", "pool_widened", "escalated", "worker_no_show"]
-const CANCELLABLE = ["pending_payment", "searching", "pool_widened", "escalated", "assigned", "en_route"]
+// Ops can also cancel once the worker is at the door, or after a no-show.
+const CANCELLABLE = ["pending_payment", "searching", "pool_widened", "escalated", "assigned", "en_route", "arrived", "worker_no_show"]
+// The door code can be unlocked or replaced until the worker has entered it.
+const CODE_RESETTABLE = ["assigned", "en_route", "arrived"]
 
 function Empty({ children }: { children: React.ReactNode }) {
   return <p className="rounded-lg border border-dashed p-6 text-center text-sm text-muted-foreground">{children}</p>
@@ -29,6 +32,7 @@ export function BookingDetailView({ id }: { id: string }) {
   const qc = useQueryClient()
   const [assignOpen, setAssignOpen] = useState(false)
   const [cancelOpen, setCancelOpen] = useState(false)
+  const [codeAction, setCodeAction] = useState<"unlock" | "reissue" | null>(null)
   const { data, isLoading, error } = useQuery({
     queryKey: ["admin", "booking", id],
     queryFn: () => call(api.GET("/v1/admin/bookings/{id}", { params: { path: { id } } })),
@@ -37,6 +41,15 @@ export function BookingDetailView({ id }: { id: string }) {
     mutationFn: (reason: string) => call(api.POST("/v1/admin/bookings/{id}/cancel", { params: { path: { id } }, body: { reason } })),
     onSuccess: () => {
       toast.success("Booking cancelled; the resident and worker were told")
+      qc.invalidateQueries({ queryKey: ["admin"] })
+    },
+  })
+
+  const resetCode = useMutation({
+    mutationFn: ({ action, note }: { action: "unlock" | "reissue"; note: string }) =>
+      call(api.POST("/v1/admin/bookings/{id}/door-code", { params: { path: { id } }, body: { action, note: note || undefined } })),
+    onSuccess: (_d, { action }) => {
+      toast.success(action === "reissue" ? "New code sent; the resident and worker were told" : "Code unlocked; the worker can try again")
       qc.invalidateQueries({ queryKey: ["admin"] })
     },
   })
@@ -61,6 +74,16 @@ export function BookingDetailView({ id }: { id: string }) {
               <Button onClick={() => setAssignOpen(true)}>
                 <UserPlusIcon /> Assign worker
               </Button>
+            )}
+            {CODE_RESETTABLE.includes(b.status) && !b.codeVerifiedAt && (
+              <>
+                <Button variant={data.codeLocked ? "default" : "outline"} onClick={() => setCodeAction("unlock")}>
+                  <KeyRoundIcon /> Unlock code
+                </Button>
+                <Button variant="outline" onClick={() => setCodeAction("reissue")}>
+                  <RefreshCwIcon /> Send a new code
+                </Button>
+              </>
             )}
             {CANCELLABLE.includes(b.status) && (
               <Button variant="outline" onClick={() => setCancelOpen(true)}>
@@ -247,7 +270,7 @@ export function BookingDetailView({ id }: { id: string }) {
                   ...(b.cancelReason ? ([["Cancel reason", `${b.cancelReason}${b.cancelledByRole ? ` (${label(b.cancelledByRole)})` : ""}`]] as [string, string][]) : []),
                   ...(b.completionNote ? ([["Worker’s note", b.completionNote]] as [string, string][]) : []),
                   ...(b.incompleteReason ? ([["Not finished", `${label(b.incompleteReason)}${b.incompleteNote ? ` — ${b.incompleteNote}` : ""}`]] as [string, string][]) : []),
-                  ["Door code attempts", String(data.codeAttempts)],
+                  ["Door code attempts", `${data.codeAttempts}${data.codeLocked ? " · locked" : ""}`],
                 ]}
               />
             </CardContent>
@@ -297,6 +320,19 @@ export function BookingDetailView({ id }: { id: string }) {
       </div>
 
       <AssignDialog booking={{ id: b.id, ref: b.ref, issue: b.issue }} open={assignOpen} onOpenChange={setAssignOpen} />
+      <ActionDialog
+        open={!!codeAction}
+        onOpenChange={(o) => !o && setCodeAction(null)}
+        title={codeAction === "reissue" ? `Send a new door code for ${b.ref}?` : `Unlock the door code for ${b.ref}?`}
+        description={
+          codeAction === "reissue"
+            ? "The old code stops working. The code holder sees the new code in their app and the worker gets fresh tries."
+            : "The same code keeps working and the worker gets fresh tries. Earlier wrong tries stay on record."
+        }
+        confirmLabel={codeAction === "reissue" ? "Send new code" : "Unlock code"}
+        reason={{ label: "Note (for the audit log)", placeholder: "e.g. Resident read the code out wrong" }}
+        onConfirm={(note) => resetCode.mutateAsync({ action: codeAction ?? "unlock", note })}
+      />
       <ActionDialog
         open={cancelOpen}
         onOpenChange={setCancelOpen}
