@@ -954,6 +954,8 @@ export interface paths {
                                 enRouteAt: string | null;
                                 arrivedAt: string | null;
                                 startedAt: string | null;
+                                /** @description When the worker entered the door code; the job counts as started from here */
+                                codeVerifiedAt: string | null;
                                 completedAt: string | null;
                                 cancelledAt: string | null;
                                 /** @enum {string|null} */
@@ -1184,6 +1186,8 @@ export interface paths {
                                 enRouteAt: string | null;
                                 arrivedAt: string | null;
                                 startedAt: string | null;
+                                /** @description When the worker entered the door code; the job counts as started from here */
+                                codeVerifiedAt: string | null;
                                 completedAt: string | null;
                                 cancelledAt: string | null;
                                 /** @enum {string|null} */
@@ -1257,6 +1261,8 @@ export interface paths {
                                 enRouteAt: string | null;
                                 arrivedAt: string | null;
                                 startedAt: string | null;
+                                /** @description When the worker entered the door code; the job counts as started from here */
+                                codeVerifiedAt: string | null;
                                 completedAt: string | null;
                                 cancelledAt: string | null;
                                 /** @enum {string|null} */
@@ -1370,6 +1376,8 @@ export interface paths {
                             enRouteAt: string | null;
                             arrivedAt: string | null;
                             startedAt: string | null;
+                            /** @description When the worker entered the door code; the job counts as started from here */
+                            codeVerifiedAt: string | null;
                             completedAt: string | null;
                             cancelledAt: string | null;
                             /** @enum {string|null} */
@@ -1377,11 +1385,10 @@ export interface paths {
                             lateCancel: boolean;
                             slaAcceptBy: string | null;
                             slotHoldExpiresAt: string | null;
-                            /** @description Only for the person who reads it out at the door */
+                            /** @description For the code holder and the booker */
                             doorCode: string | null;
                             /** @enum {string|null} */
                             codeHolder: "me" | "resident" | "secretary" | null;
-                            codeVerifiedAt: string | null;
                             /** @description Latest pending offer expiry while searching */
                             offerExpiresAt: string | null;
                             workersNotified: number;
@@ -1594,6 +1601,8 @@ export interface paths {
                             enRouteAt: string | null;
                             arrivedAt: string | null;
                             startedAt: string | null;
+                            /** @description When the worker entered the door code; the job counts as started from here */
+                            codeVerifiedAt: string | null;
                             completedAt: string | null;
                             cancelledAt: string | null;
                             /** @enum {string|null} */
@@ -1601,11 +1610,10 @@ export interface paths {
                             lateCancel: boolean;
                             slaAcceptBy: string | null;
                             slotHoldExpiresAt: string | null;
-                            /** @description Only for the person who reads it out at the door */
+                            /** @description For the code holder and the booker */
                             doorCode: string | null;
                             /** @enum {string|null} */
                             codeHolder: "me" | "resident" | "secretary" | null;
-                            codeVerifiedAt: string | null;
                             /** @description Latest pending offer expiry while searching */
                             offerExpiresAt: string | null;
                             workersNotified: number;
@@ -1836,6 +1844,8 @@ export interface paths {
                             enRouteAt: string | null;
                             arrivedAt: string | null;
                             startedAt: string | null;
+                            /** @description When the worker entered the door code; the job counts as started from here */
+                            codeVerifiedAt: string | null;
                             completedAt: string | null;
                             cancelledAt: string | null;
                             /** @enum {string|null} */
@@ -1843,11 +1853,10 @@ export interface paths {
                             lateCancel: boolean;
                             slaAcceptBy: string | null;
                             slotHoldExpiresAt: string | null;
-                            /** @description Only for the person who reads it out at the door */
+                            /** @description For the code holder and the booker */
                             doorCode: string | null;
                             /** @enum {string|null} */
                             codeHolder: "me" | "resident" | "secretary" | null;
-                            codeVerifiedAt: string | null;
                             /** @description Latest pending offer expiry while searching */
                             offerExpiresAt: string | null;
                             workersNotified: number;
@@ -2068,6 +2077,8 @@ export interface paths {
                             enRouteAt: string | null;
                             arrivedAt: string | null;
                             startedAt: string | null;
+                            /** @description When the worker entered the door code; the job counts as started from here */
+                            codeVerifiedAt: string | null;
                             completedAt: string | null;
                             cancelledAt: string | null;
                             /** @enum {string|null} */
@@ -2075,11 +2086,10 @@ export interface paths {
                             lateCancel: boolean;
                             slaAcceptBy: string | null;
                             slotHoldExpiresAt: string | null;
-                            /** @description Only for the person who reads it out at the door */
+                            /** @description For the code holder and the booker */
                             doorCode: string | null;
                             /** @enum {string|null} */
                             codeHolder: "me" | "resident" | "secretary" | null;
-                            codeVerifiedAt: string | null;
                             /** @description Latest pending offer expiry while searching */
                             offerExpiresAt: string | null;
                             workersNotified: number;
@@ -2302,6 +2312,8 @@ export interface paths {
                             enRouteAt: string | null;
                             arrivedAt: string | null;
                             startedAt: string | null;
+                            /** @description When the worker entered the door code; the job counts as started from here */
+                            codeVerifiedAt: string | null;
                             completedAt: string | null;
                             cancelledAt: string | null;
                             /** @enum {string|null} */
@@ -2309,11 +2321,10 @@ export interface paths {
                             lateCancel: boolean;
                             slaAcceptBy: string | null;
                             slotHoldExpiresAt: string | null;
-                            /** @description Only for the person who reads it out at the door */
+                            /** @description For the code holder and the booker */
                             doorCode: string | null;
                             /** @enum {string|null} */
                             codeHolder: "me" | "resident" | "secretary" | null;
-                            codeVerifiedAt: string | null;
                             /** @description Latest pending offer expiry while searching */
                             offerExpiresAt: string | null;
                             workersNotified: number;
@@ -2529,6 +2540,8 @@ export interface paths {
                             enRouteAt: string | null;
                             arrivedAt: string | null;
                             startedAt: string | null;
+                            /** @description When the worker entered the door code; the job counts as started from here */
+                            codeVerifiedAt: string | null;
                             completedAt: string | null;
                             cancelledAt: string | null;
                             /** @enum {string|null} */
@@ -2536,11 +2549,10 @@ export interface paths {
                             lateCancel: boolean;
                             slaAcceptBy: string | null;
                             slotHoldExpiresAt: string | null;
-                            /** @description Only for the person who reads it out at the door */
+                            /** @description For the code holder and the booker */
                             doorCode: string | null;
                             /** @enum {string|null} */
                             codeHolder: "me" | "resident" | "secretary" | null;
-                            codeVerifiedAt: string | null;
                             /** @description Latest pending offer expiry while searching */
                             offerExpiresAt: string | null;
                             workersNotified: number;
@@ -2768,6 +2780,8 @@ export interface paths {
                             enRouteAt: string | null;
                             arrivedAt: string | null;
                             startedAt: string | null;
+                            /** @description When the worker entered the door code; the job counts as started from here */
+                            codeVerifiedAt: string | null;
                             completedAt: string | null;
                             cancelledAt: string | null;
                             /** @enum {string|null} */
@@ -2775,11 +2789,10 @@ export interface paths {
                             lateCancel: boolean;
                             slaAcceptBy: string | null;
                             slotHoldExpiresAt: string | null;
-                            /** @description Only for the person who reads it out at the door */
+                            /** @description For the code holder and the booker */
                             doorCode: string | null;
                             /** @enum {string|null} */
                             codeHolder: "me" | "resident" | "secretary" | null;
-                            codeVerifiedAt: string | null;
                             /** @description Latest pending offer expiry while searching */
                             offerExpiresAt: string | null;
                             workersNotified: number;
@@ -3001,6 +3014,8 @@ export interface paths {
                             enRouteAt: string | null;
                             arrivedAt: string | null;
                             startedAt: string | null;
+                            /** @description When the worker entered the door code; the job counts as started from here */
+                            codeVerifiedAt: string | null;
                             completedAt: string | null;
                             cancelledAt: string | null;
                             /** @enum {string|null} */
@@ -3008,11 +3023,10 @@ export interface paths {
                             lateCancel: boolean;
                             slaAcceptBy: string | null;
                             slotHoldExpiresAt: string | null;
-                            /** @description Only for the person who reads it out at the door */
+                            /** @description For the code holder and the booker */
                             doorCode: string | null;
                             /** @enum {string|null} */
                             codeHolder: "me" | "resident" | "secretary" | null;
-                            codeVerifiedAt: string | null;
                             /** @description Latest pending offer expiry while searching */
                             offerExpiresAt: string | null;
                             workersNotified: number;
@@ -3235,6 +3249,8 @@ export interface paths {
                             enRouteAt: string | null;
                             arrivedAt: string | null;
                             startedAt: string | null;
+                            /** @description When the worker entered the door code; the job counts as started from here */
+                            codeVerifiedAt: string | null;
                             completedAt: string | null;
                             cancelledAt: string | null;
                             /** @enum {string|null} */
@@ -3242,11 +3258,10 @@ export interface paths {
                             lateCancel: boolean;
                             slaAcceptBy: string | null;
                             slotHoldExpiresAt: string | null;
-                            /** @description Only for the person who reads it out at the door */
+                            /** @description For the code holder and the booker */
                             doorCode: string | null;
                             /** @enum {string|null} */
                             codeHolder: "me" | "resident" | "secretary" | null;
-                            codeVerifiedAt: string | null;
                             /** @description Latest pending offer expiry while searching */
                             offerExpiresAt: string | null;
                             workersNotified: number;
@@ -3472,6 +3487,8 @@ export interface paths {
                             enRouteAt: string | null;
                             arrivedAt: string | null;
                             startedAt: string | null;
+                            /** @description When the worker entered the door code; the job counts as started from here */
+                            codeVerifiedAt: string | null;
                             completedAt: string | null;
                             cancelledAt: string | null;
                             /** @enum {string|null} */
@@ -3479,11 +3496,10 @@ export interface paths {
                             lateCancel: boolean;
                             slaAcceptBy: string | null;
                             slotHoldExpiresAt: string | null;
-                            /** @description Only for the person who reads it out at the door */
+                            /** @description For the code holder and the booker */
                             doorCode: string | null;
                             /** @enum {string|null} */
                             codeHolder: "me" | "resident" | "secretary" | null;
-                            codeVerifiedAt: string | null;
                             /** @description Latest pending offer expiry while searching */
                             offerExpiresAt: string | null;
                             workersNotified: number;
@@ -3699,6 +3715,8 @@ export interface paths {
                             enRouteAt: string | null;
                             arrivedAt: string | null;
                             startedAt: string | null;
+                            /** @description When the worker entered the door code; the job counts as started from here */
+                            codeVerifiedAt: string | null;
                             completedAt: string | null;
                             cancelledAt: string | null;
                             /** @enum {string|null} */
@@ -3706,11 +3724,10 @@ export interface paths {
                             lateCancel: boolean;
                             slaAcceptBy: string | null;
                             slotHoldExpiresAt: string | null;
-                            /** @description Only for the person who reads it out at the door */
+                            /** @description For the code holder and the booker */
                             doorCode: string | null;
                             /** @enum {string|null} */
                             codeHolder: "me" | "resident" | "secretary" | null;
-                            codeVerifiedAt: string | null;
                             /** @description Latest pending offer expiry while searching */
                             offerExpiresAt: string | null;
                             workersNotified: number;
@@ -3942,6 +3959,8 @@ export interface paths {
                                 enRouteAt: string | null;
                                 arrivedAt: string | null;
                                 startedAt: string | null;
+                                /** @description When the worker entered the door code; the job counts as started from here */
+                                codeVerifiedAt: string | null;
                                 completedAt: string | null;
                                 cancelledAt: string | null;
                                 /** @enum {string|null} */
@@ -4880,6 +4899,8 @@ export interface paths {
                                 enRouteAt: string | null;
                                 arrivedAt: string | null;
                                 startedAt: string | null;
+                                /** @description When the worker entered the door code; the job counts as started from here */
+                                codeVerifiedAt: string | null;
                                 completedAt: string | null;
                                 cancelledAt: string | null;
                                 /** @enum {string|null} */
@@ -5273,6 +5294,8 @@ export interface paths {
                             enRouteAt: string | null;
                             arrivedAt: string | null;
                             startedAt: string | null;
+                            /** @description When the worker entered the door code; the job counts as started from here */
+                            codeVerifiedAt: string | null;
                             completedAt: string | null;
                             cancelledAt: string | null;
                             /** @enum {string|null} */
@@ -5280,11 +5303,10 @@ export interface paths {
                             lateCancel: boolean;
                             slaAcceptBy: string | null;
                             slotHoldExpiresAt: string | null;
-                            /** @description Only for the person who reads it out at the door */
+                            /** @description For the code holder and the booker */
                             doorCode: string | null;
                             /** @enum {string|null} */
                             codeHolder: "me" | "resident" | "secretary" | null;
-                            codeVerifiedAt: string | null;
                             /** @description Latest pending offer expiry while searching */
                             offerExpiresAt: string | null;
                             workersNotified: number;
@@ -5512,6 +5534,8 @@ export interface paths {
                             enRouteAt: string | null;
                             arrivedAt: string | null;
                             startedAt: string | null;
+                            /** @description When the worker entered the door code; the job counts as started from here */
+                            codeVerifiedAt: string | null;
                             completedAt: string | null;
                             cancelledAt: string | null;
                             /** @enum {string|null} */
@@ -5798,6 +5822,8 @@ export interface paths {
                             enRouteAt: string | null;
                             arrivedAt: string | null;
                             startedAt: string | null;
+                            /** @description When the worker entered the door code; the job counts as started from here */
+                            codeVerifiedAt: string | null;
                             completedAt: string | null;
                             cancelledAt: string | null;
                             /** @enum {string|null} */
@@ -5805,11 +5831,10 @@ export interface paths {
                             lateCancel: boolean;
                             slaAcceptBy: string | null;
                             slotHoldExpiresAt: string | null;
-                            /** @description Only for the person who reads it out at the door */
+                            /** @description For the code holder and the booker */
                             doorCode: string | null;
                             /** @enum {string|null} */
                             codeHolder: "me" | "resident" | "secretary" | null;
-                            codeVerifiedAt: string | null;
                             /** @description Latest pending offer expiry while searching */
                             offerExpiresAt: string | null;
                             workersNotified: number;
@@ -6035,6 +6060,8 @@ export interface paths {
                             enRouteAt: string | null;
                             arrivedAt: string | null;
                             startedAt: string | null;
+                            /** @description When the worker entered the door code; the job counts as started from here */
+                            codeVerifiedAt: string | null;
                             completedAt: string | null;
                             cancelledAt: string | null;
                             /** @enum {string|null} */
@@ -6042,11 +6069,10 @@ export interface paths {
                             lateCancel: boolean;
                             slaAcceptBy: string | null;
                             slotHoldExpiresAt: string | null;
-                            /** @description Only for the person who reads it out at the door */
+                            /** @description For the code holder and the booker */
                             doorCode: string | null;
                             /** @enum {string|null} */
                             codeHolder: "me" | "resident" | "secretary" | null;
-                            codeVerifiedAt: string | null;
                             /** @description Latest pending offer expiry while searching */
                             offerExpiresAt: string | null;
                             workersNotified: number;
@@ -6282,6 +6308,8 @@ export interface paths {
                             enRouteAt: string | null;
                             arrivedAt: string | null;
                             startedAt: string | null;
+                            /** @description When the worker entered the door code; the job counts as started from here */
+                            codeVerifiedAt: string | null;
                             completedAt: string | null;
                             cancelledAt: string | null;
                             /** @enum {string|null} */
@@ -6289,11 +6317,10 @@ export interface paths {
                             lateCancel: boolean;
                             slaAcceptBy: string | null;
                             slotHoldExpiresAt: string | null;
-                            /** @description Only for the person who reads it out at the door */
+                            /** @description For the code holder and the booker */
                             doorCode: string | null;
                             /** @enum {string|null} */
                             codeHolder: "me" | "resident" | "secretary" | null;
-                            codeVerifiedAt: string | null;
                             /** @description Latest pending offer expiry while searching */
                             offerExpiresAt: string | null;
                             workersNotified: number;
@@ -6522,6 +6549,8 @@ export interface paths {
                             enRouteAt: string | null;
                             arrivedAt: string | null;
                             startedAt: string | null;
+                            /** @description When the worker entered the door code; the job counts as started from here */
+                            codeVerifiedAt: string | null;
                             completedAt: string | null;
                             cancelledAt: string | null;
                             /** @enum {string|null} */
@@ -6529,11 +6558,10 @@ export interface paths {
                             lateCancel: boolean;
                             slaAcceptBy: string | null;
                             slotHoldExpiresAt: string | null;
-                            /** @description Only for the person who reads it out at the door */
+                            /** @description For the code holder and the booker */
                             doorCode: string | null;
                             /** @enum {string|null} */
                             codeHolder: "me" | "resident" | "secretary" | null;
-                            codeVerifiedAt: string | null;
                             /** @description Latest pending offer expiry while searching */
                             offerExpiresAt: string | null;
                             workersNotified: number;
@@ -11192,6 +11220,8 @@ export interface paths {
                                 enRouteAt: string | null;
                                 arrivedAt: string | null;
                                 startedAt: string | null;
+                                /** @description When the worker entered the door code; the job counts as started from here */
+                                codeVerifiedAt: string | null;
                                 completedAt: string | null;
                                 cancelledAt: string | null;
                                 /** @enum {string|null} */
@@ -11291,7 +11321,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Bookings waiting for manual assignment */
+        /** Bookings waiting for manual assignment, newest first */
         get: {
             parameters: {
                 query?: never;
@@ -11372,6 +11402,8 @@ export interface paths {
                             enRouteAt: string | null;
                             arrivedAt: string | null;
                             startedAt: string | null;
+                            /** @description When the worker entered the door code; the job counts as started from here */
+                            codeVerifiedAt: string | null;
                             completedAt: string | null;
                             cancelledAt: string | null;
                             /** @enum {string|null} */
@@ -11384,6 +11416,8 @@ export interface paths {
                                 id: string;
                                 name: string;
                             };
+                            /** @description When it landed in the queue */
+                            escalatedAt: string;
                         }[];
                     };
                 };
@@ -11552,6 +11586,8 @@ export interface paths {
                                 enRouteAt: string | null;
                                 arrivedAt: string | null;
                                 startedAt: string | null;
+                                /** @description When the worker entered the door code; the job counts as started from here */
+                                codeVerifiedAt: string | null;
                                 completedAt: string | null;
                                 cancelledAt: string | null;
                                 /** @enum {string|null} */
@@ -11565,7 +11601,6 @@ export interface paths {
                                     name: string;
                                 };
                                 escalatedAt: string | null;
-                                codeVerifiedAt: string | null;
                                 completionNote: string | null;
                                 incompleteReason: string | null;
                                 incompleteNote: string | null;
@@ -12538,6 +12573,8 @@ export interface paths {
                                 enRouteAt: string | null;
                                 arrivedAt: string | null;
                                 startedAt: string | null;
+                                /** @description When the worker entered the door code; the job counts as started from here */
+                                codeVerifiedAt: string | null;
                                 completedAt: string | null;
                                 cancelledAt: string | null;
                                 /** @enum {string|null} */
@@ -14399,6 +14436,8 @@ export interface paths {
                                 enRouteAt: string | null;
                                 arrivedAt: string | null;
                                 startedAt: string | null;
+                                /** @description When the worker entered the door code; the job counts as started from here */
+                                codeVerifiedAt: string | null;
                                 completedAt: string | null;
                                 cancelledAt: string | null;
                                 /** @enum {string|null} */
@@ -14894,6 +14933,8 @@ export interface paths {
                                 enRouteAt: string | null;
                                 arrivedAt: string | null;
                                 startedAt: string | null;
+                                /** @description When the worker entered the door code; the job counts as started from here */
+                                codeVerifiedAt: string | null;
                                 completedAt: string | null;
                                 cancelledAt: string | null;
                                 /** @enum {string|null} */

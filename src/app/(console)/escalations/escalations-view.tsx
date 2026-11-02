@@ -11,20 +11,20 @@ import { DataTable } from "@/components/shared/data-table"
 import { PageHeader } from "@/components/shared/page-header"
 import { Button } from "@/components/ui/button"
 import { api, call } from "@/lib/api/client"
-import type { BookingRow } from "@/lib/api/types"
+import type { EscalationRow } from "@/lib/api/types"
 import { ago } from "@/lib/format"
 
 export function EscalationsView() {
   const router = useRouter()
-  const [target, setTarget] = useState<BookingRow | null>(null)
+  const [target, setTarget] = useState<EscalationRow | null>(null)
   const { data, isLoading } = useQuery({
     queryKey: ["admin", "escalated"],
     queryFn: () => call(api.GET("/v1/admin/bookings/escalated")),
     refetchInterval: 20_000,
   })
-  const columns: ColumnDef<BookingRow>[] = [
-    ...bookingColumns.filter((c) => c.id !== "worker" && c.header !== "Booked"),
-    { id: "waiting", header: "Waiting", accessorFn: (b) => b.createdAt, cell: ({ row }) => <span className="whitespace-nowrap text-xs text-muted-foreground">{ago(row.original.createdAt)}</span> },
+  const columns: ColumnDef<EscalationRow>[] = [
+    ...(bookingColumns as ColumnDef<EscalationRow>[]).filter((c) => c.id !== "worker" && c.header !== "Booked"),
+    { id: "escalated", header: "Escalated", accessorFn: (b) => b.escalatedAt, cell: ({ row }) => <span className="whitespace-nowrap text-xs text-muted-foreground">{ago(row.original.escalatedAt)}</span> },
     {
       id: "actions",
       header: "",

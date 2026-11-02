@@ -14,6 +14,7 @@ export type Body<P extends keyof paths, M extends keyof paths[P]> = paths[P][M] 
   : never
 
 export type BookingRow = Res<"/v1/admin/bookings", "get">["rows"][number]
+export type EscalationRow = Res<"/v1/admin/bookings/escalated", "get">[number]
 export type BookingDetail = Res<"/v1/admin/bookings/{id}", "get">
 export type SocietyRow = Res<"/v1/admin/societies", "get">["rows"][number]
 export type SocietyDetail = Res<"/v1/admin/societies/{id}", "get">
