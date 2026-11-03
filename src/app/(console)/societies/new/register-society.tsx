@@ -11,6 +11,7 @@ import { Field, SimpleSelect, fieldErrors } from "@/components/shared/form"
 import { PageHeader } from "@/components/shared/page-header"
 import { phone as fmtPhone } from "@/lib/format"
 import { toE164 } from "@/components/societies/phone"
+import { EntryNoteField, LocationField } from "@/components/societies/location-field"
 import { TowerBuilder } from "@/components/societies/tower-builder"
 import type { TowerInput } from "@/components/societies/units"
 import { Alert, AlertDescription } from "@/components/ui/alert"
@@ -23,6 +24,7 @@ import { api, call } from "@/lib/api/client"
 import { useLookups } from "@/lib/api/queries"
 import type { CreateSociety } from "@/lib/api/types"
 import { money } from "@/lib/format"
+import { mapsViewUrl, pinLabel, type Pin } from "@/lib/geo"
 
 const KINDS = ["lobby", "lift", "terrace", "parking", "garden", "office", "clubhouse", "pool", "gym", "corridor", "water_tank", "other"] as const
 type Kind = (typeof KINDS)[number]
@@ -57,6 +59,8 @@ export function RegisterSociety() {
   const [step, setStep] = useState(0)
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [d, setD] = useState({ name: "", addressLine: "", locality: "", city: "Bengaluru", state: "Karnataka", pincode: "", escalationPhone: "" })
+  const [pin, setPin] = useState<Pin | null>(null)
+  const [entryNote, setEntryNote] = useState("")
   const [p, setP] = useState({ planId: "", serviceAreaId: "", billingDay: 1, joinCode: "" })
   const [towers, setTowers] = useState<TowerInput[]>([])
   const onTowers = useCallback((t: TowerInput[]) => setTowers(t), [])
@@ -90,6 +94,9 @@ export function RegisterSociety() {
         city: d.city.trim(),
         state: d.state.trim(),
         pincode: d.pincode || undefined,
+        latitude: pin?.latitude,
+        longitude: pin?.longitude,
+        entryNote: entryNote.trim() || undefined,
         escalationPhone: d.escalationPhone ? toE164(d.escalationPhone)! : undefined,
         planId: p.planId,
         serviceAreaId: p.serviceAreaId,
@@ -138,7 +145,7 @@ export function RegisterSociety() {
           <CardTitle>{STEPS[step]}</CardTitle>
           <CardDescription>
             {[
-              "Where the society is. The name is what residents see.",
+              "Where the society is and how workers get in. The name is what residents see.",
               "How many free visits the society gets each month, and which workers serve it.",
               "Every flat residents can join. You can add more later.",
               "Places only the secretary books for (lobby, lifts, terrace…).",
@@ -168,6 +175,12 @@ export function RegisterSociety() {
               <Field label="State" htmlFor="state" error={err("state")}>
                 <Input id="state" value={d.state} onChange={(e) => setD({ ...d, state: e.target.value })} />
               </Field>
+              <div className="sm:col-span-2">
+                <LocationField value={pin} onChange={setPin} />
+              </div>
+              <div className="sm:col-span-2">
+                <EntryNoteField value={entryNote} onChange={setEntryNote} />
+              </div>
               <Field label="Escalation phone (optional)" htmlFor="esc" error={err("escalationPhone")} hint="Society office or security desk ops can call" className="sm:col-span-2">
                 <Input id="esc" inputMode="tel" value={d.escalationPhone} onChange={(e) => setD({ ...d, escalationPhone: e.target.value })} placeholder="98450 12345" />
               </Field>
@@ -264,6 +277,11 @@ export function RegisterSociety() {
             <div className="flex flex-col gap-4 text-sm">
               <dl className="grid gap-3 sm:grid-cols-2">
                 <div><dt className="text-xs text-muted-foreground">Society</dt><dd className="font-medium">{d.name}</dd><dd className="text-muted-foreground">{[d.addressLine, d.locality, d.city, d.state, d.pincode].filter(Boolean).join(", ")}</dd></div>
+                <div>
+                  <dt className="text-xs text-muted-foreground">Location pin</dt>
+                  <dd>{pin ? <a href={mapsViewUrl(pin)} target="_blank" rel="noreferrer" className="tabular text-primary underline-offset-4 hover:underline">{pinLabel(pin)}</a> : "Not set"}</dd>
+                  {entryNote.trim() && <dd className="text-muted-foreground">{entryNote.trim()}</dd>}
+                </div>
                 <div><dt className="text-xs text-muted-foreground">Plan</dt><dd className="font-medium">{chosenPlan?.name}</dd><dd className="text-muted-foreground">{chosenPlan?.pool} visits · {money(chosenPlan?.fee)} / month · bills on day {p.billingDay}</dd></div>
                 <div><dt className="text-xs text-muted-foreground">Workers from</dt><dd>{chosenArea ? `${chosenArea.name}, ${chosenArea.city}` : "—"}</dd></div>
                 <div><dt className="text-xs text-muted-foreground">Join code</dt><dd>{p.joinCode || "Generated when created"}</dd></div>
@@ -271,6 +289,9 @@ export function RegisterSociety() {
                 <div><dt className="text-xs text-muted-foreground">Common areas</dt><dd>{areas.filter((a) => a.name.trim()).map((a) => a.name).join(", ") || "None"}</dd></div>
                 <div><dt className="text-xs text-muted-foreground">Secretary</dt><dd>{sec.skip ? "Added later" : `${sec.fullName} · ${fmtPhone(toE164(sec.phone))}`}</dd></div>
               </dl>
+              {!pin && (
+                <Alert><AlertDescription>No location pin. Workers will navigate by address, which can land on the wrong gate. You can add it later from the society page.</AlertDescription></Alert>
+              )}
               {unitCount === 0 && (
                 <Alert><AlertDescription>No flats yet. Residents can’t join until you add some from the society page.</AlertDescription></Alert>
               )}
