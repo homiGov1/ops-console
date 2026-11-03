@@ -1748,7 +1748,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Pay for self-pay labour (dev payments until Razorpay) */
+        /** Pay for self-pay labour (Razorpay checkout, or dev payments without keys) */
         post: {
             parameters: {
                 query?: never;
@@ -1764,7 +1764,7 @@ export interface paths {
                         /** @enum {string} */
                         method: "upi" | "card" | "netbanking" | "cash";
                         /**
-                         * @description Dev payments only
+                         * @description Dev payments only (no Razorpay keys)
                          * @default success
                          * @enum {string}
                          */
@@ -1930,6 +1930,12 @@ export interface paths {
                             disputeDeadline: string | null;
                             /** @description Cancel before this to get the free visit back */
                             cancelFreeUntil: string | null;
+                            /** @description Open url in the browser (append ?return=<app url>), then call /payments/{paymentId}/sync */
+                            checkout: {
+                                /** Format: uuid */
+                                paymentId: string;
+                                url: string;
+                            } | null;
                         };
                     };
                 };
@@ -1961,6 +1967,102 @@ export interface paths {
                 };
                 /** @description Default Response */
                 409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                502: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/resident/payments/{id}/sync": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Check (and settle) a checkout after the browser closes */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            id: string;
+                            /** @enum {string} */
+                            status: "created" | "pending" | "succeeded" | "failed" | "refunded" | "partially_refunded" | "cancelled";
+                            failureReason: string | null;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                502: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -2866,6 +2968,12 @@ export interface paths {
                             disputeDeadline: string | null;
                             /** @description Cancel before this to get the free visit back */
                             cancelFreeUntil: string | null;
+                            /** @description Open url in the browser (append ?return=<app url>), then call /payments/{paymentId}/sync */
+                            checkout: {
+                                /** Format: uuid */
+                                paymentId: string;
+                                url: string;
+                            } | null;
                         };
                     };
                 };
@@ -2897,6 +3005,32 @@ export interface paths {
                 };
                 /** @description Default Response */
                 409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                502: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                503: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -6685,6 +6819,254 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/secretary/bookings/{id}/rating": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Rate a finished booking you held the door code for (common area or your own flat) */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        stars: number;
+                        comment?: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            id: string;
+                            ref: string;
+                            /** @enum {string} */
+                            kind: "standard" | "emergency";
+                            /** @enum {string} */
+                            status: "pending_payment" | "searching" | "pool_widened" | "escalated" | "assigned" | "en_route" | "arrived" | "in_progress" | "completed" | "incomplete" | "cancelled" | "worker_no_show" | "resident_no_show" | "expired";
+                            category: {
+                                /** Format: uuid */
+                                id: string;
+                                slug: string;
+                                name: string;
+                                icon: string | null;
+                                tradeLabel: string | null;
+                            };
+                            item: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                            } | null;
+                            emergencyType: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                            } | null;
+                            /** @description Item name, emergency type or the custom issue — whatever describes the job */
+                            issue: string;
+                            note: string | null;
+                            place: {
+                                /** @enum {string} */
+                                targetType: "unit" | "common_area";
+                                /** @description e.g. "506, Tower B" or "Lobby · Tower A" */
+                                label: string;
+                                unitNumber: string | null;
+                                tower: string | null;
+                                commonArea: string | null;
+                            };
+                            /** @enum {string} */
+                            bookedByRole: "resident" | "secretary" | "admin";
+                            scheduledDate: string | null;
+                            slotWindowId: number | null;
+                            windowStart: string | null;
+                            windowEnd: string | null;
+                            /** @enum {string} */
+                            funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit";
+                            price: number;
+                            coveredAmount: number;
+                            payableAmount: number;
+                            worker: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string | null;
+                                phone: string | null;
+                                photoUrl: string | null;
+                                rating: number | null;
+                                ratingCount: number;
+                                jobsCompleted: number;
+                                yearsExperience: number | null;
+                            } | null;
+                            createdAt: string;
+                            acceptedAt: string | null;
+                            enRouteAt: string | null;
+                            arrivedAt: string | null;
+                            startedAt: string | null;
+                            /** @description When the worker entered the door code; the job counts as started from here */
+                            codeVerifiedAt: string | null;
+                            completedAt: string | null;
+                            cancelledAt: string | null;
+                            /** @enum {string|null} */
+                            cancelledByRole: "resident" | "secretary" | "worker" | "admin" | "system" | null;
+                            lateCancel: boolean;
+                            slaAcceptBy: string | null;
+                            slotHoldExpiresAt: string | null;
+                            /** @description For the code holder and the booker */
+                            doorCode: string | null;
+                            /** @enum {string|null} */
+                            codeHolder: "me" | "resident" | "secretary" | null;
+                            /** @description Latest pending offer expiry while searching */
+                            offerExpiresAt: string | null;
+                            workersNotified: number;
+                            escalatedAt: string | null;
+                            completionNote: string | null;
+                            incompleteReason: string | null;
+                            cancelReason: string | null;
+                            resident: {
+                                name: string | null;
+                                phone: string | null;
+                            } | null;
+                            timeline: {
+                                /** @enum {string} */
+                                status: "pending_payment" | "searching" | "pool_widened" | "escalated" | "assigned" | "en_route" | "arrived" | "in_progress" | "completed" | "incomplete" | "cancelled" | "worker_no_show" | "resident_no_show" | "expired";
+                                at: string;
+                                actorRole: string | null;
+                            }[];
+                            partRequests: {
+                                /** Format: uuid */
+                                id: string;
+                                /** @enum {string} */
+                                status: "pending" | "approved" | "declined" | "cancelled";
+                                total: number;
+                                note: string | null;
+                                sentAt: string;
+                                respondedAt: string | null;
+                                items: {
+                                    /** Format: uuid */
+                                    id: string;
+                                    name: string;
+                                    brand: string | null;
+                                    quantity: number;
+                                    unitPrice: number;
+                                    lineTotal: number;
+                                }[];
+                                photoPaths: string[];
+                            }[];
+                            rating: {
+                                stars: number;
+                                comment: string | null;
+                                createdAt: string;
+                            } | null;
+                            dispute: {
+                                /** Format: uuid */
+                                id: string;
+                                ref: string;
+                                category: string;
+                                description: string | null;
+                                status: string;
+                                outcome: string | null;
+                                resolutionNote: string | null;
+                                resolvedAt: string | null;
+                                createdAt: string;
+                                /** Format: uuid */
+                                returnBookingId: string | null;
+                                returnWindowStart: string | null;
+                                returnWindowEnd: string | null;
+                            } | null;
+                            payments: {
+                                /** Format: uuid */
+                                id: string;
+                                purpose: string;
+                                amount: number;
+                                method: string | null;
+                                status: string;
+                                paidAt: string | null;
+                                failureReason: string | null;
+                                createdAt: string;
+                            }[];
+                            /** @description Problems can be reported until this time */
+                            disputeDeadline: string | null;
+                            /** @description Cancel before this to get the free visit back */
+                            cancelFreeUntil: string | null;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/worker/onboarding": {
         parameters: {
             query?: never;
@@ -7998,6 +8380,15 @@ export interface paths {
                             rating: number | null;
                             note: string | null;
                             address: string;
+                            /** @description Society pin to navigate to; null until ops set it */
+                            destination: {
+                                latitude: number;
+                                longitude: number;
+                            } | null;
+                            /** @description Society address for navigation, without the flat or tower */
+                            navAddress: string;
+                            /** @description Which gate to use, what to tell the guard */
+                            entryNote: string | null;
                             resident: {
                                 name: string | null;
                                 phone: string | null;
@@ -8182,6 +8573,15 @@ export interface paths {
                             rating: number | null;
                             note: string | null;
                             address: string;
+                            /** @description Society pin to navigate to; null until ops set it */
+                            destination: {
+                                latitude: number;
+                                longitude: number;
+                            } | null;
+                            /** @description Society address for navigation, without the flat or tower */
+                            navAddress: string;
+                            /** @description Which gate to use, what to tell the guard */
+                            entryNote: string | null;
                             resident: {
                                 name: string | null;
                                 phone: string | null;
@@ -8364,6 +8764,15 @@ export interface paths {
                             rating: number | null;
                             note: string | null;
                             address: string;
+                            /** @description Society pin to navigate to; null until ops set it */
+                            destination: {
+                                latitude: number;
+                                longitude: number;
+                            } | null;
+                            /** @description Society address for navigation, without the flat or tower */
+                            navAddress: string;
+                            /** @description Which gate to use, what to tell the guard */
+                            entryNote: string | null;
                             resident: {
                                 name: string | null;
                                 phone: string | null;
@@ -8546,6 +8955,15 @@ export interface paths {
                             rating: number | null;
                             note: string | null;
                             address: string;
+                            /** @description Society pin to navigate to; null until ops set it */
+                            destination: {
+                                latitude: number;
+                                longitude: number;
+                            } | null;
+                            /** @description Society address for navigation, without the flat or tower */
+                            navAddress: string;
+                            /** @description Which gate to use, what to tell the guard */
+                            entryNote: string | null;
                             resident: {
                                 name: string | null;
                                 phone: string | null;
@@ -8848,6 +9266,15 @@ export interface paths {
                             rating: number | null;
                             note: string | null;
                             address: string;
+                            /** @description Society pin to navigate to; null until ops set it */
+                            destination: {
+                                latitude: number;
+                                longitude: number;
+                            } | null;
+                            /** @description Society address for navigation, without the flat or tower */
+                            navAddress: string;
+                            /** @description Which gate to use, what to tell the guard */
+                            entryNote: string | null;
                             resident: {
                                 name: string | null;
                                 phone: string | null;
@@ -9042,6 +9469,15 @@ export interface paths {
                             rating: number | null;
                             note: string | null;
                             address: string;
+                            /** @description Society pin to navigate to; null until ops set it */
+                            destination: {
+                                latitude: number;
+                                longitude: number;
+                            } | null;
+                            /** @description Society address for navigation, without the flat or tower */
+                            navAddress: string;
+                            /** @description Which gate to use, what to tell the guard */
+                            entryNote: string | null;
                             resident: {
                                 name: string | null;
                                 phone: string | null;
@@ -9230,6 +9666,15 @@ export interface paths {
                             rating: number | null;
                             note: string | null;
                             address: string;
+                            /** @description Society pin to navigate to; null until ops set it */
+                            destination: {
+                                latitude: number;
+                                longitude: number;
+                            } | null;
+                            /** @description Society address for navigation, without the flat or tower */
+                            navAddress: string;
+                            /** @description Which gate to use, what to tell the guard */
+                            entryNote: string | null;
                             resident: {
                                 name: string | null;
                                 phone: string | null;
@@ -9420,6 +9865,15 @@ export interface paths {
                             rating: number | null;
                             note: string | null;
                             address: string;
+                            /** @description Society pin to navigate to; null until ops set it */
+                            destination: {
+                                latitude: number;
+                                longitude: number;
+                            } | null;
+                            /** @description Society address for navigation, without the flat or tower */
+                            navAddress: string;
+                            /** @description Which gate to use, what to tell the guard */
+                            entryNote: string | null;
                             resident: {
                                 name: string | null;
                                 phone: string | null;
@@ -9724,6 +10178,15 @@ export interface paths {
                             rating: number | null;
                             note: string | null;
                             address: string;
+                            /** @description Society pin to navigate to; null until ops set it */
+                            destination: {
+                                latitude: number;
+                                longitude: number;
+                            } | null;
+                            /** @description Society address for navigation, without the flat or tower */
+                            navAddress: string;
+                            /** @description Which gate to use, what to tell the guard */
+                            entryNote: string | null;
                             resident: {
                                 name: string | null;
                                 phone: string | null;
@@ -12387,8 +12850,11 @@ export interface paths {
                         city: string;
                         state: string;
                         pincode?: string;
-                        latitude?: number;
-                        longitude?: number;
+                        /** @description Navigation pin; send with longitude, null clears */
+                        latitude?: number | null;
+                        longitude?: number | null;
+                        /** @description Which gate workers use, what to tell the guard */
+                        entryNote?: string | null;
                         /** Format: uuid */
                         serviceAreaId?: string;
                         billingDay?: number;
@@ -12443,6 +12909,116 @@ export interface paths {
                             id: string;
                             joinCode: string;
                             warnings: string[];
+                        };
+                    };
+                };
+                /** @description Default Response */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/geo/resolve-maps-link": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Turn a pasted Google Maps link (or "lat, lng") into the society pin */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        url: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            latitude: number;
+                            longitude: number;
                         };
                     };
                 };
@@ -12575,6 +13151,7 @@ export interface paths {
                                 pincode: string | null;
                                 latitude: number | null;
                                 longitude: number | null;
+                                entryNote: string | null;
                                 serviceArea: {
                                     /** Format: uuid */
                                     id: string;
@@ -12815,8 +13392,11 @@ export interface paths {
                         city?: string;
                         state?: string;
                         pincode?: string;
-                        latitude?: number;
-                        longitude?: number;
+                        /** @description Navigation pin; send with longitude, null clears */
+                        latitude?: number | null;
+                        longitude?: number | null;
+                        /** @description Which gate workers use, what to tell the guard */
+                        entryNote?: string | null;
                         /** Format: uuid */
                         serviceAreaId?: string;
                         billingDay?: number;
