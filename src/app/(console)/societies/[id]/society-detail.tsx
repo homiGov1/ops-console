@@ -15,6 +15,7 @@ import { DataTable } from "@/components/shared/data-table"
 import { Field, SimpleSelect } from "@/components/shared/form"
 import { Facts, PageHeader, Section } from "@/components/shared/page-header"
 import { StatusBadge } from "@/components/shared/status-badge"
+import { EntryNoteField, LocationField } from "@/components/societies/location-field"
 import { toE164 } from "@/components/societies/phone"
 import { TowerBuilder } from "@/components/societies/tower-builder"
 import type { TowerInput } from "@/components/societies/units"
@@ -31,6 +32,7 @@ import { api, call } from "@/lib/api/client"
 import { useLookups } from "@/lib/api/queries"
 import type { SocietyDetail } from "@/lib/api/types"
 import { date, label, money, phone } from "@/lib/format"
+import { mapsViewUrl, pinLabel, type Pin } from "@/lib/geo"
 
 const STATUSES = ["onboarding", "active", "grace", "suspended", "churned"] as const
 const KINDS = ["lobby", "lift", "terrace", "parking", "garden", "office", "clubhouse", "pool", "gym", "corridor", "water_tank", "other"] as const
@@ -144,7 +146,9 @@ function EditDetailsDialog({ s, open, onOpenChange }: { s: SocietyDetail; open: 
   const [f, setF] = useState({
     name: x.name, addressLine: x.addressLine ?? "", locality: x.locality ?? "", city: x.city, state: x.state, pincode: x.pincode ?? "",
     escalationPhone: x.escalationPhone ?? "", billingDay: x.billingDay, serviceAreaId: x.serviceArea?.id ?? "", joinCode: x.joinCode,
+    entryNote: x.entryNote ?? "",
   })
+  const [pin, setPin] = useState<Pin | null>(x.latitude != null && x.longitude != null ? { latitude: x.latitude, longitude: x.longitude } : null)
   const save = useAction(
     () =>
       call(
@@ -154,6 +158,7 @@ function EditDetailsDialog({ s, open, onOpenChange }: { s: SocietyDetail; open: 
             name: f.name.trim(), addressLine: f.addressLine.trim() || undefined, locality: f.locality.trim() || undefined, city: f.city.trim(),
             state: f.state.trim(), pincode: f.pincode || undefined, billingDay: f.billingDay, serviceAreaId: f.serviceAreaId || undefined,
             escalationPhone: f.escalationPhone ? (toE164(f.escalationPhone) ?? f.escalationPhone) : undefined, joinCode: f.joinCode,
+            latitude: pin?.latitude ?? null, longitude: pin?.longitude ?? null, entryNote: f.entryNote.trim() || null,
           },
         }),
       ),
@@ -161,7 +166,7 @@ function EditDetailsDialog({ s, open, onOpenChange }: { s: SocietyDetail; open: 
   )
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-lg">
+      <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-lg">
         <DialogHeader><DialogTitle>Edit society</DialogTitle></DialogHeader>
         <div className="grid gap-3 sm:grid-cols-2">
           <Field label="Name" className="sm:col-span-2"><Input value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} /></Field>
@@ -170,6 +175,8 @@ function EditDetailsDialog({ s, open, onOpenChange }: { s: SocietyDetail; open: 
           <Field label="Pincode"><Input value={f.pincode} maxLength={6} onChange={(e) => setF({ ...f, pincode: e.target.value.replace(/\D/g, "") })} /></Field>
           <Field label="City"><Input value={f.city} onChange={(e) => setF({ ...f, city: e.target.value })} /></Field>
           <Field label="State"><Input value={f.state} onChange={(e) => setF({ ...f, state: e.target.value })} /></Field>
+          <div className="sm:col-span-2"><LocationField value={pin} onChange={setPin} /></div>
+          <div className="sm:col-span-2"><EntryNoteField value={f.entryNote} onChange={(v) => setF({ ...f, entryNote: v })} /></div>
           <Field label="Service area">
             <SimpleSelect value={f.serviceAreaId} onChange={(v) => setF({ ...f, serviceAreaId: v })} options={(lk?.serviceAreas ?? []).map((a) => ({ value: a.id, label: `${a.name}, ${a.city}` }))} />
           </Field>
@@ -386,7 +393,17 @@ export function SocietyDetailView({ id }: { id: string }) {
                   ["Escalation phone", phone(x.escalationPhone)],
                   ["Registered", date(x.createdAt)],
                   ["Residents", Object.entries(s.residentCounts).map(([k, v]) => `${v} ${k}`).join(", ") || "None"],
-                  ["Location", x.latitude != null ? `${x.latitude}, ${x.longitude}` : "—"],
+                  [
+                    "Location pin",
+                    x.latitude != null && x.longitude != null ? (
+                      <a href={mapsViewUrl({ latitude: x.latitude, longitude: x.longitude })} target="_blank" rel="noreferrer" className="tabular text-primary underline-offset-4 hover:underline">
+                        {pinLabel({ latitude: x.latitude, longitude: x.longitude })}
+                      </a>
+                    ) : (
+                      <span className="text-muted-foreground">Not set · workers navigate by address</span>
+                    ),
+                  ],
+                  ["Entry instructions", x.entryNote ?? "—"],
                 ]}
               />
             </CardContent>
