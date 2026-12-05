@@ -7,6 +7,7 @@ import Link from "next/link"
 import { useState } from "react"
 import { toast } from "sonner"
 
+import { AllowancesDialog } from "@/components/people/allowances-dialog"
 import { ActionDialog } from "@/components/shared/action-dialog"
 import { DataTable } from "@/components/shared/data-table"
 import { SearchInput, SimpleSelect } from "@/components/shared/form"
@@ -53,6 +54,7 @@ export function ResidentsTable({
   const [rejecting, setRejecting] = useState<ResidentRow | null>(null)
   const [reason, setReason] = useState<Reason>("wrong_flat")
   const [removing, setRemoving] = useState<ResidentRow | null>(null)
+  const [allowances, setAllowances] = useState<ResidentRow | null>(null)
   const done = (msg: string) => {
     toast.success(msg)
     qc.invalidateQueries({ queryKey: ["admin"] })
@@ -102,6 +104,7 @@ export function ResidentsTable({
                   <MoreHorizontalIcon />
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end">
+                  <DropdownMenuItem onClick={() => setAllowances(r)}>Free uses…</DropdownMenuItem>
                   <DropdownMenuItem variant="destructive" onClick={() => setRemoving(r)}>Remove from society</DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
@@ -175,7 +178,7 @@ export function ResidentsTable({
         open={!!removing}
         onOpenChange={(o) => !o && setRemoving(null)}
         title={`Remove ${removing?.name ?? "resident"}?`}
-        description="They lose access to the society’s free visits. Their past bookings stay."
+        description="They lose their free uses and can’t book for the flat any more. Their past bookings stay."
         confirmLabel="Remove"
         destructive
         onConfirm={async () => {
@@ -183,6 +186,7 @@ export function ResidentsTable({
           done("Resident removed")
         }}
       />
+      <AllowancesDialog resident={allowances} onClose={() => setAllowances(null)} />
     </>
   )
 }
