@@ -33,7 +33,7 @@ const columns: ColumnDef<SocietyRow>[] = [
   { id: "plan", header: "Plan", accessorFn: (s) => s.plan?.name ?? "", cell: ({ row }) => row.original.plan?.name ?? "—" },
   {
     id: "pool",
-    header: "Visits used",
+    header: "Reserve used",
     accessorFn: (s) => (s.pool ? `${s.pool.used}/${s.pool.total}` : ""),
     cell: ({ row }) => (row.original.pool ? <span className="tabular">{row.original.pool.used} / {row.original.pool.total}</span> : "—"),
   },

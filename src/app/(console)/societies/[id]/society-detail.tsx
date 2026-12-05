@@ -16,6 +16,8 @@ import { Field, SimpleSelect } from "@/components/shared/form"
 import { Facts, PageHeader, Section } from "@/components/shared/page-header"
 import { StatusBadge } from "@/components/shared/status-badge"
 import { EntryNoteField, LocationField } from "@/components/societies/location-field"
+import { MaintenanceTab } from "@/components/societies/maintenance-tab"
+import { SetupTab } from "@/components/societies/setup-tab"
 import { toE164 } from "@/components/societies/phone"
 import { TowerBuilder } from "@/components/societies/tower-builder"
 import type { TowerInput } from "@/components/societies/units"
@@ -359,7 +361,7 @@ export function SocietyDetailView({ id }: { id: string }) {
         <Card size="sm">
           <CardHeader>
             <CardTitle>{x.plan?.name ?? "No plan"}</CardTitle>
-            <CardDescription>Free visits this month</CardDescription>
+            <CardDescription>Society reserve this month</CardDescription>
             <CardAction><Button size="sm" variant="ghost" onClick={() => { setPlanId(x.plan?.id ?? ""); setPlanOpen(true) }}>Change</Button></CardAction>
           </CardHeader>
           <CardContent className="flex flex-col gap-2">
@@ -373,10 +375,12 @@ export function SocietyDetailView({ id }: { id: string }) {
       <Tabs defaultValue="overview">
         <TabsList className="max-w-full overflow-x-auto">
           <TabsTrigger value="overview">Overview</TabsTrigger>
+          <TabsTrigger value="setup">Services & free uses</TabsTrigger>
           <TabsTrigger value="flats">Towers & flats ({x.units})</TabsTrigger>
           <TabsTrigger value="areas">Common areas ({s.commonAreas.length})</TabsTrigger>
           <TabsTrigger value="residents">Residents ({x.residents})</TabsTrigger>
           <TabsTrigger value="bookings">Bookings</TabsTrigger>
+          <TabsTrigger value="maintenance">Maintenance</TabsTrigger>
           <TabsTrigger value="billing">Billing</TabsTrigger>
           <TabsTrigger value="activity">Activity</TabsTrigger>
         </TabsList>
@@ -422,6 +426,7 @@ export function SocietyDetailView({ id }: { id: string }) {
             </CardContent>
           </Card>
         </TabsContent>
+        <TabsContent value="setup" className="pt-3"><SetupTab id={id} /></TabsContent>
         <TabsContent value="flats" className="pt-3"><TowersTab s={s} /></TabsContent>
         <TabsContent value="areas" className="pt-3"><CommonAreasTab s={s} /></TabsContent>
         <TabsContent value="residents" className="pt-3"><ResidentsTable societyId={id} /></TabsContent>
@@ -445,6 +450,7 @@ export function SocietyDetailView({ id }: { id: string }) {
             </Table>
           </div>
         </TabsContent>
+        <TabsContent value="maintenance" className="pt-3"><MaintenanceTab id={id} /></TabsContent>
         <TabsContent value="activity" className="pt-3"><ActivityLog entityType="society" entityId={id} /></TabsContent>
       </Tabs>
 
@@ -453,11 +459,11 @@ export function SocietyDetailView({ id }: { id: string }) {
         open={planOpen}
         onOpenChange={setPlanOpen}
         title="Change plan"
-        description="This month’s free visits change to the new plan’s pool straight away; visits already used still count."
+        description="The plan sets the monthly fee. Free uses and the reserve don’t change; edit them under Services & free uses."
         confirmLabel="Change plan"
         onConfirm={() => call(api.POST("/v1/admin/societies/{id}/plan", { params: { path: { id } }, body: { planId } })).then(() => { toast.success("Plan changed"); return qc.invalidateQueries({ queryKey: ["admin"] }) })}
       >
-        <SimpleSelect value={planId} onChange={setPlanId} options={(lk?.plans ?? []).filter((p) => p.isActive).map((p) => ({ value: p.id, label: `${p.name} · ${p.pool} visits · ${money(p.fee)}` }))} />
+        <SimpleSelect value={planId} onChange={setPlanId} options={(lk?.plans ?? []).filter((p) => p.isActive).map((p) => ({ value: p.id, label: `${p.name} · ${money(p.fee)} / month` }))} />
       </ActionDialog>
     </>
   )
