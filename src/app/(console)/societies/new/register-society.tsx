@@ -1,6 +1,6 @@
 "use client"
 
-import { useMutation, useQueryClient } from "@tanstack/react-query"
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { CheckIcon, PlusIcon, Trash2Icon } from "lucide-react"
 import { useRouter } from "next/navigation"
 import { useCallback, useState } from "react"
@@ -12,6 +12,7 @@ import { PageHeader } from "@/components/shared/page-header"
 import { phone as fmtPhone } from "@/lib/format"
 import { toE164 } from "@/components/societies/phone"
 import { EntryNoteField, LocationField } from "@/components/societies/location-field"
+import { AllowancesEditor, ServicesEditor, setupErrors, setupFrom, setupInput, type Setup } from "@/components/societies/service-setup"
 import { TowerBuilder } from "@/components/societies/tower-builder"
 import type { TowerInput } from "@/components/societies/units"
 import { Alert, AlertDescription } from "@/components/ui/alert"
@@ -30,7 +31,8 @@ const KINDS = ["lobby", "lift", "terrace", "parking", "garden", "office", "clubh
 type Kind = (typeof KINDS)[number]
 type Area = { name: string; kind: Kind; towerName: string }
 
-const STEPS = ["Details", "Plan", "Towers & flats", "Common areas", "Secretary", "Review"] as const
+const STEPS = ["Details", "Plan", "Services & prices", "Free uses & reserve", "Towers & flats", "Common areas", "Secretary", "Review"] as const
+const S = { details: 0, plan: 1, services: 2, allowances: 3, towers: 4, areas: 5, secretary: 6, review: 7 } as const
 
 const details = z.object({
   name: z.string().trim().min(2, "Enter the society’s name"),
@@ -67,6 +69,9 @@ export function RegisterSociety() {
   const [areas, setAreas] = useState<Area[]>([{ name: "Main lobby", kind: "lobby", towerName: "" }])
   const [sec, setSec] = useState({ fullName: "", phone: "", skip: false })
   const [activate, setActivate] = useState(true)
+  const { data: catalog } = useQuery({ queryKey: ["admin", "service-catalog"], queryFn: () => call(api.GET("/v1/admin/service-catalog")), staleTime: 60_000 })
+  const [edited, setSetup] = useState<Setup | null>(null)
+  const setup = edited ?? (catalog ? setupFrom(catalog, { blank: true }) : null)
 
   const plans = (lk?.plans ?? []).filter((x) => x.isActive)
   const chosenPlan = plans.find((x) => x.id === p.planId)
@@ -74,9 +79,15 @@ export function RegisterSociety() {
   const unitCount = towers.reduce((s, t) => s + t.units.length, 0)
 
   const validate = (i: number) => {
+    if (i === S.services || i === S.allowances) {
+      if (!catalog || !setup) return false
+      const e = setupErrors(setup, catalog, i === S.services ? "services" : "allowances")
+      setErrors(e)
+      return !Object.keys(e).length
+    }
     const r =
-      i === 0 ? details.safeParse(d) : i === 1 ? plan.safeParse(p) : i === 4 && !sec.skip ? secretary.safeParse(sec) : { success: true as const }
-    if (i === 3 && areas.some((a) => !a.name.trim())) {
+      i === S.details ? details.safeParse(d) : i === S.plan ? plan.safeParse(p) : i === S.secretary && !sec.skip ? secretary.safeParse(sec) : { success: true as const }
+    if (i === S.areas && areas.some((a) => !a.name.trim())) {
       setErrors({ areas: "Give every common area a name, or remove it" })
       return false
     }
@@ -106,6 +117,7 @@ export function RegisterSociety() {
         towers,
         commonAreas: areas.filter((a) => a.name.trim()).map((a) => ({ name: a.name.trim(), kind: a.kind, towerName: a.towerName || undefined, isActive: true })),
         secretary: sec.skip ? undefined : { fullName: sec.fullName.trim(), phone: toE164(sec.phone)! },
+        config: catalog && setup ? setupInput(setup, catalog) : undefined,
       }
       return call(api.POST("/v1/admin/societies", { body }))
     },
@@ -146,7 +158,9 @@ export function RegisterSociety() {
           <CardDescription>
             {[
               "Where the society is and how workers get in. The name is what residents see.",
-              "How many free visits the society gets each month, and which workers serve it.",
+              "The plan fee, and which workers serve the society.",
+              "The services this society opts for, and what each costs here. Prices start at the base price.",
+              "Free services each resident gets every month, per group, and the reserve only the secretary books from. Type every number: nothing is filled in for you.",
               "Every flat residents can join. You can add more later.",
               "Places only the secretary books for (lobby, lifts, terrace…).",
               "The secretary approves residents and books common areas. They sign in with this phone number.",
@@ -155,7 +169,7 @@ export function RegisterSociety() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          {step === 0 && (
+          {step === S.details && (
             <div className="grid gap-4 sm:grid-cols-2">
               <Field label="Society name" htmlFor="name" error={err("name")} className="sm:col-span-2">
                 <Input id="name" value={d.name} onChange={(e) => setD({ ...d, name: e.target.value })} placeholder="Prestige Lakeside Habitat" autoFocus />
@@ -187,7 +201,7 @@ export function RegisterSociety() {
             </div>
           )}
 
-          {step === 1 && (
+          {step === S.plan && (
             <div className="flex flex-col gap-5">
               <div className="grid gap-1.5">
                 <Label>Plan</Label>
@@ -200,7 +214,6 @@ export function RegisterSociety() {
                       className={`rounded-lg border p-3 text-left transition-colors hover:bg-muted/50 ${p.planId === x.id ? "border-primary ring-2 ring-primary/20" : ""}`}
                     >
                       <p className="text-sm font-medium">{x.name}</p>
-                      <p className="text-xs text-muted-foreground">{x.pool} free visits / month</p>
                       <p className="mt-1 text-sm tabular">{money(x.fee)}<span className="text-xs text-muted-foreground"> / month</span></p>
                     </button>
                   ))}
@@ -226,9 +239,13 @@ export function RegisterSociety() {
             </div>
           )}
 
-          {step === 2 && <TowerBuilder onChange={onTowers} />}
+          {step === S.services && (catalog && setup ? <ServicesEditor cfg={catalog} value={setup} onChange={setSetup} errors={errors} /> : <p className="text-sm text-muted-foreground">Loading services…</p>)}
 
-          {step === 3 && (
+          {step === S.allowances && (catalog && setup ? <AllowancesEditor cfg={catalog} value={setup} onChange={setSetup} errors={errors} /> : <p className="text-sm text-muted-foreground">Loading…</p>)}
+
+          {step === S.towers && <TowerBuilder onChange={onTowers} />}
+
+          {step === S.areas && (
             <div className="flex flex-col gap-2">
               {areas.map((a, i) => (
                 <div key={i} className="grid grid-cols-2 gap-2 sm:grid-cols-[1fr_10rem_10rem_2rem]">
@@ -256,7 +273,7 @@ export function RegisterSociety() {
             </div>
           )}
 
-          {step === 4 && (
+          {step === S.secretary && (
             <div className="flex flex-col gap-4">
               <div className="grid gap-4 sm:grid-cols-2">
                 <Field label="Full name" htmlFor="sname" error={err("fullName")}>
@@ -273,7 +290,7 @@ export function RegisterSociety() {
             </div>
           )}
 
-          {step === 5 && (
+          {step === S.review && (
             <div className="flex flex-col gap-4 text-sm">
               <dl className="grid gap-3 sm:grid-cols-2">
                 <div><dt className="text-xs text-muted-foreground">Society</dt><dd className="font-medium">{d.name}</dd><dd className="text-muted-foreground">{[d.addressLine, d.locality, d.city, d.state, d.pincode].filter(Boolean).join(", ")}</dd></div>
@@ -282,7 +299,16 @@ export function RegisterSociety() {
                   <dd>{pin ? <a href={mapsViewUrl(pin)} target="_blank" rel="noreferrer" className="tabular text-primary underline-offset-4 hover:underline">{pinLabel(pin)}</a> : "Not set"}</dd>
                   {entryNote.trim() && <dd className="text-muted-foreground">{entryNote.trim()}</dd>}
                 </div>
-                <div><dt className="text-xs text-muted-foreground">Plan</dt><dd className="font-medium">{chosenPlan?.name}</dd><dd className="text-muted-foreground">{chosenPlan?.pool} visits · {money(chosenPlan?.fee)} / month · bills on day {p.billingDay}</dd></div>
+                <div><dt className="text-xs text-muted-foreground">Plan</dt><dd className="font-medium">{chosenPlan?.name}</dd><dd className="text-muted-foreground">{money(chosenPlan?.fee)} / month · bills on day {p.billingDay}</dd></div>
+                <div>
+                  <dt className="text-xs text-muted-foreground">Services</dt>
+                  <dd>{catalog?.services.filter((c) => setup?.services.includes(c.categoryId)).map((c) => c.name).join(", ") || "None"}</dd>
+                </div>
+                <div>
+                  <dt className="text-xs text-muted-foreground">Free uses per resident / month</dt>
+                  <dd>{catalog?.allowances.map((a) => `${a.group.name} ${setup?.allowances[a.group.id] || 0}`).join(" · ")}</dd>
+                  <dd className="text-muted-foreground">Society reserve {setup?.reserve || 0} visits / month</dd>
+                </div>
                 <div><dt className="text-xs text-muted-foreground">Workers from</dt><dd>{chosenArea ? `${chosenArea.name}, ${chosenArea.city}` : "—"}</dd></div>
                 <div><dt className="text-xs text-muted-foreground">Join code</dt><dd>{p.joinCode || "Generated when created"}</dd></div>
                 <div><dt className="text-xs text-muted-foreground">Flats</dt><dd>{towers.length} towers, {unitCount} flats</dd></div>
