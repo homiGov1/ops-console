@@ -62,7 +62,7 @@ export function PaymentsView() {
           <>
             <SearchInput value={url.get("q")} onChange={(v) => url.set({ q: v })} placeholder="Payment or gateway ID" />
             <SimpleSelect value={url.get("status")} onChange={(v) => url.set({ status: v })} allowClear="Any status" size="sm" className="w-36" options={opts(["succeeded", "failed", "pending", "created", "refunded", "partially_refunded", "cancelled"])} />
-            <SimpleSelect value={url.get("purpose")} onChange={(v) => url.set({ purpose: v })} allowClear="Any purpose" size="sm" className="w-40" options={opts(["booking_labour", "parts", "late_cancel_fee", "society_invoice"])} />
+            <SimpleSelect value={url.get("purpose")} onChange={(v) => url.set({ purpose: v })} allowClear="Any purpose" size="sm" className="w-40" options={opts(["booking_labour", "parts", "late_cancel_fee", "society_invoice", "maintenance", "addon_pack", "booking_extension"])} />
             <SimpleSelect value={url.get("societyId")} onChange={(v) => url.set({ societyId: v })} allowClear="Any society" size="sm" className="w-44" options={(lk?.societies ?? []).map((s) => ({ value: s.id, label: s.name }))} />
             <DateRange from={url.get("from")} to={url.get("to")} onChange={(p) => url.set(p)} />
           </>
@@ -126,7 +126,7 @@ export function LedgerView() {
         onPageChange={(p) => url.set({ page: p }, { resetPage: false })} exportName="ledger"
         toolbar={
           <>
-            <SimpleSelect value={url.get("type")} onChange={(v) => url.set({ type: v })} allowClear="Any type" size="sm" className="w-40" options={opts(["plan_fee", "labour_pool", "labour_self_pay", "parts", "emergency_society", "late_cancel_fee", "refund", "invoice_payment"])} />
+            <SimpleSelect value={url.get("type")} onChange={(v) => url.set({ type: v })} allowClear="Any type" size="sm" className="w-40" options={opts(["plan_fee", "labour_pool", "labour_allowance", "labour_self_pay", "parts", "emergency_society", "late_cancel_fee", "refund", "invoice_payment", "maintenance_payment", "addon_pack_payment", "extension_payment"])} />
             <SimpleSelect value={url.get("societyId")} onChange={(v) => url.set({ societyId: v })} allowClear="Any society" size="sm" className="w-44" options={(lk?.societies ?? []).map((s) => ({ value: s.id, label: s.name }))} />
             <DateRange from={url.get("from")} to={url.get("to")} onChange={(p) => url.set(p)} />
           </>

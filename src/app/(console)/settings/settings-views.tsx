@@ -310,24 +310,44 @@ export function AdminsSettings() {
 // ── Catalog (read-only) ─────────────────────────────────────────────────────
 export function CatalogSettings() {
   const { data, isLoading } = useQuery({ queryKey: ["catalog"], queryFn: () => call(api.GET("/v1/catalog")) })
+  const { data: groups } = useQuery({ queryKey: ["admin", "groups"], queryFn: () => call(api.GET("/v1/admin/groups")) })
   return (
     <>
       <div>
+        <h2 className="font-semibold">Service groups</h2>
+        <p className="text-sm text-muted-foreground">Free uses are counted per group. Each society’s numbers are set on its page. Read-only.</p>
+      </div>
+      <div className="grid gap-3 sm:grid-cols-2">
+        {groups?.map((g) => (
+          <Card key={g.id} size="sm">
+            <CardHeader>
+              <CardTitle>{g.name}</CardTitle>
+              <CardDescription>
+                {{ resident_allowance: "Free uses per resident", common_area: "Secretary only · society reserve and maintenance", addon: "Paid add-ons · one-off or monthly pack" }[g.kind] ?? g.kind}
+                {g.countingUnit === "worker_day" ? " · 1 use = 1 worker-day" : ""}
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="text-sm text-muted-foreground">
+              {g.categories.filter((c) => c.isActive).map((c) => c.name).join(", ") || "No services"}
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+      <div>
         <h2 className="font-semibold">Catalog</h2>
-        <p className="text-sm text-muted-foreground">Services and prices residents see. Read-only here for now.</p>
+        <p className="text-sm text-muted-foreground">Services and base prices. Each society’s own prices are set on its page.</p>
       </div>
       {isLoading && <Skeleton className="h-40 w-full" />}
       {data?.categories.map((c) => (
         <Card key={c.id} size="sm">
           <CardHeader>
             <CardTitle>{c.name}</CardTitle>
-            <CardDescription>{c.tagline ?? c.description} · for {label(c.allowedTargets)}</CardDescription>
+            <CardDescription>{c.group ? `${c.group.name} · ` : ""}{c.tagline ?? c.description} · for {label(c.allowedTargets)}</CardDescription>
           </CardHeader>
           <CardContent className="flex flex-col divide-y text-sm">
             {c.items.map((i) => (
               <div key={i.id} className="flex items-center gap-2 py-1.5">
                 <span className="flex-1">{i.name}</span>
-                {i.coveredByPool && <StatusBadge tone="success">Free visit</StatusBadge>}
                 <span className="w-20 text-right tabular">{money(i.price)}</span>
               </div>
             ))}

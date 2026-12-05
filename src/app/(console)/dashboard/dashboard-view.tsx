@@ -80,12 +80,12 @@ export function DashboardView() {
 
         <Card>
           <CardHeader>
-            <CardTitle>Free visits this month</CardTitle>
-            <CardDescription>Each society’s pool</CardDescription>
+            <CardTitle>Society reserves this month</CardTitle>
+            <CardDescription>Visits only the secretary books</CardDescription>
           </CardHeader>
           <CardContent className="flex flex-col gap-4">
             {!d && <Skeleton className="h-24 w-full" />}
-            {d?.pools.map((p) => {
+            {d?.reserves.map((p) => {
               const pct = p.total ? Math.round((p.used / p.total) * 100) : 0
               return (
                 <Link key={p.societyId} href={`/societies/${p.societyId}`} className="group flex flex-col gap-1.5">
@@ -99,7 +99,50 @@ export function DashboardView() {
                 </Link>
               )
             })}
-            {d && !d.pools.length && <p className="text-sm text-muted-foreground">No active societies yet.</p>}
+            {d && !d.reserves.length && <p className="text-sm text-muted-foreground">No active societies yet.</p>}
+          </CardContent>
+        </Card>
+      </div>
+
+      <div className="grid gap-4 lg:grid-cols-2">
+        <Card>
+          <CardHeader>
+            <CardTitle>Free uses this month</CardTitle>
+            <CardDescription>All residents, per group</CardDescription>
+          </CardHeader>
+          <CardContent className="flex flex-col gap-4">
+            {!d && <Skeleton className="h-16 w-full" />}
+            {d?.freeUses.map((g) => {
+              const pct = g.total ? Math.round((g.used / g.total) * 100) : 0
+              return (
+                <div key={g.groupId} className="flex flex-col gap-1.5">
+                  <div className="flex items-baseline justify-between gap-2 text-sm">
+                    <span className="font-medium">{g.name}</span>
+                    <span className="text-xs text-muted-foreground tabular">{g.used} used of {g.total}</span>
+                  </div>
+                  <div className="h-2 overflow-hidden rounded-full bg-muted">
+                    <div className="h-full rounded-full bg-primary" style={{ width: `${Math.min(pct, 100)}%` }} />
+                  </div>
+                </div>
+              )
+            })}
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader>
+            <CardTitle>Maintenance this month</CardTitle>
+            <CardDescription>Bills raised for every society’s flats</CardDescription>
+          </CardHeader>
+          <CardContent>
+            {!d ? (
+              <Skeleton className="h-16 w-full" />
+            ) : (
+              <dl className="grid grid-cols-3 gap-3 text-sm">
+                <div><dt className="text-xs text-muted-foreground">Collected</dt><dd className="text-lg font-medium tabular">{money(d.maintenance.collected)}</dd></div>
+                <div><dt className="text-xs text-muted-foreground">Outstanding</dt><dd className="text-lg font-medium tabular">{money(d.maintenance.outstanding)}</dd></div>
+                <div><dt className="text-xs text-muted-foreground">Flats unpaid</dt><dd className="text-lg font-medium tabular">{d.maintenance.unpaidFlats} <span className="text-xs text-muted-foreground">of {d.maintenance.billed}</span></dd></div>
+              </dl>
+            )}
           </CardContent>
         </Card>
       </div>

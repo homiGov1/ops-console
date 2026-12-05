@@ -34,7 +34,7 @@ export function BookingsView() {
     status: url.get("status") || undefined,
     kind: (url.get("kind") || undefined) as "standard" | "emergency" | undefined,
     societyId: url.get("society") || undefined,
-    funding: (url.get("funding") || undefined) as "society_pool" | undefined,
+    funding: (url.get("funding") || undefined) as "society_pool" | "resident_allowance" | "addon_pack" | "self_pay" | "society_billed" | undefined,
     from: url.get("from") || undefined,
     to: url.get("to") || undefined,
     sort: (url.get("sort") || "created_at") as "created_at" | "window_start" | "status",
@@ -85,7 +85,9 @@ export function BookingsView() {
               value={url.get("funding")}
               onChange={(v) => url.set({ funding: v })}
               options={[
-                { value: "society_pool", label: "Society pool" },
+                { value: "resident_allowance", label: "Free use" },
+                { value: "society_pool", label: "Society reserve" },
+                { value: "addon_pack", label: "Add-on pack" },
                 { value: "self_pay", label: "Self pay" },
                 { value: "society_billed", label: "Society billed" },
               ]}
