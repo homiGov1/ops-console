@@ -339,6 +339,17 @@ export interface paths {
                     };
                     content: {
                         "application/json": {
+                            /** @description Service groups in display order */
+                            groups: {
+                                /** Format: uuid */
+                                id: string;
+                                slug: string;
+                                name: string;
+                                /** @enum {string} */
+                                kind: "resident_allowance" | "common_area" | "addon";
+                                /** @enum {string} */
+                                countingUnit: "visit" | "worker_day";
+                            }[];
                             categories: {
                                 /** Format: uuid */
                                 id: string;
@@ -353,15 +364,26 @@ export interface paths {
                                 allowedTargets: "unit" | "common_area" | "both";
                                 typicalMinMinutes: number | null;
                                 typicalMaxMinutes: number | null;
+                                /** @description Home repairs and Civil & carpentry use free uses; common area is secretary-only; add-ons are always paid */
+                                group: {
+                                    /** Format: uuid */
+                                    id: string;
+                                    slug: string;
+                                    name: string;
+                                    /** @enum {string} */
+                                    kind: "resident_allowance" | "common_area" | "addon";
+                                    /** @enum {string} */
+                                    countingUnit: "visit" | "worker_day";
+                                };
                                 items: {
                                     /** Format: uuid */
                                     id: string;
                                     slug: string;
                                     name: string;
                                     description: string | null;
+                                    /** @description The society’s price (set by homiGo ops), else the base price */
                                     price: number;
                                     estMinutes: number | null;
-                                    coveredByPool: boolean;
                                     /** @enum {string} */
                                     allowedTargets: "unit" | "common_area" | "both";
                                 }[];
@@ -654,6 +676,1482 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/resident/addons": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Add-ons your society offers, at its prices */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            savingPercent: number;
+                            items: {
+                                /** Format: uuid */
+                                serviceItemId: string;
+                                name: string;
+                                /** Format: uuid */
+                                categoryId: string;
+                                categoryName: string;
+                                icon: string | null;
+                                price: number;
+                            }[];
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/resident/packs/quote": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description Add-ons and how many times a month */
+                        items: {
+                            /** Format: uuid */
+                            serviceItemId: string;
+                            visitsPerMonth: number;
+                        }[];
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            lines: {
+                                /** Format: uuid */
+                                serviceItemId: string;
+                                name: string;
+                                categoryName: string;
+                                visitsPerMonth: number;
+                                unitPrice: number;
+                                lineTotal: number;
+                            }[];
+                            gross: number;
+                            saving: number;
+                            /** @description Pack saving from settings (set by homiGo ops) */
+                            savingPercent: number;
+                            /** @description Monthly total */
+                            amount: number;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/resident/packs/current": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            id: string;
+                            /** @enum {string} */
+                            status: "active" | "paused";
+                            cancelAtPeriodEnd: boolean;
+                            /** @description This month */
+                            current: {
+                                /** Format: uuid */
+                                id: string;
+                                periodStart: string;
+                                periodEnd: string;
+                                dueDate: string;
+                                amount: number;
+                                saving: number;
+                                /** @enum {string} */
+                                status: "due" | "paid" | "overdue" | "lapsed";
+                            } | null;
+                            /** @description The oldest period still to pay (this month or next) */
+                            unpaid: {
+                                /** Format: uuid */
+                                id: string;
+                                periodStart: string;
+                                periodEnd: string;
+                                dueDate: string;
+                                amount: number;
+                                saving: number;
+                                /** @enum {string} */
+                                status: "due" | "paid" | "overdue" | "lapsed";
+                            } | null;
+                            /** @description This month’s visits; empty until the month is paid */
+                            visits: {
+                                /** Format: uuid */
+                                serviceItemId: string;
+                                name: string;
+                                total: number;
+                                used: number;
+                                remaining: number;
+                            }[];
+                            /** @description What this month’s pack contains */
+                            items: {
+                                /** Format: uuid */
+                                serviceItemId: string;
+                                name: string;
+                                categoryName: string;
+                                visitsPerMonth: number;
+                                unitPrice: number;
+                                lineTotal: number;
+                                effectiveFrom: string;
+                            }[];
+                            /** @description A change that starts next month */
+                            nextItems: {
+                                /** Format: uuid */
+                                serviceItemId: string;
+                                name: string;
+                                categoryName: string;
+                                visitsPerMonth: number;
+                                unitPrice: number;
+                                lineTotal: number;
+                                effectiveFrom: string;
+                            }[] | null;
+                        } | null;
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/resident/packs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Start a monthly pack; this month’s period is issued to pay */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description Add-ons and how many times a month */
+                        items: {
+                            /** Format: uuid */
+                            serviceItemId: string;
+                            visitsPerMonth: number;
+                        }[];
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            id: string;
+                            /** @enum {string} */
+                            status: "active" | "paused";
+                            cancelAtPeriodEnd: boolean;
+                            /** @description This month */
+                            current: {
+                                /** Format: uuid */
+                                id: string;
+                                periodStart: string;
+                                periodEnd: string;
+                                dueDate: string;
+                                amount: number;
+                                saving: number;
+                                /** @enum {string} */
+                                status: "due" | "paid" | "overdue" | "lapsed";
+                            } | null;
+                            /** @description The oldest period still to pay (this month or next) */
+                            unpaid: {
+                                /** Format: uuid */
+                                id: string;
+                                periodStart: string;
+                                periodEnd: string;
+                                dueDate: string;
+                                amount: number;
+                                saving: number;
+                                /** @enum {string} */
+                                status: "due" | "paid" | "overdue" | "lapsed";
+                            } | null;
+                            /** @description This month’s visits; empty until the month is paid */
+                            visits: {
+                                /** Format: uuid */
+                                serviceItemId: string;
+                                name: string;
+                                total: number;
+                                used: number;
+                                remaining: number;
+                            }[];
+                            /** @description What this month’s pack contains */
+                            items: {
+                                /** Format: uuid */
+                                serviceItemId: string;
+                                name: string;
+                                categoryName: string;
+                                visitsPerMonth: number;
+                                unitPrice: number;
+                                lineTotal: number;
+                                effectiveFrom: string;
+                            }[];
+                            /** @description A change that starts next month */
+                            nextItems: {
+                                /** Format: uuid */
+                                serviceItemId: string;
+                                name: string;
+                                categoryName: string;
+                                visitsPerMonth: number;
+                                unitPrice: number;
+                                lineTotal: number;
+                                effectiveFrom: string;
+                            }[] | null;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/resident/packs/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Change the pack from next month */
+        patch: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description Add-ons and how many times a month */
+                        items: {
+                            /** Format: uuid */
+                            serviceItemId: string;
+                            visitsPerMonth: number;
+                        }[];
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            id: string;
+                            /** @enum {string} */
+                            status: "active" | "paused";
+                            cancelAtPeriodEnd: boolean;
+                            /** @description This month */
+                            current: {
+                                /** Format: uuid */
+                                id: string;
+                                periodStart: string;
+                                periodEnd: string;
+                                dueDate: string;
+                                amount: number;
+                                saving: number;
+                                /** @enum {string} */
+                                status: "due" | "paid" | "overdue" | "lapsed";
+                            } | null;
+                            /** @description The oldest period still to pay (this month or next) */
+                            unpaid: {
+                                /** Format: uuid */
+                                id: string;
+                                periodStart: string;
+                                periodEnd: string;
+                                dueDate: string;
+                                amount: number;
+                                saving: number;
+                                /** @enum {string} */
+                                status: "due" | "paid" | "overdue" | "lapsed";
+                            } | null;
+                            /** @description This month’s visits; empty until the month is paid */
+                            visits: {
+                                /** Format: uuid */
+                                serviceItemId: string;
+                                name: string;
+                                total: number;
+                                used: number;
+                                remaining: number;
+                            }[];
+                            /** @description What this month’s pack contains */
+                            items: {
+                                /** Format: uuid */
+                                serviceItemId: string;
+                                name: string;
+                                categoryName: string;
+                                visitsPerMonth: number;
+                                unitPrice: number;
+                                lineTotal: number;
+                                effectiveFrom: string;
+                            }[];
+                            /** @description A change that starts next month */
+                            nextItems: {
+                                /** Format: uuid */
+                                serviceItemId: string;
+                                name: string;
+                                categoryName: string;
+                                visitsPerMonth: number;
+                                unitPrice: number;
+                                lineTotal: number;
+                                effectiveFrom: string;
+                            }[] | null;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+            };
+        };
+        trace?: never;
+    };
+    "/v1/resident/packs/{id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Cancel: a paid month runs to its end, unpaid months are dropped */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            id: string;
+                            /** @enum {string} */
+                            status: "active" | "paused";
+                            cancelAtPeriodEnd: boolean;
+                            /** @description This month */
+                            current: {
+                                /** Format: uuid */
+                                id: string;
+                                periodStart: string;
+                                periodEnd: string;
+                                dueDate: string;
+                                amount: number;
+                                saving: number;
+                                /** @enum {string} */
+                                status: "due" | "paid" | "overdue" | "lapsed";
+                            } | null;
+                            /** @description The oldest period still to pay (this month or next) */
+                            unpaid: {
+                                /** Format: uuid */
+                                id: string;
+                                periodStart: string;
+                                periodEnd: string;
+                                dueDate: string;
+                                amount: number;
+                                saving: number;
+                                /** @enum {string} */
+                                status: "due" | "paid" | "overdue" | "lapsed";
+                            } | null;
+                            /** @description This month’s visits; empty until the month is paid */
+                            visits: {
+                                /** Format: uuid */
+                                serviceItemId: string;
+                                name: string;
+                                total: number;
+                                used: number;
+                                remaining: number;
+                            }[];
+                            /** @description What this month’s pack contains */
+                            items: {
+                                /** Format: uuid */
+                                serviceItemId: string;
+                                name: string;
+                                categoryName: string;
+                                visitsPerMonth: number;
+                                unitPrice: number;
+                                lineTotal: number;
+                                effectiveFrom: string;
+                            }[];
+                            /** @description A change that starts next month */
+                            nextItems: {
+                                /** Format: uuid */
+                                serviceItemId: string;
+                                name: string;
+                                categoryName: string;
+                                visitsPerMonth: number;
+                                unitPrice: number;
+                                lineTotal: number;
+                                effectiveFrom: string;
+                            }[] | null;
+                        } | null;
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/resident/packs/periods/{id}/pay": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Pay a month of the pack (Razorpay checkout, or dev payments without keys) */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @enum {string} */
+                        method: "upi" | "card" | "netbanking";
+                        /**
+                         * @description Dev payments only (no Razorpay keys)
+                         * @default success
+                         * @enum {string}
+                         */
+                        simulate?: "success" | "failure";
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            pack: {
+                                /** Format: uuid */
+                                id: string;
+                                /** @enum {string} */
+                                status: "active" | "paused";
+                                cancelAtPeriodEnd: boolean;
+                                /** @description This month */
+                                current: {
+                                    /** Format: uuid */
+                                    id: string;
+                                    periodStart: string;
+                                    periodEnd: string;
+                                    dueDate: string;
+                                    amount: number;
+                                    saving: number;
+                                    /** @enum {string} */
+                                    status: "due" | "paid" | "overdue" | "lapsed";
+                                } | null;
+                                /** @description The oldest period still to pay (this month or next) */
+                                unpaid: {
+                                    /** Format: uuid */
+                                    id: string;
+                                    periodStart: string;
+                                    periodEnd: string;
+                                    dueDate: string;
+                                    amount: number;
+                                    saving: number;
+                                    /** @enum {string} */
+                                    status: "due" | "paid" | "overdue" | "lapsed";
+                                } | null;
+                                /** @description This month’s visits; empty until the month is paid */
+                                visits: {
+                                    /** Format: uuid */
+                                    serviceItemId: string;
+                                    name: string;
+                                    total: number;
+                                    used: number;
+                                    remaining: number;
+                                }[];
+                                /** @description What this month’s pack contains */
+                                items: {
+                                    /** Format: uuid */
+                                    serviceItemId: string;
+                                    name: string;
+                                    categoryName: string;
+                                    visitsPerMonth: number;
+                                    unitPrice: number;
+                                    lineTotal: number;
+                                    effectiveFrom: string;
+                                }[];
+                                /** @description A change that starts next month */
+                                nextItems: {
+                                    /** Format: uuid */
+                                    serviceItemId: string;
+                                    name: string;
+                                    categoryName: string;
+                                    visitsPerMonth: number;
+                                    unitPrice: number;
+                                    lineTotal: number;
+                                    effectiveFrom: string;
+                                }[] | null;
+                            } | null;
+                            /** @description Open url in the browser (append ?return=<app url>), then call /payments/{paymentId}/sync */
+                            checkout: {
+                                /** Format: uuid */
+                                paymentId: string;
+                                url: string;
+                            } | null;
+                            paymentStatus: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                502: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/resident/maintenance": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** What is due, and every bill of your flat */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @description Same as Home: null when nothing is unpaid */
+                            due: {
+                                /**
+                                 * @description due = blue card (E1), dueSoon = amber (E2, ≤3 days), overdue = red (E4)
+                                 * @enum {string}
+                                 */
+                                state: "due" | "dueSoon" | "overdue";
+                                /** @description Sum of every unpaid bill */
+                                amount: number;
+                                /** @description Due date of the oldest unpaid bill */
+                                dueDate: string;
+                                daysLeft: number | null;
+                                daysLate: number | null;
+                                /** @description period_start of each unpaid bill, oldest first */
+                                months: string[];
+                                billIds: string[];
+                                /** Format: uuid */
+                                oldestBillId: string;
+                                /** @description Services on the oldest bill */
+                                serviceCount: number;
+                            } | null;
+                            /** @description Newest first (Z04 history) */
+                            bills: {
+                                /** Format: uuid */
+                                id: string;
+                                /** @description First day of the month the bill covers */
+                                periodStart: string;
+                                dueDate: string;
+                                amount: number;
+                                /** @enum {string} */
+                                status: "due" | "paid" | "overdue" | "waived";
+                                paidAt: string | null;
+                                /** @enum {string|null} */
+                                paidVia: "online" | "cash" | "cheque" | "bank_transfer" | null;
+                                unitLabel: string;
+                                /** @description Cheque number / transfer reference for offline payments */
+                                reference: string | null;
+                                /** @description Secretary who recorded an offline payment */
+                                markedBy: string | null;
+                                /** @description Snapshotted when the bill was issued */
+                                lines: {
+                                    name: string;
+                                    amount: number;
+                                }[];
+                                reminders: {
+                                    sentAt: string;
+                                    sentBy: string | null;
+                                }[];
+                            }[];
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/resident/maintenance/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            id: string;
+                            /** @description First day of the month the bill covers */
+                            periodStart: string;
+                            dueDate: string;
+                            amount: number;
+                            /** @enum {string} */
+                            status: "due" | "paid" | "overdue" | "waived";
+                            paidAt: string | null;
+                            /** @enum {string|null} */
+                            paidVia: "online" | "cash" | "cheque" | "bank_transfer" | null;
+                            unitLabel: string;
+                            /** @description Cheque number / transfer reference for offline payments */
+                            reference: string | null;
+                            /** @description Secretary who recorded an offline payment */
+                            markedBy: string | null;
+                            /** @description Snapshotted when the bill was issued */
+                            lines: {
+                                name: string;
+                                amount: number;
+                            }[];
+                            reminders: {
+                                sentAt: string;
+                                sentBy: string | null;
+                            }[];
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/resident/maintenance/{id}/pay": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Pay this bill and any older unpaid ones in one payment (Razorpay checkout, or dev payments without keys) */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @enum {string} */
+                        method: "upi" | "card" | "netbanking";
+                        /**
+                         * @description Dev payments only (no Razorpay keys)
+                         * @default success
+                         * @enum {string}
+                         */
+                        simulate?: "success" | "failure";
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            paidBillIds: string[];
+                            paymentStatus: string;
+                            /** @description Open url in the browser (append ?return=<app url>), then call /payments/{paymentId}/sync */
+                            checkout: {
+                                /** Format: uuid */
+                                paymentId: string;
+                                url: string;
+                            } | null;
+                            maintenance: {
+                                /** @description Same as Home: null when nothing is unpaid */
+                                due: {
+                                    /**
+                                     * @description due = blue card (E1), dueSoon = amber (E2, ≤3 days), overdue = red (E4)
+                                     * @enum {string}
+                                     */
+                                    state: "due" | "dueSoon" | "overdue";
+                                    /** @description Sum of every unpaid bill */
+                                    amount: number;
+                                    /** @description Due date of the oldest unpaid bill */
+                                    dueDate: string;
+                                    daysLeft: number | null;
+                                    daysLate: number | null;
+                                    /** @description period_start of each unpaid bill, oldest first */
+                                    months: string[];
+                                    billIds: string[];
+                                    /** Format: uuid */
+                                    oldestBillId: string;
+                                    /** @description Services on the oldest bill */
+                                    serviceCount: number;
+                                } | null;
+                                /** @description Newest first (Z04 history) */
+                                bills: {
+                                    /** Format: uuid */
+                                    id: string;
+                                    /** @description First day of the month the bill covers */
+                                    periodStart: string;
+                                    dueDate: string;
+                                    amount: number;
+                                    /** @enum {string} */
+                                    status: "due" | "paid" | "overdue" | "waived";
+                                    paidAt: string | null;
+                                    /** @enum {string|null} */
+                                    paidVia: "online" | "cash" | "cheque" | "bank_transfer" | null;
+                                    unitLabel: string;
+                                    /** @description Cheque number / transfer reference for offline payments */
+                                    reference: string | null;
+                                    /** @description Secretary who recorded an offline payment */
+                                    markedBy: string | null;
+                                    /** @description Snapshotted when the bill was issued */
+                                    lines: {
+                                        name: string;
+                                        amount: number;
+                                    }[];
+                                    reminders: {
+                                        sentAt: string;
+                                        sentBy: string | null;
+                                    }[];
+                                }[];
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                502: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/resident/societies/lookup": {
         parameters: {
             query?: never;
@@ -689,6 +2187,13 @@ export interface paths {
                                 /** Format: uuid */
                                 id: string;
                                 name: string;
+                                /** @description Active flats in the register, by floor */
+                                units: {
+                                    /** Format: uuid */
+                                    id: string;
+                                    number: string;
+                                    floor: number | null;
+                                }[];
                             }[];
                         };
                     };
@@ -740,7 +2245,15 @@ export interface paths {
                         inviteToken?: string;
                         /** Format: uuid */
                         towerId: string;
-                        flat: string;
+                        /**
+                         * Format: uuid
+                         * @description Flat picked from the register (preferred)
+                         */
+                        unitId?: string;
+                        /** @description Only when the flat isn’t listed */
+                        flat?: string;
+                        /** @description Block, floor or landmark, when the flat isn’t listed */
+                        note?: string;
                         fullName: string;
                     };
                 };
@@ -773,6 +2286,19 @@ export interface paths {
                 };
                 /** @description Default Response */
                 409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                422: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -882,12 +2408,88 @@ export interface paths {
                                 escalationPhone: string | null;
                             };
                             unitLabel: string;
-                            pool: {
+                            /** @description Free uses per group this month (0 until homiGo sets them up) */
+                            allowances: {
+                                group: {
+                                    /** Format: uuid */
+                                    id: string;
+                                    slug: string;
+                                    name: string;
+                                    /** @enum {string} */
+                                    kind: "resident_allowance" | "common_area" | "addon";
+                                    /** @enum {string} */
+                                    countingUnit: "visit" | "worker_day";
+                                };
+                                /** @description Set by homiGo ops; 0 until set */
                                 total: number;
                                 used: number;
                                 remaining: number;
-                                /** @description Date the pool refills (exclusive end of the period) */
                                 resetsOn: string;
+                            }[];
+                            /** @description Society reserve left; > 0 lets an out-of-free-uses resident ask the secretary */
+                            reserveAvailable: {
+                                remaining: number;
+                            };
+                            /** @description Null when paid or no bill: hide the card */
+                            maintenanceDue: {
+                                /**
+                                 * @description due = blue card (E1), dueSoon = amber (E2, ≤3 days), overdue = red (E4)
+                                 * @enum {string}
+                                 */
+                                state: "due" | "dueSoon" | "overdue";
+                                /** @description Sum of every unpaid bill */
+                                amount: number;
+                                /** @description Due date of the oldest unpaid bill */
+                                dueDate: string;
+                                daysLeft: number | null;
+                                daysLate: number | null;
+                                /** @description period_start of each unpaid bill, oldest first */
+                                months: string[];
+                                billIds: string[];
+                                /** Format: uuid */
+                                oldestBillId: string;
+                                /** @description Services on the oldest bill */
+                                serviceCount: number;
+                            } | null;
+                            activePack: {
+                                /** Format: uuid */
+                                id: string;
+                                /** @enum {string} */
+                                status: "active" | "paused";
+                                cancelAtPeriodEnd: boolean;
+                                /** @description This month */
+                                current: {
+                                    /** Format: uuid */
+                                    id: string;
+                                    periodStart: string;
+                                    periodEnd: string;
+                                    dueDate: string;
+                                    amount: number;
+                                    saving: number;
+                                    /** @enum {string} */
+                                    status: "due" | "paid" | "overdue" | "lapsed";
+                                } | null;
+                                /** @description The oldest period still to pay (this month or next) */
+                                unpaid: {
+                                    /** Format: uuid */
+                                    id: string;
+                                    periodStart: string;
+                                    periodEnd: string;
+                                    dueDate: string;
+                                    amount: number;
+                                    saving: number;
+                                    /** @enum {string} */
+                                    status: "due" | "paid" | "overdue" | "lapsed";
+                                } | null;
+                                /** @description This month’s visits; empty until the month is paid */
+                                visits: {
+                                    /** Format: uuid */
+                                    serviceItemId: string;
+                                    name: string;
+                                    total: number;
+                                    used: number;
+                                    remaining: number;
+                                }[];
                             } | null;
                             liveBooking: {
                                 /** Format: uuid */
@@ -904,6 +2506,11 @@ export interface paths {
                                     name: string;
                                     icon: string | null;
                                     tradeLabel: string | null;
+                                    group: {
+                                        slug: string;
+                                        /** @enum {string} */
+                                        countingUnit: "visit" | "worker_day";
+                                    } | null;
                                 };
                                 item: {
                                     /** Format: uuid */
@@ -930,11 +2537,26 @@ export interface paths {
                                 /** @enum {string} */
                                 bookedByRole: "resident" | "secretary" | "admin";
                                 scheduledDate: string | null;
+                                /** @description Multi-day jobs: 1 use = 1 worker-day */
+                                days: {
+                                    /** @description Day n */
+                                    index: number;
+                                    /** @description of N booked days (1 for most jobs; Civil & carpentry can add days) */
+                                    total: number;
+                                    endsOn: string | null;
+                                    /** @description The worker tapped “Done for today” */
+                                    doneToday: boolean;
+                                    /** @description Show “Finish job” instead of “Done for today” */
+                                    isLastDay: boolean;
+                                };
                                 slotWindowId: number | null;
                                 windowStart: string | null;
                                 windowEnd: string | null;
-                                /** @enum {string} */
-                                funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit";
+                                /**
+                                 * @description society_pool = the secretary's reserve; resident_allowance = the resident's free uses; addon_pack = a paid monthly pack
+                                 * @enum {string}
+                                 */
+                                funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack";
                                 price: number;
                                 coveredAmount: number;
                                 payableAmount: number;
@@ -1021,13 +2643,23 @@ export interface paths {
                             photoUrl: string | null;
                             society: string;
                             unitLabel: string;
-                            pool: {
+                            allowances: {
+                                group: {
+                                    /** Format: uuid */
+                                    id: string;
+                                    slug: string;
+                                    name: string;
+                                    /** @enum {string} */
+                                    kind: "resident_allowance" | "common_area" | "addon";
+                                    /** @enum {string} */
+                                    countingUnit: "visit" | "worker_day";
+                                };
+                                /** @description Set by homiGo ops; 0 until set */
                                 total: number;
                                 used: number;
                                 remaining: number;
-                                /** @description Date the pool refills (exclusive end of the period) */
                                 resetsOn: string;
-                            } | null;
+                            }[];
                             pushEnabled: boolean;
                             smsEnabled: boolean;
                             /** @enum {string} */
@@ -1136,6 +2768,11 @@ export interface paths {
                                     name: string;
                                     icon: string | null;
                                     tradeLabel: string | null;
+                                    group: {
+                                        slug: string;
+                                        /** @enum {string} */
+                                        countingUnit: "visit" | "worker_day";
+                                    } | null;
                                 };
                                 item: {
                                     /** Format: uuid */
@@ -1162,11 +2799,26 @@ export interface paths {
                                 /** @enum {string} */
                                 bookedByRole: "resident" | "secretary" | "admin";
                                 scheduledDate: string | null;
+                                /** @description Multi-day jobs: 1 use = 1 worker-day */
+                                days: {
+                                    /** @description Day n */
+                                    index: number;
+                                    /** @description of N booked days (1 for most jobs; Civil & carpentry can add days) */
+                                    total: number;
+                                    endsOn: string | null;
+                                    /** @description The worker tapped “Done for today” */
+                                    doneToday: boolean;
+                                    /** @description Show “Finish job” instead of “Done for today” */
+                                    isLastDay: boolean;
+                                };
                                 slotWindowId: number | null;
                                 windowStart: string | null;
                                 windowEnd: string | null;
-                                /** @enum {string} */
-                                funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit";
+                                /**
+                                 * @description society_pool = the secretary's reserve; resident_allowance = the resident's free uses; addon_pack = a paid monthly pack
+                                 * @enum {string}
+                                 */
+                                funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack";
                                 price: number;
                                 coveredAmount: number;
                                 payableAmount: number;
@@ -1211,6 +2863,11 @@ export interface paths {
                                     name: string;
                                     icon: string | null;
                                     tradeLabel: string | null;
+                                    group: {
+                                        slug: string;
+                                        /** @enum {string} */
+                                        countingUnit: "visit" | "worker_day";
+                                    } | null;
                                 };
                                 item: {
                                     /** Format: uuid */
@@ -1237,11 +2894,26 @@ export interface paths {
                                 /** @enum {string} */
                                 bookedByRole: "resident" | "secretary" | "admin";
                                 scheduledDate: string | null;
+                                /** @description Multi-day jobs: 1 use = 1 worker-day */
+                                days: {
+                                    /** @description Day n */
+                                    index: number;
+                                    /** @description of N booked days (1 for most jobs; Civil & carpentry can add days) */
+                                    total: number;
+                                    endsOn: string | null;
+                                    /** @description The worker tapped “Done for today” */
+                                    doneToday: boolean;
+                                    /** @description Show “Finish job” instead of “Done for today” */
+                                    isLastDay: boolean;
+                                };
                                 slotWindowId: number | null;
                                 windowStart: string | null;
                                 windowEnd: string | null;
-                                /** @enum {string} */
-                                funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit";
+                                /**
+                                 * @description society_pool = the secretary's reserve; resident_allowance = the resident's free uses; addon_pack = a paid monthly pack
+                                 * @enum {string}
+                                 */
+                                funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack";
                                 price: number;
                                 coveredAmount: number;
                                 payableAmount: number;
@@ -1297,10 +2969,10 @@ export interface paths {
                         scheduledDate: string;
                         slotWindowId: number;
                         /**
-                         * @description Use a free society visit, or pay for labour yourself
+                         * @description A free use (Home repairs / Civil & carpentry), a monthly-pack visit (add-ons), or pay now. The server re-checks.
                          * @enum {string}
                          */
-                        payWith: "pool" | "self";
+                        payWith: "allowance" | "pack" | "self";
                     };
                 };
             };
@@ -1326,6 +2998,11 @@ export interface paths {
                                 name: string;
                                 icon: string | null;
                                 tradeLabel: string | null;
+                                group: {
+                                    slug: string;
+                                    /** @enum {string} */
+                                    countingUnit: "visit" | "worker_day";
+                                } | null;
                             };
                             item: {
                                 /** Format: uuid */
@@ -1352,11 +3029,26 @@ export interface paths {
                             /** @enum {string} */
                             bookedByRole: "resident" | "secretary" | "admin";
                             scheduledDate: string | null;
+                            /** @description Multi-day jobs: 1 use = 1 worker-day */
+                            days: {
+                                /** @description Day n */
+                                index: number;
+                                /** @description of N booked days (1 for most jobs; Civil & carpentry can add days) */
+                                total: number;
+                                endsOn: string | null;
+                                /** @description The worker tapped “Done for today” */
+                                doneToday: boolean;
+                                /** @description Show “Finish job” instead of “Done for today” */
+                                isLastDay: boolean;
+                            };
                             slotWindowId: number | null;
                             windowStart: string | null;
                             windowEnd: string | null;
-                            /** @enum {string} */
-                            funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit";
+                            /**
+                             * @description society_pool = the secretary's reserve; resident_allowance = the resident's free uses; addon_pack = a paid monthly pack
+                             * @enum {string}
+                             */
+                            funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack";
                             price: number;
                             coveredAmount: number;
                             payableAmount: number;
@@ -1458,6 +3150,21 @@ export interface paths {
                                 failureReason: string | null;
                                 createdAt: string;
                             }[];
+                            extensions: {
+                                /** Format: uuid */
+                                id: string;
+                                extraDays: number;
+                                freeDays: number;
+                                paidDays: number;
+                                amount: number;
+                                /** @enum {string} */
+                                status: "pending_payment" | "applied" | "cancelled";
+                                newEndDate: string;
+                                createdAt: string;
+                                appliedAt: string | null;
+                            }[];
+                            /** @description Civil & carpentry job under way, caller is the resident or code holder, nothing pending */
+                            canExtend: boolean;
                             /** @description Problems can be reported until this time */
                             disputeDeadline: string | null;
                             /** @description Cancel before this to get the free visit back */
@@ -1551,6 +3258,11 @@ export interface paths {
                                 name: string;
                                 icon: string | null;
                                 tradeLabel: string | null;
+                                group: {
+                                    slug: string;
+                                    /** @enum {string} */
+                                    countingUnit: "visit" | "worker_day";
+                                } | null;
                             };
                             item: {
                                 /** Format: uuid */
@@ -1577,11 +3289,26 @@ export interface paths {
                             /** @enum {string} */
                             bookedByRole: "resident" | "secretary" | "admin";
                             scheduledDate: string | null;
+                            /** @description Multi-day jobs: 1 use = 1 worker-day */
+                            days: {
+                                /** @description Day n */
+                                index: number;
+                                /** @description of N booked days (1 for most jobs; Civil & carpentry can add days) */
+                                total: number;
+                                endsOn: string | null;
+                                /** @description The worker tapped “Done for today” */
+                                doneToday: boolean;
+                                /** @description Show “Finish job” instead of “Done for today” */
+                                isLastDay: boolean;
+                            };
                             slotWindowId: number | null;
                             windowStart: string | null;
                             windowEnd: string | null;
-                            /** @enum {string} */
-                            funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit";
+                            /**
+                             * @description society_pool = the secretary's reserve; resident_allowance = the resident's free uses; addon_pack = a paid monthly pack
+                             * @enum {string}
+                             */
+                            funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack";
                             price: number;
                             coveredAmount: number;
                             payableAmount: number;
@@ -1683,6 +3410,21 @@ export interface paths {
                                 failureReason: string | null;
                                 createdAt: string;
                             }[];
+                            extensions: {
+                                /** Format: uuid */
+                                id: string;
+                                extraDays: number;
+                                freeDays: number;
+                                paidDays: number;
+                                amount: number;
+                                /** @enum {string} */
+                                status: "pending_payment" | "applied" | "cancelled";
+                                newEndDate: string;
+                                createdAt: string;
+                                appliedAt: string | null;
+                            }[];
+                            /** @description Civil & carpentry job under way, caller is the resident or code holder, nothing pending */
+                            canExtend: boolean;
                             /** @description Problems can be reported until this time */
                             disputeDeadline: string | null;
                             /** @description Cancel before this to get the free visit back */
@@ -1705,6 +3447,129 @@ export interface paths {
                 };
                 /** @description Default Response */
                 404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/resident/coverage": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Before booking: price, free uses / pack visits left after this, and which ways to pay are open */
+        get: {
+            parameters: {
+                query: {
+                    categoryId: string;
+                    serviceItemId?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            group: {
+                                /** Format: uuid */
+                                id: string;
+                                slug: string;
+                                name: string;
+                                /** @enum {string} */
+                                kind: "resident_allowance" | "common_area" | "addon";
+                                /** @enum {string} */
+                                countingUnit: "visit" | "worker_day";
+                            };
+                            /** @description Society price for the picked item (labour) */
+                            price: number | null;
+                            /** @description Home repairs / Civil & carpentry only; remaining already counts open bookings waiting for a worker */
+                            allowance: {
+                                total: number;
+                                used: number;
+                                remaining: number;
+                                remainingAfter: number;
+                                resetsOn: string;
+                            } | null;
+                            /** @description Add-ons covered by a paid monthly pack */
+                            pack: {
+                                /** Format: uuid */
+                                packId: string;
+                                total: number;
+                                used: number;
+                                remaining: number;
+                                remainingAfter: number;
+                            } | null;
+                            reserveRemaining: number;
+                            options: {
+                                /** @description Book with a free use */
+                                allowance: boolean;
+                                /** @description Book against the monthly pack (₹0) */
+                                pack: boolean;
+                                /** @description Out of free uses and the reserve has visits: send a request */
+                                askSecretary: boolean;
+                                /** @description Pay now */
+                                self: boolean;
+                            };
+                            /** @enum {string|null} */
+                            recommended: "allowance" | "pack" | "askSecretary" | "self" | null;
+                            /** @description Common-area services: only the secretary books these */
+                            secretaryOnly: boolean;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -1794,6 +3659,11 @@ export interface paths {
                                 name: string;
                                 icon: string | null;
                                 tradeLabel: string | null;
+                                group: {
+                                    slug: string;
+                                    /** @enum {string} */
+                                    countingUnit: "visit" | "worker_day";
+                                } | null;
                             };
                             item: {
                                 /** Format: uuid */
@@ -1820,11 +3690,26 @@ export interface paths {
                             /** @enum {string} */
                             bookedByRole: "resident" | "secretary" | "admin";
                             scheduledDate: string | null;
+                            /** @description Multi-day jobs: 1 use = 1 worker-day */
+                            days: {
+                                /** @description Day n */
+                                index: number;
+                                /** @description of N booked days (1 for most jobs; Civil & carpentry can add days) */
+                                total: number;
+                                endsOn: string | null;
+                                /** @description The worker tapped “Done for today” */
+                                doneToday: boolean;
+                                /** @description Show “Finish job” instead of “Done for today” */
+                                isLastDay: boolean;
+                            };
                             slotWindowId: number | null;
                             windowStart: string | null;
                             windowEnd: string | null;
-                            /** @enum {string} */
-                            funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit";
+                            /**
+                             * @description society_pool = the secretary's reserve; resident_allowance = the resident's free uses; addon_pack = a paid monthly pack
+                             * @enum {string}
+                             */
+                            funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack";
                             price: number;
                             coveredAmount: number;
                             payableAmount: number;
@@ -1926,6 +3811,21 @@ export interface paths {
                                 failureReason: string | null;
                                 createdAt: string;
                             }[];
+                            extensions: {
+                                /** Format: uuid */
+                                id: string;
+                                extraDays: number;
+                                freeDays: number;
+                                paidDays: number;
+                                amount: number;
+                                /** @enum {string} */
+                                status: "pending_payment" | "applied" | "cancelled";
+                                newEndDate: string;
+                                createdAt: string;
+                                appliedAt: string | null;
+                            }[];
+                            /** @description Civil & carpentry job under way, caller is the resident or code holder, nothing pending */
+                            canExtend: boolean;
                             /** @description Problems can be reported until this time */
                             disputeDeadline: string | null;
                             /** @description Cancel before this to get the free visit back */
@@ -2129,6 +4029,11 @@ export interface paths {
                                 name: string;
                                 icon: string | null;
                                 tradeLabel: string | null;
+                                group: {
+                                    slug: string;
+                                    /** @enum {string} */
+                                    countingUnit: "visit" | "worker_day";
+                                } | null;
                             };
                             item: {
                                 /** Format: uuid */
@@ -2155,11 +4060,26 @@ export interface paths {
                             /** @enum {string} */
                             bookedByRole: "resident" | "secretary" | "admin";
                             scheduledDate: string | null;
+                            /** @description Multi-day jobs: 1 use = 1 worker-day */
+                            days: {
+                                /** @description Day n */
+                                index: number;
+                                /** @description of N booked days (1 for most jobs; Civil & carpentry can add days) */
+                                total: number;
+                                endsOn: string | null;
+                                /** @description The worker tapped “Done for today” */
+                                doneToday: boolean;
+                                /** @description Show “Finish job” instead of “Done for today” */
+                                isLastDay: boolean;
+                            };
                             slotWindowId: number | null;
                             windowStart: string | null;
                             windowEnd: string | null;
-                            /** @enum {string} */
-                            funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit";
+                            /**
+                             * @description society_pool = the secretary's reserve; resident_allowance = the resident's free uses; addon_pack = a paid monthly pack
+                             * @enum {string}
+                             */
+                            funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack";
                             price: number;
                             coveredAmount: number;
                             payableAmount: number;
@@ -2261,6 +4181,21 @@ export interface paths {
                                 failureReason: string | null;
                                 createdAt: string;
                             }[];
+                            extensions: {
+                                /** Format: uuid */
+                                id: string;
+                                extraDays: number;
+                                freeDays: number;
+                                paidDays: number;
+                                amount: number;
+                                /** @enum {string} */
+                                status: "pending_payment" | "applied" | "cancelled";
+                                newEndDate: string;
+                                createdAt: string;
+                                appliedAt: string | null;
+                            }[];
+                            /** @description Civil & carpentry job under way, caller is the resident or code holder, nothing pending */
+                            canExtend: boolean;
                             /** @description Problems can be reported until this time */
                             disputeDeadline: string | null;
                             /** @description Cancel before this to get the free visit back */
@@ -2364,6 +4299,11 @@ export interface paths {
                                 name: string;
                                 icon: string | null;
                                 tradeLabel: string | null;
+                                group: {
+                                    slug: string;
+                                    /** @enum {string} */
+                                    countingUnit: "visit" | "worker_day";
+                                } | null;
                             };
                             item: {
                                 /** Format: uuid */
@@ -2390,11 +4330,26 @@ export interface paths {
                             /** @enum {string} */
                             bookedByRole: "resident" | "secretary" | "admin";
                             scheduledDate: string | null;
+                            /** @description Multi-day jobs: 1 use = 1 worker-day */
+                            days: {
+                                /** @description Day n */
+                                index: number;
+                                /** @description of N booked days (1 for most jobs; Civil & carpentry can add days) */
+                                total: number;
+                                endsOn: string | null;
+                                /** @description The worker tapped “Done for today” */
+                                doneToday: boolean;
+                                /** @description Show “Finish job” instead of “Done for today” */
+                                isLastDay: boolean;
+                            };
                             slotWindowId: number | null;
                             windowStart: string | null;
                             windowEnd: string | null;
-                            /** @enum {string} */
-                            funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit";
+                            /**
+                             * @description society_pool = the secretary's reserve; resident_allowance = the resident's free uses; addon_pack = a paid monthly pack
+                             * @enum {string}
+                             */
+                            funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack";
                             price: number;
                             coveredAmount: number;
                             payableAmount: number;
@@ -2496,6 +4451,21 @@ export interface paths {
                                 failureReason: string | null;
                                 createdAt: string;
                             }[];
+                            extensions: {
+                                /** Format: uuid */
+                                id: string;
+                                extraDays: number;
+                                freeDays: number;
+                                paidDays: number;
+                                amount: number;
+                                /** @enum {string} */
+                                status: "pending_payment" | "applied" | "cancelled";
+                                newEndDate: string;
+                                createdAt: string;
+                                appliedAt: string | null;
+                            }[];
+                            /** @description Civil & carpentry job under way, caller is the resident or code holder, nothing pending */
+                            canExtend: boolean;
                             /** @description Problems can be reported until this time */
                             disputeDeadline: string | null;
                             /** @description Cancel before this to get the free visit back */
@@ -2592,6 +4562,11 @@ export interface paths {
                                 name: string;
                                 icon: string | null;
                                 tradeLabel: string | null;
+                                group: {
+                                    slug: string;
+                                    /** @enum {string} */
+                                    countingUnit: "visit" | "worker_day";
+                                } | null;
                             };
                             item: {
                                 /** Format: uuid */
@@ -2618,11 +4593,26 @@ export interface paths {
                             /** @enum {string} */
                             bookedByRole: "resident" | "secretary" | "admin";
                             scheduledDate: string | null;
+                            /** @description Multi-day jobs: 1 use = 1 worker-day */
+                            days: {
+                                /** @description Day n */
+                                index: number;
+                                /** @description of N booked days (1 for most jobs; Civil & carpentry can add days) */
+                                total: number;
+                                endsOn: string | null;
+                                /** @description The worker tapped “Done for today” */
+                                doneToday: boolean;
+                                /** @description Show “Finish job” instead of “Done for today” */
+                                isLastDay: boolean;
+                            };
                             slotWindowId: number | null;
                             windowStart: string | null;
                             windowEnd: string | null;
-                            /** @enum {string} */
-                            funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit";
+                            /**
+                             * @description society_pool = the secretary's reserve; resident_allowance = the resident's free uses; addon_pack = a paid monthly pack
+                             * @enum {string}
+                             */
+                            funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack";
                             price: number;
                             coveredAmount: number;
                             payableAmount: number;
@@ -2724,6 +4714,21 @@ export interface paths {
                                 failureReason: string | null;
                                 createdAt: string;
                             }[];
+                            extensions: {
+                                /** Format: uuid */
+                                id: string;
+                                extraDays: number;
+                                freeDays: number;
+                                paidDays: number;
+                                amount: number;
+                                /** @enum {string} */
+                                status: "pending_payment" | "applied" | "cancelled";
+                                newEndDate: string;
+                                createdAt: string;
+                                appliedAt: string | null;
+                            }[];
+                            /** @description Civil & carpentry job under way, caller is the resident or code holder, nothing pending */
+                            canExtend: boolean;
                             /** @description Problems can be reported until this time */
                             disputeDeadline: string | null;
                             /** @description Cancel before this to get the free visit back */
@@ -2832,6 +4837,11 @@ export interface paths {
                                 name: string;
                                 icon: string | null;
                                 tradeLabel: string | null;
+                                group: {
+                                    slug: string;
+                                    /** @enum {string} */
+                                    countingUnit: "visit" | "worker_day";
+                                } | null;
                             };
                             item: {
                                 /** Format: uuid */
@@ -2858,11 +4868,26 @@ export interface paths {
                             /** @enum {string} */
                             bookedByRole: "resident" | "secretary" | "admin";
                             scheduledDate: string | null;
+                            /** @description Multi-day jobs: 1 use = 1 worker-day */
+                            days: {
+                                /** @description Day n */
+                                index: number;
+                                /** @description of N booked days (1 for most jobs; Civil & carpentry can add days) */
+                                total: number;
+                                endsOn: string | null;
+                                /** @description The worker tapped “Done for today” */
+                                doneToday: boolean;
+                                /** @description Show “Finish job” instead of “Done for today” */
+                                isLastDay: boolean;
+                            };
                             slotWindowId: number | null;
                             windowStart: string | null;
                             windowEnd: string | null;
-                            /** @enum {string} */
-                            funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit";
+                            /**
+                             * @description society_pool = the secretary's reserve; resident_allowance = the resident's free uses; addon_pack = a paid monthly pack
+                             * @enum {string}
+                             */
+                            funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack";
                             price: number;
                             coveredAmount: number;
                             payableAmount: number;
@@ -2964,6 +4989,21 @@ export interface paths {
                                 failureReason: string | null;
                                 createdAt: string;
                             }[];
+                            extensions: {
+                                /** Format: uuid */
+                                id: string;
+                                extraDays: number;
+                                freeDays: number;
+                                paidDays: number;
+                                amount: number;
+                                /** @enum {string} */
+                                status: "pending_payment" | "applied" | "cancelled";
+                                newEndDate: string;
+                                createdAt: string;
+                                appliedAt: string | null;
+                            }[];
+                            /** @description Civil & carpentry job under way, caller is the resident or code holder, nothing pending */
+                            canExtend: boolean;
                             /** @description Problems can be reported until this time */
                             disputeDeadline: string | null;
                             /** @description Cancel before this to get the free visit back */
@@ -3098,6 +5138,11 @@ export interface paths {
                                 name: string;
                                 icon: string | null;
                                 tradeLabel: string | null;
+                                group: {
+                                    slug: string;
+                                    /** @enum {string} */
+                                    countingUnit: "visit" | "worker_day";
+                                } | null;
                             };
                             item: {
                                 /** Format: uuid */
@@ -3124,11 +5169,26 @@ export interface paths {
                             /** @enum {string} */
                             bookedByRole: "resident" | "secretary" | "admin";
                             scheduledDate: string | null;
+                            /** @description Multi-day jobs: 1 use = 1 worker-day */
+                            days: {
+                                /** @description Day n */
+                                index: number;
+                                /** @description of N booked days (1 for most jobs; Civil & carpentry can add days) */
+                                total: number;
+                                endsOn: string | null;
+                                /** @description The worker tapped “Done for today” */
+                                doneToday: boolean;
+                                /** @description Show “Finish job” instead of “Done for today” */
+                                isLastDay: boolean;
+                            };
                             slotWindowId: number | null;
                             windowStart: string | null;
                             windowEnd: string | null;
-                            /** @enum {string} */
-                            funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit";
+                            /**
+                             * @description society_pool = the secretary's reserve; resident_allowance = the resident's free uses; addon_pack = a paid monthly pack
+                             * @enum {string}
+                             */
+                            funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack";
                             price: number;
                             coveredAmount: number;
                             payableAmount: number;
@@ -3230,6 +5290,21 @@ export interface paths {
                                 failureReason: string | null;
                                 createdAt: string;
                             }[];
+                            extensions: {
+                                /** Format: uuid */
+                                id: string;
+                                extraDays: number;
+                                freeDays: number;
+                                paidDays: number;
+                                amount: number;
+                                /** @enum {string} */
+                                status: "pending_payment" | "applied" | "cancelled";
+                                newEndDate: string;
+                                createdAt: string;
+                                appliedAt: string | null;
+                            }[];
+                            /** @description Civil & carpentry job under way, caller is the resident or code holder, nothing pending */
+                            canExtend: boolean;
                             /** @description Problems can be reported until this time */
                             disputeDeadline: string | null;
                             /** @description Cancel before this to get the free visit back */
@@ -3333,6 +5408,11 @@ export interface paths {
                                 name: string;
                                 icon: string | null;
                                 tradeLabel: string | null;
+                                group: {
+                                    slug: string;
+                                    /** @enum {string} */
+                                    countingUnit: "visit" | "worker_day";
+                                } | null;
                             };
                             item: {
                                 /** Format: uuid */
@@ -3359,11 +5439,26 @@ export interface paths {
                             /** @enum {string} */
                             bookedByRole: "resident" | "secretary" | "admin";
                             scheduledDate: string | null;
+                            /** @description Multi-day jobs: 1 use = 1 worker-day */
+                            days: {
+                                /** @description Day n */
+                                index: number;
+                                /** @description of N booked days (1 for most jobs; Civil & carpentry can add days) */
+                                total: number;
+                                endsOn: string | null;
+                                /** @description The worker tapped “Done for today” */
+                                doneToday: boolean;
+                                /** @description Show “Finish job” instead of “Done for today” */
+                                isLastDay: boolean;
+                            };
                             slotWindowId: number | null;
                             windowStart: string | null;
                             windowEnd: string | null;
-                            /** @enum {string} */
-                            funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit";
+                            /**
+                             * @description society_pool = the secretary's reserve; resident_allowance = the resident's free uses; addon_pack = a paid monthly pack
+                             * @enum {string}
+                             */
+                            funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack";
                             price: number;
                             coveredAmount: number;
                             payableAmount: number;
@@ -3465,6 +5560,21 @@ export interface paths {
                                 failureReason: string | null;
                                 createdAt: string;
                             }[];
+                            extensions: {
+                                /** Format: uuid */
+                                id: string;
+                                extraDays: number;
+                                freeDays: number;
+                                paidDays: number;
+                                amount: number;
+                                /** @enum {string} */
+                                status: "pending_payment" | "applied" | "cancelled";
+                                newEndDate: string;
+                                createdAt: string;
+                                appliedAt: string | null;
+                            }[];
+                            /** @description Civil & carpentry job under way, caller is the resident or code holder, nothing pending */
+                            canExtend: boolean;
                             /** @description Problems can be reported until this time */
                             disputeDeadline: string | null;
                             /** @description Cancel before this to get the free visit back */
@@ -3571,6 +5681,11 @@ export interface paths {
                                 name: string;
                                 icon: string | null;
                                 tradeLabel: string | null;
+                                group: {
+                                    slug: string;
+                                    /** @enum {string} */
+                                    countingUnit: "visit" | "worker_day";
+                                } | null;
                             };
                             item: {
                                 /** Format: uuid */
@@ -3597,11 +5712,26 @@ export interface paths {
                             /** @enum {string} */
                             bookedByRole: "resident" | "secretary" | "admin";
                             scheduledDate: string | null;
+                            /** @description Multi-day jobs: 1 use = 1 worker-day */
+                            days: {
+                                /** @description Day n */
+                                index: number;
+                                /** @description of N booked days (1 for most jobs; Civil & carpentry can add days) */
+                                total: number;
+                                endsOn: string | null;
+                                /** @description The worker tapped “Done for today” */
+                                doneToday: boolean;
+                                /** @description Show “Finish job” instead of “Done for today” */
+                                isLastDay: boolean;
+                            };
                             slotWindowId: number | null;
                             windowStart: string | null;
                             windowEnd: string | null;
-                            /** @enum {string} */
-                            funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit";
+                            /**
+                             * @description society_pool = the secretary's reserve; resident_allowance = the resident's free uses; addon_pack = a paid monthly pack
+                             * @enum {string}
+                             */
+                            funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack";
                             price: number;
                             coveredAmount: number;
                             payableAmount: number;
@@ -3703,6 +5833,21 @@ export interface paths {
                                 failureReason: string | null;
                                 createdAt: string;
                             }[];
+                            extensions: {
+                                /** Format: uuid */
+                                id: string;
+                                extraDays: number;
+                                freeDays: number;
+                                paidDays: number;
+                                amount: number;
+                                /** @enum {string} */
+                                status: "pending_payment" | "applied" | "cancelled";
+                                newEndDate: string;
+                                createdAt: string;
+                                appliedAt: string | null;
+                            }[];
+                            /** @description Civil & carpentry job under way, caller is the resident or code holder, nothing pending */
+                            canExtend: boolean;
                             /** @description Problems can be reported until this time */
                             disputeDeadline: string | null;
                             /** @description Cancel before this to get the free visit back */
@@ -3757,19 +5902,19 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/v1/resident/bookings/{id}/self-pay": {
+    "/v1/resident/bookings/{id}/extend-quote": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get?: never;
-        put?: never;
-        /** Pool ran out while searching — continue and pay for labour */
-        post: {
+        /** How many of the extra days are free and what the rest costs (X02/X03) */
+        get: {
             parameters: {
-                query?: never;
+                query: {
+                    days: number;
+                };
                 header?: never;
                 path: {
                     id: string;
@@ -3785,156 +5930,16 @@ export interface paths {
                     };
                     content: {
                         "application/json": {
-                            /** Format: uuid */
-                            id: string;
-                            ref: string;
-                            /** @enum {string} */
-                            kind: "standard" | "emergency";
-                            /** @enum {string} */
-                            status: "pending_payment" | "searching" | "pool_widened" | "escalated" | "assigned" | "en_route" | "arrived" | "in_progress" | "completed" | "incomplete" | "cancelled" | "worker_no_show" | "resident_no_show" | "expired";
-                            category: {
-                                /** Format: uuid */
-                                id: string;
-                                slug: string;
-                                name: string;
-                                icon: string | null;
-                                tradeLabel: string | null;
-                            };
-                            item: {
-                                /** Format: uuid */
-                                id: string;
-                                name: string;
-                            } | null;
-                            emergencyType: {
-                                /** Format: uuid */
-                                id: string;
-                                name: string;
-                            } | null;
-                            /** @description Item name, emergency type or the custom issue — whatever describes the job */
-                            issue: string;
-                            note: string | null;
-                            place: {
-                                /** @enum {string} */
-                                targetType: "unit" | "common_area";
-                                /** @description e.g. "506, Tower B" or "Lobby · Tower A" */
-                                label: string;
-                                unitNumber: string | null;
-                                tower: string | null;
-                                commonArea: string | null;
-                            };
-                            /** @enum {string} */
-                            bookedByRole: "resident" | "secretary" | "admin";
-                            scheduledDate: string | null;
-                            slotWindowId: number | null;
-                            windowStart: string | null;
-                            windowEnd: string | null;
-                            /** @enum {string} */
-                            funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit";
-                            price: number;
-                            coveredAmount: number;
-                            payableAmount: number;
-                            worker: {
-                                /** Format: uuid */
-                                id: string;
-                                name: string | null;
-                                phone: string | null;
-                                photoUrl: string | null;
-                                rating: number | null;
-                                ratingCount: number;
-                                jobsCompleted: number;
-                                yearsExperience: number | null;
-                            } | null;
-                            createdAt: string;
-                            acceptedAt: string | null;
-                            enRouteAt: string | null;
-                            arrivedAt: string | null;
-                            startedAt: string | null;
-                            /** @description When the worker entered the door code; the job counts as started from here */
-                            codeVerifiedAt: string | null;
-                            completedAt: string | null;
-                            cancelledAt: string | null;
-                            /** @enum {string|null} */
-                            cancelledByRole: "resident" | "secretary" | "worker" | "admin" | "system" | null;
-                            lateCancel: boolean;
-                            slaAcceptBy: string | null;
-                            slotHoldExpiresAt: string | null;
-                            /** @description For the code holder and the booker */
-                            doorCode: string | null;
-                            /** @enum {string|null} */
-                            codeHolder: "me" | "resident" | "secretary" | null;
-                            /** @description Latest pending offer expiry while searching */
-                            offerExpiresAt: string | null;
-                            workersNotified: number;
-                            escalatedAt: string | null;
-                            completionNote: string | null;
-                            incompleteReason: string | null;
-                            cancelReason: string | null;
-                            resident: {
-                                name: string | null;
-                                phone: string | null;
-                            } | null;
-                            timeline: {
-                                /** @enum {string} */
-                                status: "pending_payment" | "searching" | "pool_widened" | "escalated" | "assigned" | "en_route" | "arrived" | "in_progress" | "completed" | "incomplete" | "cancelled" | "worker_no_show" | "resident_no_show" | "expired";
-                                at: string;
-                                actorRole: string | null;
-                            }[];
-                            partRequests: {
-                                /** Format: uuid */
-                                id: string;
-                                /** @enum {string} */
-                                status: "pending" | "approved" | "declined" | "cancelled";
-                                total: number;
-                                note: string | null;
-                                sentAt: string;
-                                respondedAt: string | null;
-                                items: {
-                                    /** Format: uuid */
-                                    id: string;
-                                    name: string;
-                                    brand: string | null;
-                                    quantity: number;
-                                    unitPrice: number;
-                                    lineTotal: number;
-                                }[];
-                                photoPaths: string[];
-                            }[];
-                            rating: {
-                                stars: number;
-                                comment: string | null;
-                                createdAt: string;
-                            } | null;
-                            dispute: {
-                                /** Format: uuid */
-                                id: string;
-                                ref: string;
-                                category: string;
-                                description: string | null;
-                                status: string;
-                                outcome: string | null;
-                                resolutionNote: string | null;
-                                resolvedAt: string | null;
-                                createdAt: string;
-                                /** Format: uuid */
-                                returnBookingId: string | null;
-                                returnWindowStart: string | null;
-                                returnWindowEnd: string | null;
-                            } | null;
-                            payments: {
-                                /** Format: uuid */
-                                id: string;
-                                purpose: string;
-                                amount: number;
-                                method: string | null;
-                                status: string;
-                                paidAt: string | null;
-                                failureReason: string | null;
-                                createdAt: string;
-                            }[];
-                            /** @description Problems can be reported until this time */
-                            disputeDeadline: string | null;
-                            /** @description Cancel before this to get the free visit back */
-                            cancelFreeUntil: string | null;
+                            days: number;
+                            /** @description Taken from free uses now; never refunded */
+                            freeDays: number;
+                            paidDays: number;
+                            /** @description To pay before the days are added */
+                            amount: number;
+                            pricePerDay: number;
+                            /** @description Free uses left in the group before this */
+                            freeLeft: number;
+                            newEndDate: string;
                         };
                     };
                 };
@@ -3979,6 +5984,2680 @@ export interface paths {
                 };
             };
         };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/resident/bookings/{id}/extend": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Add 1–3 days to a Civil & carpentry job: free days at once, paid days after the payment succeeds */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        days: number;
+                        /**
+                         * @description Used only when some days are paid
+                         * @default upi
+                         * @enum {string}
+                         */
+                        method?: "upi" | "card" | "netbanking";
+                        /**
+                         * @description Dev payments only (no Razorpay keys)
+                         * @default success
+                         * @enum {string}
+                         */
+                        simulate?: "success" | "failure";
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            extension: {
+                                /** Format: uuid */
+                                id: string;
+                                extraDays: number;
+                                freeDays: number;
+                                paidDays: number;
+                                amount: number;
+                                /** @enum {string} */
+                                status: "pending_payment" | "applied" | "cancelled";
+                                newEndDate: string;
+                                createdAt: string;
+                                appliedAt: string | null;
+                            };
+                            booking: {
+                                /** Format: uuid */
+                                id: string;
+                                ref: string;
+                                /** @enum {string} */
+                                kind: "standard" | "emergency";
+                                /** @enum {string} */
+                                status: "pending_payment" | "searching" | "pool_widened" | "escalated" | "assigned" | "en_route" | "arrived" | "in_progress" | "completed" | "incomplete" | "cancelled" | "worker_no_show" | "resident_no_show" | "expired";
+                                category: {
+                                    /** Format: uuid */
+                                    id: string;
+                                    slug: string;
+                                    name: string;
+                                    icon: string | null;
+                                    tradeLabel: string | null;
+                                    group: {
+                                        slug: string;
+                                        /** @enum {string} */
+                                        countingUnit: "visit" | "worker_day";
+                                    } | null;
+                                };
+                                item: {
+                                    /** Format: uuid */
+                                    id: string;
+                                    name: string;
+                                } | null;
+                                emergencyType: {
+                                    /** Format: uuid */
+                                    id: string;
+                                    name: string;
+                                } | null;
+                                /** @description Item name, emergency type or the custom issue — whatever describes the job */
+                                issue: string;
+                                note: string | null;
+                                place: {
+                                    /** @enum {string} */
+                                    targetType: "unit" | "common_area";
+                                    /** @description e.g. "506, Tower B" or "Lobby · Tower A" */
+                                    label: string;
+                                    unitNumber: string | null;
+                                    tower: string | null;
+                                    commonArea: string | null;
+                                };
+                                /** @enum {string} */
+                                bookedByRole: "resident" | "secretary" | "admin";
+                                scheduledDate: string | null;
+                                /** @description Multi-day jobs: 1 use = 1 worker-day */
+                                days: {
+                                    /** @description Day n */
+                                    index: number;
+                                    /** @description of N booked days (1 for most jobs; Civil & carpentry can add days) */
+                                    total: number;
+                                    endsOn: string | null;
+                                    /** @description The worker tapped “Done for today” */
+                                    doneToday: boolean;
+                                    /** @description Show “Finish job” instead of “Done for today” */
+                                    isLastDay: boolean;
+                                };
+                                slotWindowId: number | null;
+                                windowStart: string | null;
+                                windowEnd: string | null;
+                                /**
+                                 * @description society_pool = the secretary's reserve; resident_allowance = the resident's free uses; addon_pack = a paid monthly pack
+                                 * @enum {string}
+                                 */
+                                funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack";
+                                price: number;
+                                coveredAmount: number;
+                                payableAmount: number;
+                                worker: {
+                                    /** Format: uuid */
+                                    id: string;
+                                    name: string | null;
+                                    phone: string | null;
+                                    photoUrl: string | null;
+                                    rating: number | null;
+                                    ratingCount: number;
+                                    jobsCompleted: number;
+                                    yearsExperience: number | null;
+                                } | null;
+                                createdAt: string;
+                                acceptedAt: string | null;
+                                enRouteAt: string | null;
+                                arrivedAt: string | null;
+                                startedAt: string | null;
+                                /** @description When the worker entered the door code; the job counts as started from here */
+                                codeVerifiedAt: string | null;
+                                completedAt: string | null;
+                                cancelledAt: string | null;
+                                /** @enum {string|null} */
+                                cancelledByRole: "resident" | "secretary" | "worker" | "admin" | "system" | null;
+                                lateCancel: boolean;
+                                slaAcceptBy: string | null;
+                                slotHoldExpiresAt: string | null;
+                                /** @description For the code holder and the booker */
+                                doorCode: string | null;
+                                /** @enum {string|null} */
+                                codeHolder: "me" | "resident" | "secretary" | null;
+                                /** @description Latest pending offer expiry while searching */
+                                offerExpiresAt: string | null;
+                                workersNotified: number;
+                                escalatedAt: string | null;
+                                completionNote: string | null;
+                                incompleteReason: string | null;
+                                cancelReason: string | null;
+                                resident: {
+                                    name: string | null;
+                                    phone: string | null;
+                                } | null;
+                                timeline: {
+                                    /** @enum {string} */
+                                    status: "pending_payment" | "searching" | "pool_widened" | "escalated" | "assigned" | "en_route" | "arrived" | "in_progress" | "completed" | "incomplete" | "cancelled" | "worker_no_show" | "resident_no_show" | "expired";
+                                    at: string;
+                                    actorRole: string | null;
+                                }[];
+                                partRequests: {
+                                    /** Format: uuid */
+                                    id: string;
+                                    /** @enum {string} */
+                                    status: "pending" | "approved" | "declined" | "cancelled";
+                                    total: number;
+                                    note: string | null;
+                                    sentAt: string;
+                                    respondedAt: string | null;
+                                    items: {
+                                        /** Format: uuid */
+                                        id: string;
+                                        name: string;
+                                        brand: string | null;
+                                        quantity: number;
+                                        unitPrice: number;
+                                        lineTotal: number;
+                                    }[];
+                                    photoPaths: string[];
+                                }[];
+                                rating: {
+                                    stars: number;
+                                    comment: string | null;
+                                    createdAt: string;
+                                } | null;
+                                dispute: {
+                                    /** Format: uuid */
+                                    id: string;
+                                    ref: string;
+                                    category: string;
+                                    description: string | null;
+                                    status: string;
+                                    outcome: string | null;
+                                    resolutionNote: string | null;
+                                    resolvedAt: string | null;
+                                    createdAt: string;
+                                    /** Format: uuid */
+                                    returnBookingId: string | null;
+                                    returnWindowStart: string | null;
+                                    returnWindowEnd: string | null;
+                                } | null;
+                                payments: {
+                                    /** Format: uuid */
+                                    id: string;
+                                    purpose: string;
+                                    amount: number;
+                                    method: string | null;
+                                    status: string;
+                                    paidAt: string | null;
+                                    failureReason: string | null;
+                                    createdAt: string;
+                                }[];
+                                extensions: {
+                                    /** Format: uuid */
+                                    id: string;
+                                    extraDays: number;
+                                    freeDays: number;
+                                    paidDays: number;
+                                    amount: number;
+                                    /** @enum {string} */
+                                    status: "pending_payment" | "applied" | "cancelled";
+                                    newEndDate: string;
+                                    createdAt: string;
+                                    appliedAt: string | null;
+                                }[];
+                                /** @description Civil & carpentry job under way, caller is the resident or code holder, nothing pending */
+                                canExtend: boolean;
+                                /** @description Problems can be reported until this time */
+                                disputeDeadline: string | null;
+                                /** @description Cancel before this to get the free visit back */
+                                cancelFreeUntil: string | null;
+                            };
+                            /** @description Open url in the browser (append ?return=<app url>), then call /payments/{paymentId}/sync */
+                            checkout: {
+                                /** Format: uuid */
+                                paymentId: string;
+                                url: string;
+                            } | null;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                502: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/resident/service-requests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            id: string;
+                            /** @description e.g. REQ-1001 */
+                            ref: string;
+                            /** @enum {string} */
+                            status: "pending" | "booked" | "declined" | "cancelled" | "expired";
+                            category: {
+                                /** Format: uuid */
+                                id: string;
+                                slug: string;
+                                name: string;
+                                icon: string | null;
+                            };
+                            group: {
+                                slug: string;
+                                name: string;
+                            } | null;
+                            item: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                            } | null;
+                            preferredDate: string;
+                            slotWindowId: number | null;
+                            note: string | null;
+                            /** @enum {string|null} */
+                            declineReason: "reserve_for_common_area" | "not_urgent" | "already_booked" | "other" | null;
+                            declineNote: string | null;
+                            decidedAt: string | null;
+                            /**
+                             * Format: uuid
+                             * @description The booking the secretary made for it
+                             */
+                            bookingId: string | null;
+                            createdAt: string;
+                            resident: {
+                                /** Format: uuid */
+                                id: string | null;
+                                name: string | null;
+                                phone: string | null;
+                                unitLabel: string;
+                            };
+                        }[];
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        /** Ask the secretary to book from the society reserve (only when this group’s free uses are 0 and the reserve has visits) */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        categoryId: string;
+                        /** Format: uuid */
+                        serviceItemId?: string;
+                        /** Format: date */
+                        preferredDate: string;
+                        slotWindowId?: number;
+                        note?: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            id: string;
+                            /** @description e.g. REQ-1001 */
+                            ref: string;
+                            /** @enum {string} */
+                            status: "pending" | "booked" | "declined" | "cancelled" | "expired";
+                            category: {
+                                /** Format: uuid */
+                                id: string;
+                                slug: string;
+                                name: string;
+                                icon: string | null;
+                            };
+                            group: {
+                                slug: string;
+                                name: string;
+                            } | null;
+                            item: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                            } | null;
+                            preferredDate: string;
+                            slotWindowId: number | null;
+                            note: string | null;
+                            /** @enum {string|null} */
+                            declineReason: "reserve_for_common_area" | "not_urgent" | "already_booked" | "other" | null;
+                            declineNote: string | null;
+                            decidedAt: string | null;
+                            /**
+                             * Format: uuid
+                             * @description The booking the secretary made for it
+                             */
+                            bookingId: string | null;
+                            createdAt: string;
+                            resident: {
+                                /** Format: uuid */
+                                id: string | null;
+                                name: string | null;
+                                phone: string | null;
+                                unitLabel: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/resident/service-requests/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            id: string;
+                            /** @description e.g. REQ-1001 */
+                            ref: string;
+                            /** @enum {string} */
+                            status: "pending" | "booked" | "declined" | "cancelled" | "expired";
+                            category: {
+                                /** Format: uuid */
+                                id: string;
+                                slug: string;
+                                name: string;
+                                icon: string | null;
+                            };
+                            group: {
+                                slug: string;
+                                name: string;
+                            } | null;
+                            item: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                            } | null;
+                            preferredDate: string;
+                            slotWindowId: number | null;
+                            note: string | null;
+                            /** @enum {string|null} */
+                            declineReason: "reserve_for_common_area" | "not_urgent" | "already_booked" | "other" | null;
+                            declineNote: string | null;
+                            decidedAt: string | null;
+                            /**
+                             * Format: uuid
+                             * @description The booking the secretary made for it
+                             */
+                            bookingId: string | null;
+                            createdAt: string;
+                            resident: {
+                                /** Format: uuid */
+                                id: string | null;
+                                name: string | null;
+                                phone: string | null;
+                                unitLabel: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/resident/service-requests/{id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Withdraw a pending request */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            id: string;
+                            /** @description e.g. REQ-1001 */
+                            ref: string;
+                            /** @enum {string} */
+                            status: "pending" | "booked" | "declined" | "cancelled" | "expired";
+                            category: {
+                                /** Format: uuid */
+                                id: string;
+                                slug: string;
+                                name: string;
+                                icon: string | null;
+                            };
+                            group: {
+                                slug: string;
+                                name: string;
+                            } | null;
+                            item: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                            } | null;
+                            preferredDate: string;
+                            slotWindowId: number | null;
+                            note: string | null;
+                            /** @enum {string|null} */
+                            declineReason: "reserve_for_common_area" | "not_urgent" | "already_booked" | "other" | null;
+                            declineNote: string | null;
+                            decidedAt: string | null;
+                            /**
+                             * Format: uuid
+                             * @description The booking the secretary made for it
+                             */
+                            bookingId: string | null;
+                            createdAt: string;
+                            resident: {
+                                /** Format: uuid */
+                                id: string | null;
+                                name: string | null;
+                                phone: string | null;
+                                unitLabel: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/secretary/addons": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Add-ons your society offers, at its prices */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            savingPercent: number;
+                            items: {
+                                /** Format: uuid */
+                                serviceItemId: string;
+                                name: string;
+                                /** Format: uuid */
+                                categoryId: string;
+                                categoryName: string;
+                                icon: string | null;
+                                price: number;
+                            }[];
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/secretary/packs/quote": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description Add-ons and how many times a month */
+                        items: {
+                            /** Format: uuid */
+                            serviceItemId: string;
+                            visitsPerMonth: number;
+                        }[];
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            lines: {
+                                /** Format: uuid */
+                                serviceItemId: string;
+                                name: string;
+                                categoryName: string;
+                                visitsPerMonth: number;
+                                unitPrice: number;
+                                lineTotal: number;
+                            }[];
+                            gross: number;
+                            saving: number;
+                            /** @description Pack saving from settings (set by homiGo ops) */
+                            savingPercent: number;
+                            /** @description Monthly total */
+                            amount: number;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/secretary/packs/current": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            id: string;
+                            /** @enum {string} */
+                            status: "active" | "paused";
+                            cancelAtPeriodEnd: boolean;
+                            /** @description This month */
+                            current: {
+                                /** Format: uuid */
+                                id: string;
+                                periodStart: string;
+                                periodEnd: string;
+                                dueDate: string;
+                                amount: number;
+                                saving: number;
+                                /** @enum {string} */
+                                status: "due" | "paid" | "overdue" | "lapsed";
+                            } | null;
+                            /** @description The oldest period still to pay (this month or next) */
+                            unpaid: {
+                                /** Format: uuid */
+                                id: string;
+                                periodStart: string;
+                                periodEnd: string;
+                                dueDate: string;
+                                amount: number;
+                                saving: number;
+                                /** @enum {string} */
+                                status: "due" | "paid" | "overdue" | "lapsed";
+                            } | null;
+                            /** @description This month’s visits; empty until the month is paid */
+                            visits: {
+                                /** Format: uuid */
+                                serviceItemId: string;
+                                name: string;
+                                total: number;
+                                used: number;
+                                remaining: number;
+                            }[];
+                            /** @description What this month’s pack contains */
+                            items: {
+                                /** Format: uuid */
+                                serviceItemId: string;
+                                name: string;
+                                categoryName: string;
+                                visitsPerMonth: number;
+                                unitPrice: number;
+                                lineTotal: number;
+                                effectiveFrom: string;
+                            }[];
+                            /** @description A change that starts next month */
+                            nextItems: {
+                                /** Format: uuid */
+                                serviceItemId: string;
+                                name: string;
+                                categoryName: string;
+                                visitsPerMonth: number;
+                                unitPrice: number;
+                                lineTotal: number;
+                                effectiveFrom: string;
+                            }[] | null;
+                        } | null;
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/secretary/packs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Start a monthly pack; this month’s period is issued to pay */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description Add-ons and how many times a month */
+                        items: {
+                            /** Format: uuid */
+                            serviceItemId: string;
+                            visitsPerMonth: number;
+                        }[];
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            id: string;
+                            /** @enum {string} */
+                            status: "active" | "paused";
+                            cancelAtPeriodEnd: boolean;
+                            /** @description This month */
+                            current: {
+                                /** Format: uuid */
+                                id: string;
+                                periodStart: string;
+                                periodEnd: string;
+                                dueDate: string;
+                                amount: number;
+                                saving: number;
+                                /** @enum {string} */
+                                status: "due" | "paid" | "overdue" | "lapsed";
+                            } | null;
+                            /** @description The oldest period still to pay (this month or next) */
+                            unpaid: {
+                                /** Format: uuid */
+                                id: string;
+                                periodStart: string;
+                                periodEnd: string;
+                                dueDate: string;
+                                amount: number;
+                                saving: number;
+                                /** @enum {string} */
+                                status: "due" | "paid" | "overdue" | "lapsed";
+                            } | null;
+                            /** @description This month’s visits; empty until the month is paid */
+                            visits: {
+                                /** Format: uuid */
+                                serviceItemId: string;
+                                name: string;
+                                total: number;
+                                used: number;
+                                remaining: number;
+                            }[];
+                            /** @description What this month’s pack contains */
+                            items: {
+                                /** Format: uuid */
+                                serviceItemId: string;
+                                name: string;
+                                categoryName: string;
+                                visitsPerMonth: number;
+                                unitPrice: number;
+                                lineTotal: number;
+                                effectiveFrom: string;
+                            }[];
+                            /** @description A change that starts next month */
+                            nextItems: {
+                                /** Format: uuid */
+                                serviceItemId: string;
+                                name: string;
+                                categoryName: string;
+                                visitsPerMonth: number;
+                                unitPrice: number;
+                                lineTotal: number;
+                                effectiveFrom: string;
+                            }[] | null;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/secretary/packs/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Change the pack from next month */
+        patch: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description Add-ons and how many times a month */
+                        items: {
+                            /** Format: uuid */
+                            serviceItemId: string;
+                            visitsPerMonth: number;
+                        }[];
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            id: string;
+                            /** @enum {string} */
+                            status: "active" | "paused";
+                            cancelAtPeriodEnd: boolean;
+                            /** @description This month */
+                            current: {
+                                /** Format: uuid */
+                                id: string;
+                                periodStart: string;
+                                periodEnd: string;
+                                dueDate: string;
+                                amount: number;
+                                saving: number;
+                                /** @enum {string} */
+                                status: "due" | "paid" | "overdue" | "lapsed";
+                            } | null;
+                            /** @description The oldest period still to pay (this month or next) */
+                            unpaid: {
+                                /** Format: uuid */
+                                id: string;
+                                periodStart: string;
+                                periodEnd: string;
+                                dueDate: string;
+                                amount: number;
+                                saving: number;
+                                /** @enum {string} */
+                                status: "due" | "paid" | "overdue" | "lapsed";
+                            } | null;
+                            /** @description This month’s visits; empty until the month is paid */
+                            visits: {
+                                /** Format: uuid */
+                                serviceItemId: string;
+                                name: string;
+                                total: number;
+                                used: number;
+                                remaining: number;
+                            }[];
+                            /** @description What this month’s pack contains */
+                            items: {
+                                /** Format: uuid */
+                                serviceItemId: string;
+                                name: string;
+                                categoryName: string;
+                                visitsPerMonth: number;
+                                unitPrice: number;
+                                lineTotal: number;
+                                effectiveFrom: string;
+                            }[];
+                            /** @description A change that starts next month */
+                            nextItems: {
+                                /** Format: uuid */
+                                serviceItemId: string;
+                                name: string;
+                                categoryName: string;
+                                visitsPerMonth: number;
+                                unitPrice: number;
+                                lineTotal: number;
+                                effectiveFrom: string;
+                            }[] | null;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+            };
+        };
+        trace?: never;
+    };
+    "/v1/secretary/packs/{id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Cancel: a paid month runs to its end, unpaid months are dropped */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            id: string;
+                            /** @enum {string} */
+                            status: "active" | "paused";
+                            cancelAtPeriodEnd: boolean;
+                            /** @description This month */
+                            current: {
+                                /** Format: uuid */
+                                id: string;
+                                periodStart: string;
+                                periodEnd: string;
+                                dueDate: string;
+                                amount: number;
+                                saving: number;
+                                /** @enum {string} */
+                                status: "due" | "paid" | "overdue" | "lapsed";
+                            } | null;
+                            /** @description The oldest period still to pay (this month or next) */
+                            unpaid: {
+                                /** Format: uuid */
+                                id: string;
+                                periodStart: string;
+                                periodEnd: string;
+                                dueDate: string;
+                                amount: number;
+                                saving: number;
+                                /** @enum {string} */
+                                status: "due" | "paid" | "overdue" | "lapsed";
+                            } | null;
+                            /** @description This month’s visits; empty until the month is paid */
+                            visits: {
+                                /** Format: uuid */
+                                serviceItemId: string;
+                                name: string;
+                                total: number;
+                                used: number;
+                                remaining: number;
+                            }[];
+                            /** @description What this month’s pack contains */
+                            items: {
+                                /** Format: uuid */
+                                serviceItemId: string;
+                                name: string;
+                                categoryName: string;
+                                visitsPerMonth: number;
+                                unitPrice: number;
+                                lineTotal: number;
+                                effectiveFrom: string;
+                            }[];
+                            /** @description A change that starts next month */
+                            nextItems: {
+                                /** Format: uuid */
+                                serviceItemId: string;
+                                name: string;
+                                categoryName: string;
+                                visitsPerMonth: number;
+                                unitPrice: number;
+                                lineTotal: number;
+                                effectiveFrom: string;
+                            }[] | null;
+                        } | null;
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/secretary/packs/periods/{id}/pay": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Pay a month of the pack (Razorpay checkout, or dev payments without keys) */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @enum {string} */
+                        method: "upi" | "card" | "netbanking";
+                        /**
+                         * @description Dev payments only (no Razorpay keys)
+                         * @default success
+                         * @enum {string}
+                         */
+                        simulate?: "success" | "failure";
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            pack: {
+                                /** Format: uuid */
+                                id: string;
+                                /** @enum {string} */
+                                status: "active" | "paused";
+                                cancelAtPeriodEnd: boolean;
+                                /** @description This month */
+                                current: {
+                                    /** Format: uuid */
+                                    id: string;
+                                    periodStart: string;
+                                    periodEnd: string;
+                                    dueDate: string;
+                                    amount: number;
+                                    saving: number;
+                                    /** @enum {string} */
+                                    status: "due" | "paid" | "overdue" | "lapsed";
+                                } | null;
+                                /** @description The oldest period still to pay (this month or next) */
+                                unpaid: {
+                                    /** Format: uuid */
+                                    id: string;
+                                    periodStart: string;
+                                    periodEnd: string;
+                                    dueDate: string;
+                                    amount: number;
+                                    saving: number;
+                                    /** @enum {string} */
+                                    status: "due" | "paid" | "overdue" | "lapsed";
+                                } | null;
+                                /** @description This month’s visits; empty until the month is paid */
+                                visits: {
+                                    /** Format: uuid */
+                                    serviceItemId: string;
+                                    name: string;
+                                    total: number;
+                                    used: number;
+                                    remaining: number;
+                                }[];
+                                /** @description What this month’s pack contains */
+                                items: {
+                                    /** Format: uuid */
+                                    serviceItemId: string;
+                                    name: string;
+                                    categoryName: string;
+                                    visitsPerMonth: number;
+                                    unitPrice: number;
+                                    lineTotal: number;
+                                    effectiveFrom: string;
+                                }[];
+                                /** @description A change that starts next month */
+                                nextItems: {
+                                    /** Format: uuid */
+                                    serviceItemId: string;
+                                    name: string;
+                                    categoryName: string;
+                                    visitsPerMonth: number;
+                                    unitPrice: number;
+                                    lineTotal: number;
+                                    effectiveFrom: string;
+                                }[] | null;
+                            } | null;
+                            /** @description Open url in the browser (append ?return=<app url>), then call /payments/{paymentId}/sync */
+                            checkout: {
+                                /** Format: uuid */
+                                paymentId: string;
+                                url: string;
+                            } | null;
+                            paymentStatus: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                502: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/secretary/maintenance/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Collection for a month */
+        get: {
+            parameters: {
+                query?: {
+                    /** @description YYYY-MM */
+                    month?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @description YYYY-MM */
+                            month: string;
+                            dueDate: string | null;
+                            /** @description This month’s amount per flat */
+                            perFlat: number | null;
+                            /** @description Flats billed this month */
+                            flats: number;
+                            paidFlats: number;
+                            unpaidFlats: number;
+                            collected: number;
+                            /** @description Unpaid this month */
+                            outstanding: number;
+                            /** @description Unpaid from earlier months */
+                            olderOutstanding: number;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/secretary/maintenance/flats": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Who has and hasn’t paid (SE01); most months owed first */
+        get: {
+            parameters: {
+                query?: {
+                    status?: "unpaid" | "paid" | "all";
+                    /** @description YYYY-MM */
+                    month?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            unitId: string;
+                            unitLabel: string;
+                            resident: string | null;
+                            phone: string | null;
+                            /**
+                             * Format: uuid
+                             * @description This month’s bill
+                             */
+                            billId: string;
+                            amount: number;
+                            /** @enum {string} */
+                            status: "due" | "paid" | "overdue" | "waived";
+                            dueDate: string;
+                            paidAt: string | null;
+                            /** @enum {string|null} */
+                            paidVia: "online" | "cash" | "cheque" | "bank_transfer" | null;
+                            /** @description Unpaid bills up to this month, this one included */
+                            unpaidMonths: number;
+                            unpaidTotal: number;
+                            lastReminderAt: string | null;
+                        }[];
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/secretary/maintenance/flats/{unitId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A flat’s bills (SE02) */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    unitId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            unitId: string;
+                            unitLabel: string;
+                            resident: string | null;
+                            phone: string | null;
+                            unpaidTotal: number;
+                            bills: {
+                                /** Format: uuid */
+                                id: string;
+                                /** @description First day of the month the bill covers */
+                                periodStart: string;
+                                dueDate: string;
+                                amount: number;
+                                /** @enum {string} */
+                                status: "due" | "paid" | "overdue" | "waived";
+                                paidAt: string | null;
+                                /** @enum {string|null} */
+                                paidVia: "online" | "cash" | "cheque" | "bank_transfer" | null;
+                                unitLabel: string;
+                                /** @description Cheque number / transfer reference for offline payments */
+                                reference: string | null;
+                                /** @description Secretary who recorded an offline payment */
+                                markedBy: string | null;
+                                /** @description Snapshotted when the bill was issued */
+                                lines: {
+                                    name: string;
+                                    amount: number;
+                                }[];
+                                reminders: {
+                                    sentAt: string;
+                                    sentBy: string | null;
+                                }[];
+                            }[];
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/secretary/maintenance/bills/{id}/mark-paid": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Record a payment received offline (SE03) */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @enum {string} */
+                        via: "cash" | "cheque" | "bank_transfer";
+                        reference?: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            id: string;
+                            /** @description First day of the month the bill covers */
+                            periodStart: string;
+                            dueDate: string;
+                            amount: number;
+                            /** @enum {string} */
+                            status: "due" | "paid" | "overdue" | "waived";
+                            paidAt: string | null;
+                            /** @enum {string|null} */
+                            paidVia: "online" | "cash" | "cheque" | "bank_transfer" | null;
+                            unitLabel: string;
+                            /** @description Cheque number / transfer reference for offline payments */
+                            reference: string | null;
+                            /** @description Secretary who recorded an offline payment */
+                            markedBy: string | null;
+                            /** @description Snapshotted when the bill was issued */
+                            lines: {
+                                name: string;
+                                amount: number;
+                            }[];
+                            reminders: {
+                                sentAt: string;
+                                sentBy: string | null;
+                            }[];
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/secretary/maintenance/remind": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** In-app reminder to the chosen flats, or every unpaid flat (once per bill per day) */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        billIds?: string[];
+                        all?: boolean;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            sent: number;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/secretary/maintenance/services": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Services maintenance covers (SE04) */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            categoryId: string;
+                            name: string;
+                            icon: string | null;
+                            /** @description Per flat per month, set by homiGo ops (read-only here) */
+                            amount: number;
+                            includedNow: boolean;
+                            /** @description Changes apply from the 1st of next month */
+                            includedNextMonth: boolean;
+                        }[];
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+            };
+        };
+        /** Choose the included common-area services; applies from next month */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        categoryIds: string[];
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            categoryId: string;
+                            name: string;
+                            icon: string | null;
+                            /** @description Per flat per month, set by homiGo ops (read-only here) */
+                            amount: number;
+                            includedNow: boolean;
+                            /** @description Changes apply from the 1st of next month */
+                            includedNextMonth: boolean;
+                        }[];
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/secretary/maintenance/reminders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Reminders sent (SE05) */
+        get: {
+            parameters: {
+                query?: {
+                    /** @description YYYY-MM */
+                    month?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            sentAt: string;
+                            sentBy: string | null;
+                            /** Format: uuid */
+                            billId: string;
+                            unitLabel: string;
+                            periodStart: string;
+                            amount: number;
+                            /** @enum {string} */
+                            status: "due" | "paid" | "overdue" | "waived";
+                        }[];
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -4018,14 +8697,18 @@ export interface paths {
                                 id: string;
                                 name: string;
                             };
-                            pool: {
+                            /** @description Society reserve this month: secretary-only visits (common areas, resident requests) */
+                            reserve: {
                                 total: number;
                                 used: number;
                                 remaining: number;
-                                /** @description Date the pool refills (exclusive end of the period) */
+                                /** @description Date the reserve refills (exclusive end of the month) */
                                 resetsOn: string;
                             } | null;
+                            /** @description Residents waiting to join */
                             pendingRequests: number;
+                            /** @description Residents asking for a booking from the reserve */
+                            pendingServiceRequests: number;
                             oldestPendingAt: string | null;
                             residentsJoined: number;
                             recent: {
@@ -4043,6 +8726,11 @@ export interface paths {
                                     name: string;
                                     icon: string | null;
                                     tradeLabel: string | null;
+                                    group: {
+                                        slug: string;
+                                        /** @enum {string} */
+                                        countingUnit: "visit" | "worker_day";
+                                    } | null;
                                 };
                                 item: {
                                     /** Format: uuid */
@@ -4069,11 +8757,26 @@ export interface paths {
                                 /** @enum {string} */
                                 bookedByRole: "resident" | "secretary" | "admin";
                                 scheduledDate: string | null;
+                                /** @description Multi-day jobs: 1 use = 1 worker-day */
+                                days: {
+                                    /** @description Day n */
+                                    index: number;
+                                    /** @description of N booked days (1 for most jobs; Civil & carpentry can add days) */
+                                    total: number;
+                                    endsOn: string | null;
+                                    /** @description The worker tapped “Done for today” */
+                                    doneToday: boolean;
+                                    /** @description Show “Finish job” instead of “Done for today” */
+                                    isLastDay: boolean;
+                                };
                                 slotWindowId: number | null;
                                 windowStart: string | null;
                                 windowEnd: string | null;
-                                /** @enum {string} */
-                                funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit";
+                                /**
+                                 * @description society_pool = the secretary's reserve; resident_allowance = the resident's free uses; addon_pack = a paid monthly pack
+                                 * @enum {string}
+                                 */
+                                funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack";
                                 price: number;
                                 coveredAmount: number;
                                 payableAmount: number;
@@ -4200,9 +8903,26 @@ export interface paths {
                             id: string;
                             name: string | null;
                             phone: string | null;
-                            /** @description Flat number as the resident typed it */
+                            /** @description Flat number as the resident picked or typed it */
                             flat: string;
                             tower: string | null;
+                            /** Format: uuid */
+                            towerId: string;
+                            /**
+                             * @description picked: chosen from the register · matched: typed and found in the register · unmatched: secretary must pick the flat
+                             * @enum {string}
+                             */
+                            match: "picked" | "matched" | "unmatched";
+                            /** @description The register flat approving will use (null when unmatched) */
+                            unit: {
+                                /** Format: uuid */
+                                id: string;
+                                number: string;
+                            } | null;
+                            /** @description Resident’s note when their flat wasn’t listed */
+                            note: string | null;
+                            /** @description Approved residents already in that flat */
+                            othersInFlat: number;
                             /** @enum {string} */
                             status: "pending" | "approved" | "rejected" | "removed";
                             requestedAt: string;
@@ -4306,9 +9026,26 @@ export interface paths {
                             id: string;
                             name: string | null;
                             phone: string | null;
-                            /** @description Flat number as the resident typed it */
+                            /** @description Flat number as the resident picked or typed it */
                             flat: string;
                             tower: string | null;
+                            /** Format: uuid */
+                            towerId: string;
+                            /**
+                             * @description picked: chosen from the register · matched: typed and found in the register · unmatched: secretary must pick the flat
+                             * @enum {string}
+                             */
+                            match: "picked" | "matched" | "unmatched";
+                            /** @description The register flat approving will use (null when unmatched) */
+                            unit: {
+                                /** Format: uuid */
+                                id: string;
+                                number: string;
+                            } | null;
+                            /** @description Resident’s note when their flat wasn’t listed */
+                            note: string | null;
+                            /** @description Approved residents already in that flat */
+                            othersInFlat: number;
                             /** @enum {string} */
                             status: "pending" | "approved" | "rejected" | "removed";
                             requestedAt: string;
@@ -4383,6 +9120,219 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/secretary/register": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Towers and their active flats, for picking a resident’s flat */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                            units: {
+                                /** Format: uuid */
+                                id: string;
+                                number: string;
+                                floor: number | null;
+                            }[];
+                        }[];
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/secretary/towers/{id}/flats": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Add a flat that is missing from the register */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        number: string;
+                        floor?: number;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            id: string;
+                            number: string;
+                            floor: number | null;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/secretary/join-requests/{id}/approve": {
         parameters: {
             query?: never;
@@ -4422,9 +9372,26 @@ export interface paths {
                             id: string;
                             name: string | null;
                             phone: string | null;
-                            /** @description Flat number as the resident typed it */
+                            /** @description Flat number as the resident picked or typed it */
                             flat: string;
                             tower: string | null;
+                            /** Format: uuid */
+                            towerId: string;
+                            /**
+                             * @description picked: chosen from the register · matched: typed and found in the register · unmatched: secretary must pick the flat
+                             * @enum {string}
+                             */
+                            match: "picked" | "matched" | "unmatched";
+                            /** @description The register flat approving will use (null when unmatched) */
+                            unit: {
+                                /** Format: uuid */
+                                id: string;
+                                number: string;
+                            } | null;
+                            /** @description Resident’s note when their flat wasn’t listed */
+                            note: string | null;
+                            /** @description Approved residents already in that flat */
+                            othersInFlat: number;
                             /** @enum {string} */
                             status: "pending" | "approved" | "rejected" | "removed";
                             requestedAt: string;
@@ -4536,9 +9503,26 @@ export interface paths {
                             id: string;
                             name: string | null;
                             phone: string | null;
-                            /** @description Flat number as the resident typed it */
+                            /** @description Flat number as the resident picked or typed it */
                             flat: string;
                             tower: string | null;
+                            /** Format: uuid */
+                            towerId: string;
+                            /**
+                             * @description picked: chosen from the register · matched: typed and found in the register · unmatched: secretary must pick the flat
+                             * @enum {string}
+                             */
+                            match: "picked" | "matched" | "unmatched";
+                            /** @description The register flat approving will use (null when unmatched) */
+                            unit: {
+                                /** Format: uuid */
+                                id: string;
+                                number: string;
+                            } | null;
+                            /** @description Resident’s note when their flat wasn’t listed */
+                            note: string | null;
+                            /** @description Approved residents already in that flat */
+                            othersInFlat: number;
                             /** @enum {string} */
                             status: "pending" | "approved" | "rejected" | "removed";
                             requestedAt: string;
@@ -4947,103 +9931,30 @@ export interface paths {
                                 start: string;
                                 end: string;
                             };
-                            pool: {
+                            reserve: {
                                 total: number;
                                 used: number;
                                 remaining: number;
-                                /** @description Date the pool refills (exclusive end of the period) */
+                                /** @description Date the reserve refills (exclusive end of the month) */
                                 resetsOn: string;
                             } | null;
                             firstMonth: boolean;
+                            attention: {
+                                /** @description Flats with unpaid maintenance up to this month */
+                                maintenanceUnpaid: {
+                                    flats: number;
+                                    amount: number;
+                                };
+                                /** @description Resident service requests waiting for you */
+                                pendingRequests: number;
+                                /** @description Extra worker-days added to jobs this month */
+                                extraDaysThisMonth: number;
+                            };
                             /** @description Emergencies and other charges billed to the society this period */
                             billedToSociety: number;
-                            /** @description Labour residents/secretary paid themselves once the pool ran out */
+                            /** @description Labour residents and the secretary paid themselves */
                             selfPaid: number;
-                            mostUsed: {
-                                /** Format: uuid */
-                                categoryId: string;
-                                name: string;
-                                icon: string | null;
-                                visits: number;
-                                extraSpend: number;
-                            }[];
                             commonAreaVisits: number;
-                            recent: {
-                                /** Format: uuid */
-                                id: string;
-                                ref: string;
-                                /** @enum {string} */
-                                kind: "standard" | "emergency";
-                                /** @enum {string} */
-                                status: "pending_payment" | "searching" | "pool_widened" | "escalated" | "assigned" | "en_route" | "arrived" | "in_progress" | "completed" | "incomplete" | "cancelled" | "worker_no_show" | "resident_no_show" | "expired";
-                                category: {
-                                    /** Format: uuid */
-                                    id: string;
-                                    slug: string;
-                                    name: string;
-                                    icon: string | null;
-                                    tradeLabel: string | null;
-                                };
-                                item: {
-                                    /** Format: uuid */
-                                    id: string;
-                                    name: string;
-                                } | null;
-                                emergencyType: {
-                                    /** Format: uuid */
-                                    id: string;
-                                    name: string;
-                                } | null;
-                                /** @description Item name, emergency type or the custom issue — whatever describes the job */
-                                issue: string;
-                                note: string | null;
-                                place: {
-                                    /** @enum {string} */
-                                    targetType: "unit" | "common_area";
-                                    /** @description e.g. "506, Tower B" or "Lobby · Tower A" */
-                                    label: string;
-                                    unitNumber: string | null;
-                                    tower: string | null;
-                                    commonArea: string | null;
-                                };
-                                /** @enum {string} */
-                                bookedByRole: "resident" | "secretary" | "admin";
-                                scheduledDate: string | null;
-                                slotWindowId: number | null;
-                                windowStart: string | null;
-                                windowEnd: string | null;
-                                /** @enum {string} */
-                                funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit";
-                                price: number;
-                                coveredAmount: number;
-                                payableAmount: number;
-                                worker: {
-                                    /** Format: uuid */
-                                    id: string;
-                                    name: string | null;
-                                    phone: string | null;
-                                    photoUrl: string | null;
-                                    rating: number | null;
-                                    ratingCount: number;
-                                    jobsCompleted: number;
-                                    yearsExperience: number | null;
-                                } | null;
-                                createdAt: string;
-                                acceptedAt: string | null;
-                                enRouteAt: string | null;
-                                arrivedAt: string | null;
-                                startedAt: string | null;
-                                /** @description When the worker entered the door code; the job counts as started from here */
-                                codeVerifiedAt: string | null;
-                                completedAt: string | null;
-                                cancelledAt: string | null;
-                                /** @enum {string|null} */
-                                cancelledByRole: "resident" | "secretary" | "worker" | "admin" | "system" | null;
-                                lateCancel: boolean;
-                                slaAcceptBy: string | null;
-                                slotHoldExpiresAt: string | null;
-                                bookedByMe: boolean;
-                            }[];
                             /** Format: uuid */
                             currentInvoiceId: string | null;
                         };
@@ -5378,6 +10289,11 @@ export interface paths {
                                 name: string;
                                 icon: string | null;
                                 tradeLabel: string | null;
+                                group: {
+                                    slug: string;
+                                    /** @enum {string} */
+                                    countingUnit: "visit" | "worker_day";
+                                } | null;
                             };
                             item: {
                                 /** Format: uuid */
@@ -5404,11 +10320,26 @@ export interface paths {
                             /** @enum {string} */
                             bookedByRole: "resident" | "secretary" | "admin";
                             scheduledDate: string | null;
+                            /** @description Multi-day jobs: 1 use = 1 worker-day */
+                            days: {
+                                /** @description Day n */
+                                index: number;
+                                /** @description of N booked days (1 for most jobs; Civil & carpentry can add days) */
+                                total: number;
+                                endsOn: string | null;
+                                /** @description The worker tapped “Done for today” */
+                                doneToday: boolean;
+                                /** @description Show “Finish job” instead of “Done for today” */
+                                isLastDay: boolean;
+                            };
                             slotWindowId: number | null;
                             windowStart: string | null;
                             windowEnd: string | null;
-                            /** @enum {string} */
-                            funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit";
+                            /**
+                             * @description society_pool = the secretary's reserve; resident_allowance = the resident's free uses; addon_pack = a paid monthly pack
+                             * @enum {string}
+                             */
+                            funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack";
                             price: number;
                             coveredAmount: number;
                             payableAmount: number;
@@ -5510,6 +10441,21 @@ export interface paths {
                                 failureReason: string | null;
                                 createdAt: string;
                             }[];
+                            extensions: {
+                                /** Format: uuid */
+                                id: string;
+                                extraDays: number;
+                                freeDays: number;
+                                paidDays: number;
+                                amount: number;
+                                /** @enum {string} */
+                                status: "pending_payment" | "applied" | "cancelled";
+                                newEndDate: string;
+                                createdAt: string;
+                                appliedAt: string | null;
+                            }[];
+                            /** @description Civil & carpentry job under way, caller is the resident or code holder, nothing pending */
+                            canExtend: boolean;
                             /** @description Problems can be reported until this time */
                             disputeDeadline: string | null;
                             /** @description Cancel before this to get the free visit back */
@@ -5618,6 +10564,11 @@ export interface paths {
                                 name: string;
                                 icon: string | null;
                                 tradeLabel: string | null;
+                                group: {
+                                    slug: string;
+                                    /** @enum {string} */
+                                    countingUnit: "visit" | "worker_day";
+                                } | null;
                             };
                             item: {
                                 /** Format: uuid */
@@ -5644,11 +10595,26 @@ export interface paths {
                             /** @enum {string} */
                             bookedByRole: "resident" | "secretary" | "admin";
                             scheduledDate: string | null;
+                            /** @description Multi-day jobs: 1 use = 1 worker-day */
+                            days: {
+                                /** @description Day n */
+                                index: number;
+                                /** @description of N booked days (1 for most jobs; Civil & carpentry can add days) */
+                                total: number;
+                                endsOn: string | null;
+                                /** @description The worker tapped “Done for today” */
+                                doneToday: boolean;
+                                /** @description Show “Finish job” instead of “Done for today” */
+                                isLastDay: boolean;
+                            };
                             slotWindowId: number | null;
                             windowStart: string | null;
                             windowEnd: string | null;
-                            /** @enum {string} */
-                            funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit";
+                            /**
+                             * @description society_pool = the secretary's reserve; resident_allowance = the resident's free uses; addon_pack = a paid monthly pack
+                             * @enum {string}
+                             */
+                            funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack";
                             price: number;
                             coveredAmount: number;
                             payableAmount: number;
@@ -5879,8 +10845,16 @@ export interface paths {
                         /** Format: date */
                         scheduledDate: string;
                         slotWindowId: number;
-                        /** @enum {string} */
-                        payWith: "pool" | "self";
+                        /**
+                         * Format: uuid
+                         * @description Booking a resident’s request: target, resident and reserve funding come from it
+                         */
+                        serviceRequestId?: string;
+                        /**
+                         * @description reserve = society reserve; allowance / pack = your own free uses or monthly pack (your flat only); self = pay now
+                         * @enum {string}
+                         */
+                        payWith: "reserve" | "allowance" | "pack" | "self";
                     };
                 };
             };
@@ -5906,6 +10880,11 @@ export interface paths {
                                 name: string;
                                 icon: string | null;
                                 tradeLabel: string | null;
+                                group: {
+                                    slug: string;
+                                    /** @enum {string} */
+                                    countingUnit: "visit" | "worker_day";
+                                } | null;
                             };
                             item: {
                                 /** Format: uuid */
@@ -5932,11 +10911,26 @@ export interface paths {
                             /** @enum {string} */
                             bookedByRole: "resident" | "secretary" | "admin";
                             scheduledDate: string | null;
+                            /** @description Multi-day jobs: 1 use = 1 worker-day */
+                            days: {
+                                /** @description Day n */
+                                index: number;
+                                /** @description of N booked days (1 for most jobs; Civil & carpentry can add days) */
+                                total: number;
+                                endsOn: string | null;
+                                /** @description The worker tapped “Done for today” */
+                                doneToday: boolean;
+                                /** @description Show “Finish job” instead of “Done for today” */
+                                isLastDay: boolean;
+                            };
                             slotWindowId: number | null;
                             windowStart: string | null;
                             windowEnd: string | null;
-                            /** @enum {string} */
-                            funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit";
+                            /**
+                             * @description society_pool = the secretary's reserve; resident_allowance = the resident's free uses; addon_pack = a paid monthly pack
+                             * @enum {string}
+                             */
+                            funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack";
                             price: number;
                             coveredAmount: number;
                             payableAmount: number;
@@ -6038,6 +11032,21 @@ export interface paths {
                                 failureReason: string | null;
                                 createdAt: string;
                             }[];
+                            extensions: {
+                                /** Format: uuid */
+                                id: string;
+                                extraDays: number;
+                                freeDays: number;
+                                paidDays: number;
+                                amount: number;
+                                /** @enum {string} */
+                                status: "pending_payment" | "applied" | "cancelled";
+                                newEndDate: string;
+                                createdAt: string;
+                                appliedAt: string | null;
+                            }[];
+                            /** @description Civil & carpentry job under way, caller is the resident or code holder, nothing pending */
+                            canExtend: boolean;
                             /** @description Problems can be reported until this time */
                             disputeDeadline: string | null;
                             /** @description Cancel before this to get the free visit back */
@@ -6144,6 +11153,11 @@ export interface paths {
                                 name: string;
                                 icon: string | null;
                                 tradeLabel: string | null;
+                                group: {
+                                    slug: string;
+                                    /** @enum {string} */
+                                    countingUnit: "visit" | "worker_day";
+                                } | null;
                             };
                             item: {
                                 /** Format: uuid */
@@ -6170,11 +11184,26 @@ export interface paths {
                             /** @enum {string} */
                             bookedByRole: "resident" | "secretary" | "admin";
                             scheduledDate: string | null;
+                            /** @description Multi-day jobs: 1 use = 1 worker-day */
+                            days: {
+                                /** @description Day n */
+                                index: number;
+                                /** @description of N booked days (1 for most jobs; Civil & carpentry can add days) */
+                                total: number;
+                                endsOn: string | null;
+                                /** @description The worker tapped “Done for today” */
+                                doneToday: boolean;
+                                /** @description Show “Finish job” instead of “Done for today” */
+                                isLastDay: boolean;
+                            };
                             slotWindowId: number | null;
                             windowStart: string | null;
                             windowEnd: string | null;
-                            /** @enum {string} */
-                            funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit";
+                            /**
+                             * @description society_pool = the secretary's reserve; resident_allowance = the resident's free uses; addon_pack = a paid monthly pack
+                             * @enum {string}
+                             */
+                            funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack";
                             price: number;
                             coveredAmount: number;
                             payableAmount: number;
@@ -6276,6 +11305,21 @@ export interface paths {
                                 failureReason: string | null;
                                 createdAt: string;
                             }[];
+                            extensions: {
+                                /** Format: uuid */
+                                id: string;
+                                extraDays: number;
+                                freeDays: number;
+                                paidDays: number;
+                                amount: number;
+                                /** @enum {string} */
+                                status: "pending_payment" | "applied" | "cancelled";
+                                newEndDate: string;
+                                createdAt: string;
+                                appliedAt: string | null;
+                            }[];
+                            /** @description Civil & carpentry job under way, caller is the resident or code holder, nothing pending */
+                            canExtend: boolean;
                             /** @description Problems can be reported until this time */
                             disputeDeadline: string | null;
                             /** @description Cancel before this to get the free visit back */
@@ -6392,6 +11436,11 @@ export interface paths {
                                 name: string;
                                 icon: string | null;
                                 tradeLabel: string | null;
+                                group: {
+                                    slug: string;
+                                    /** @enum {string} */
+                                    countingUnit: "visit" | "worker_day";
+                                } | null;
                             };
                             item: {
                                 /** Format: uuid */
@@ -6418,11 +11467,26 @@ export interface paths {
                             /** @enum {string} */
                             bookedByRole: "resident" | "secretary" | "admin";
                             scheduledDate: string | null;
+                            /** @description Multi-day jobs: 1 use = 1 worker-day */
+                            days: {
+                                /** @description Day n */
+                                index: number;
+                                /** @description of N booked days (1 for most jobs; Civil & carpentry can add days) */
+                                total: number;
+                                endsOn: string | null;
+                                /** @description The worker tapped “Done for today” */
+                                doneToday: boolean;
+                                /** @description Show “Finish job” instead of “Done for today” */
+                                isLastDay: boolean;
+                            };
                             slotWindowId: number | null;
                             windowStart: string | null;
                             windowEnd: string | null;
-                            /** @enum {string} */
-                            funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit";
+                            /**
+                             * @description society_pool = the secretary's reserve; resident_allowance = the resident's free uses; addon_pack = a paid monthly pack
+                             * @enum {string}
+                             */
+                            funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack";
                             price: number;
                             coveredAmount: number;
                             payableAmount: number;
@@ -6524,6 +11588,21 @@ export interface paths {
                                 failureReason: string | null;
                                 createdAt: string;
                             }[];
+                            extensions: {
+                                /** Format: uuid */
+                                id: string;
+                                extraDays: number;
+                                freeDays: number;
+                                paidDays: number;
+                                amount: number;
+                                /** @enum {string} */
+                                status: "pending_payment" | "applied" | "cancelled";
+                                newEndDate: string;
+                                createdAt: string;
+                                appliedAt: string | null;
+                            }[];
+                            /** @description Civil & carpentry job under way, caller is the resident or code holder, nothing pending */
+                            canExtend: boolean;
                             /** @description Problems can be reported until this time */
                             disputeDeadline: string | null;
                             /** @description Cancel before this to get the free visit back */
@@ -6572,234 +11651,6 @@ export interface paths {
                 };
                 /** @description Default Response */
                 422: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            code: string;
-                            message: string;
-                            hint?: string;
-                        };
-                    };
-                };
-            };
-        };
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/secretary/bookings/{id}/self-pay": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Pool ran out while searching — continue and pay for labour */
-        post: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path: {
-                    id: string;
-                };
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description Default Response */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** Format: uuid */
-                            id: string;
-                            ref: string;
-                            /** @enum {string} */
-                            kind: "standard" | "emergency";
-                            /** @enum {string} */
-                            status: "pending_payment" | "searching" | "pool_widened" | "escalated" | "assigned" | "en_route" | "arrived" | "in_progress" | "completed" | "incomplete" | "cancelled" | "worker_no_show" | "resident_no_show" | "expired";
-                            category: {
-                                /** Format: uuid */
-                                id: string;
-                                slug: string;
-                                name: string;
-                                icon: string | null;
-                                tradeLabel: string | null;
-                            };
-                            item: {
-                                /** Format: uuid */
-                                id: string;
-                                name: string;
-                            } | null;
-                            emergencyType: {
-                                /** Format: uuid */
-                                id: string;
-                                name: string;
-                            } | null;
-                            /** @description Item name, emergency type or the custom issue — whatever describes the job */
-                            issue: string;
-                            note: string | null;
-                            place: {
-                                /** @enum {string} */
-                                targetType: "unit" | "common_area";
-                                /** @description e.g. "506, Tower B" or "Lobby · Tower A" */
-                                label: string;
-                                unitNumber: string | null;
-                                tower: string | null;
-                                commonArea: string | null;
-                            };
-                            /** @enum {string} */
-                            bookedByRole: "resident" | "secretary" | "admin";
-                            scheduledDate: string | null;
-                            slotWindowId: number | null;
-                            windowStart: string | null;
-                            windowEnd: string | null;
-                            /** @enum {string} */
-                            funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit";
-                            price: number;
-                            coveredAmount: number;
-                            payableAmount: number;
-                            worker: {
-                                /** Format: uuid */
-                                id: string;
-                                name: string | null;
-                                phone: string | null;
-                                photoUrl: string | null;
-                                rating: number | null;
-                                ratingCount: number;
-                                jobsCompleted: number;
-                                yearsExperience: number | null;
-                            } | null;
-                            createdAt: string;
-                            acceptedAt: string | null;
-                            enRouteAt: string | null;
-                            arrivedAt: string | null;
-                            startedAt: string | null;
-                            /** @description When the worker entered the door code; the job counts as started from here */
-                            codeVerifiedAt: string | null;
-                            completedAt: string | null;
-                            cancelledAt: string | null;
-                            /** @enum {string|null} */
-                            cancelledByRole: "resident" | "secretary" | "worker" | "admin" | "system" | null;
-                            lateCancel: boolean;
-                            slaAcceptBy: string | null;
-                            slotHoldExpiresAt: string | null;
-                            /** @description For the code holder and the booker */
-                            doorCode: string | null;
-                            /** @enum {string|null} */
-                            codeHolder: "me" | "resident" | "secretary" | null;
-                            /** @description Latest pending offer expiry while searching */
-                            offerExpiresAt: string | null;
-                            workersNotified: number;
-                            escalatedAt: string | null;
-                            completionNote: string | null;
-                            incompleteReason: string | null;
-                            cancelReason: string | null;
-                            resident: {
-                                name: string | null;
-                                phone: string | null;
-                            } | null;
-                            timeline: {
-                                /** @enum {string} */
-                                status: "pending_payment" | "searching" | "pool_widened" | "escalated" | "assigned" | "en_route" | "arrived" | "in_progress" | "completed" | "incomplete" | "cancelled" | "worker_no_show" | "resident_no_show" | "expired";
-                                at: string;
-                                actorRole: string | null;
-                            }[];
-                            partRequests: {
-                                /** Format: uuid */
-                                id: string;
-                                /** @enum {string} */
-                                status: "pending" | "approved" | "declined" | "cancelled";
-                                total: number;
-                                note: string | null;
-                                sentAt: string;
-                                respondedAt: string | null;
-                                items: {
-                                    /** Format: uuid */
-                                    id: string;
-                                    name: string;
-                                    brand: string | null;
-                                    quantity: number;
-                                    unitPrice: number;
-                                    lineTotal: number;
-                                }[];
-                                photoPaths: string[];
-                            }[];
-                            rating: {
-                                stars: number;
-                                comment: string | null;
-                                createdAt: string;
-                            } | null;
-                            dispute: {
-                                /** Format: uuid */
-                                id: string;
-                                ref: string;
-                                category: string;
-                                description: string | null;
-                                status: string;
-                                outcome: string | null;
-                                resolutionNote: string | null;
-                                resolvedAt: string | null;
-                                createdAt: string;
-                                /** Format: uuid */
-                                returnBookingId: string | null;
-                                returnWindowStart: string | null;
-                                returnWindowEnd: string | null;
-                            } | null;
-                            payments: {
-                                /** Format: uuid */
-                                id: string;
-                                purpose: string;
-                                amount: number;
-                                method: string | null;
-                                status: string;
-                                paidAt: string | null;
-                                failureReason: string | null;
-                                createdAt: string;
-                            }[];
-                            /** @description Problems can be reported until this time */
-                            disputeDeadline: string | null;
-                            /** @description Cancel before this to get the free visit back */
-                            cancelFreeUntil: string | null;
-                        };
-                    };
-                };
-                /** @description Default Response */
-                403: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            code: string;
-                            message: string;
-                            hint?: string;
-                        };
-                    };
-                };
-                /** @description Default Response */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            code: string;
-                            message: string;
-                            hint?: string;
-                        };
-                    };
-                };
-                /** @description Default Response */
-                409: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -6868,6 +11719,11 @@ export interface paths {
                                 name: string;
                                 icon: string | null;
                                 tradeLabel: string | null;
+                                group: {
+                                    slug: string;
+                                    /** @enum {string} */
+                                    countingUnit: "visit" | "worker_day";
+                                } | null;
                             };
                             item: {
                                 /** Format: uuid */
@@ -6894,11 +11750,26 @@ export interface paths {
                             /** @enum {string} */
                             bookedByRole: "resident" | "secretary" | "admin";
                             scheduledDate: string | null;
+                            /** @description Multi-day jobs: 1 use = 1 worker-day */
+                            days: {
+                                /** @description Day n */
+                                index: number;
+                                /** @description of N booked days (1 for most jobs; Civil & carpentry can add days) */
+                                total: number;
+                                endsOn: string | null;
+                                /** @description The worker tapped “Done for today” */
+                                doneToday: boolean;
+                                /** @description Show “Finish job” instead of “Done for today” */
+                                isLastDay: boolean;
+                            };
                             slotWindowId: number | null;
                             windowStart: string | null;
                             windowEnd: string | null;
-                            /** @enum {string} */
-                            funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit";
+                            /**
+                             * @description society_pool = the secretary's reserve; resident_allowance = the resident's free uses; addon_pack = a paid monthly pack
+                             * @enum {string}
+                             */
+                            funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack";
                             price: number;
                             coveredAmount: number;
                             payableAmount: number;
@@ -7000,6 +11871,21 @@ export interface paths {
                                 failureReason: string | null;
                                 createdAt: string;
                             }[];
+                            extensions: {
+                                /** Format: uuid */
+                                id: string;
+                                extraDays: number;
+                                freeDays: number;
+                                paidDays: number;
+                                amount: number;
+                                /** @enum {string} */
+                                status: "pending_payment" | "applied" | "cancelled";
+                                newEndDate: string;
+                                createdAt: string;
+                                appliedAt: string | null;
+                            }[];
+                            /** @description Civil & carpentry job under way, caller is the resident or code holder, nothing pending */
+                            canExtend: boolean;
                             /** @description Problems can be reported until this time */
                             disputeDeadline: string | null;
                             /** @description Cancel before this to get the free visit back */
@@ -7061,6 +11947,549 @@ export interface paths {
                 };
             };
         };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/secretary/service-requests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Residents out of free uses asking for a booking from the reserve (oldest first when pending) */
+        get: {
+            parameters: {
+                query?: {
+                    status?: "pending" | "booked" | "declined" | "cancelled" | "expired";
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            id: string;
+                            /** @description e.g. REQ-1001 */
+                            ref: string;
+                            /** @enum {string} */
+                            status: "pending" | "booked" | "declined" | "cancelled" | "expired";
+                            category: {
+                                /** Format: uuid */
+                                id: string;
+                                slug: string;
+                                name: string;
+                                icon: string | null;
+                            };
+                            group: {
+                                slug: string;
+                                name: string;
+                            } | null;
+                            item: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                            } | null;
+                            preferredDate: string;
+                            slotWindowId: number | null;
+                            note: string | null;
+                            /** @enum {string|null} */
+                            declineReason: "reserve_for_common_area" | "not_urgent" | "already_booked" | "other" | null;
+                            declineNote: string | null;
+                            decidedAt: string | null;
+                            /**
+                             * Format: uuid
+                             * @description The booking the secretary made for it
+                             */
+                            bookingId: string | null;
+                            createdAt: string;
+                            resident: {
+                                /** Format: uuid */
+                                id: string | null;
+                                name: string | null;
+                                phone: string | null;
+                                unitLabel: string;
+                            };
+                        }[];
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/secretary/service-requests/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            id: string;
+                            /** @description e.g. REQ-1001 */
+                            ref: string;
+                            /** @enum {string} */
+                            status: "pending" | "booked" | "declined" | "cancelled" | "expired";
+                            category: {
+                                /** Format: uuid */
+                                id: string;
+                                slug: string;
+                                name: string;
+                                icon: string | null;
+                            };
+                            group: {
+                                slug: string;
+                                name: string;
+                            } | null;
+                            item: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                            } | null;
+                            preferredDate: string;
+                            slotWindowId: number | null;
+                            note: string | null;
+                            /** @enum {string|null} */
+                            declineReason: "reserve_for_common_area" | "not_urgent" | "already_booked" | "other" | null;
+                            declineNote: string | null;
+                            decidedAt: string | null;
+                            /**
+                             * Format: uuid
+                             * @description The booking the secretary made for it
+                             */
+                            bookingId: string | null;
+                            createdAt: string;
+                            resident: {
+                                /** Format: uuid */
+                                id: string | null;
+                                name: string | null;
+                                phone: string | null;
+                                unitLabel: string;
+                            };
+                            /** @description The resident’s free uses in this group this month */
+                            allowance: {
+                                total: number;
+                                used: number;
+                                remaining: number;
+                            } | null;
+                            reserve: {
+                                total: number;
+                                used: number;
+                                remaining: number;
+                                /** @description Date the reserve refills (exclusive end of the month) */
+                                resetsOn: string;
+                            } | null;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/secretary/service-requests/{id}/decline": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Decline a request (the resident is notified and can pay instead) */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @enum {string} */
+                        reason: "reserve_for_common_area" | "not_urgent" | "already_booked" | "other";
+                        note?: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            id: string;
+                            /** @description e.g. REQ-1001 */
+                            ref: string;
+                            /** @enum {string} */
+                            status: "pending" | "booked" | "declined" | "cancelled" | "expired";
+                            category: {
+                                /** Format: uuid */
+                                id: string;
+                                slug: string;
+                                name: string;
+                                icon: string | null;
+                            };
+                            group: {
+                                slug: string;
+                                name: string;
+                            } | null;
+                            item: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                            } | null;
+                            preferredDate: string;
+                            slotWindowId: number | null;
+                            note: string | null;
+                            /** @enum {string|null} */
+                            declineReason: "reserve_for_common_area" | "not_urgent" | "already_booked" | "other" | null;
+                            declineNote: string | null;
+                            decidedAt: string | null;
+                            /**
+                             * Format: uuid
+                             * @description The booking the secretary made for it
+                             */
+                            bookingId: string | null;
+                            createdAt: string;
+                            resident: {
+                                /** Format: uuid */
+                                id: string | null;
+                                name: string | null;
+                                phone: string | null;
+                                unitLabel: string;
+                            };
+                            /** @description The resident’s free uses in this group this month */
+                            allowance: {
+                                total: number;
+                                used: number;
+                                remaining: number;
+                            } | null;
+                            reserve: {
+                                total: number;
+                                used: number;
+                                remaining: number;
+                                /** @description Date the reserve refills (exclusive end of the month) */
+                                resetsOn: string;
+                            } | null;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/secretary/extensions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Extra days residents added this month (free from their uses, or paid) */
+        get: {
+            parameters: {
+                query?: {
+                    month?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @description YYYY-MM */
+                            month: string;
+                            totalDays: number;
+                            freeDays: number;
+                            paidDays: number;
+                            entries: {
+                                /** Format: uuid */
+                                id: string;
+                                /** Format: uuid */
+                                bookingId: string;
+                                bookingRef: string;
+                                category: string;
+                                resident: string | null;
+                                unitLabel: string;
+                                extraDays: number;
+                                freeDays: number;
+                                paidDays: number;
+                                newEndDate: string;
+                                appliedAt: string;
+                            }[];
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -7655,6 +13084,18 @@ export interface paths {
                                 };
                                 /** @description "506, Tower B" or "Lobby · Tower A" */
                                 place: string;
+                                /** @description “Working · day n of N”; in lists n follows the calendar */
+                                days: {
+                                    /** @description Day n */
+                                    index: number;
+                                    /** @description of N booked days (1 for most jobs; Civil & carpentry can add days) */
+                                    total: number;
+                                    endsOn: string | null;
+                                    /** @description The worker tapped “Done for today” */
+                                    doneToday: boolean;
+                                    /** @description Show “Finish job” instead of “Done for today” */
+                                    isLastDay: boolean;
+                                };
                                 completedAt: string | null;
                                 rating: number | null;
                             } | null;
@@ -8248,6 +13689,18 @@ export interface paths {
                             };
                             /** @description "506, Tower B" or "Lobby · Tower A" */
                             place: string;
+                            /** @description “Working · day n of N”; in lists n follows the calendar */
+                            days: {
+                                /** @description Day n */
+                                index: number;
+                                /** @description of N booked days (1 for most jobs; Civil & carpentry can add days) */
+                                total: number;
+                                endsOn: string | null;
+                                /** @description The worker tapped “Done for today” */
+                                doneToday: boolean;
+                                /** @description Show “Finish job” instead of “Done for today” */
+                                isLastDay: boolean;
+                            };
                             completedAt: string | null;
                             rating: number | null;
                         }[];
@@ -8376,6 +13829,18 @@ export interface paths {
                             };
                             /** @description "506, Tower B" or "Lobby · Tower A" */
                             place: string;
+                            /** @description “Working · day n of N”; in lists n follows the calendar */
+                            days: {
+                                /** @description Day n */
+                                index: number;
+                                /** @description of N booked days (1 for most jobs; Civil & carpentry can add days) */
+                                total: number;
+                                endsOn: string | null;
+                                /** @description The worker tapped “Done for today” */
+                                doneToday: boolean;
+                                /** @description Show “Finish job” instead of “Done for today” */
+                                isLastDay: boolean;
+                            };
                             completedAt: string | null;
                             rating: number | null;
                             note: string | null;
@@ -8569,6 +14034,18 @@ export interface paths {
                             };
                             /** @description "506, Tower B" or "Lobby · Tower A" */
                             place: string;
+                            /** @description “Working · day n of N”; in lists n follows the calendar */
+                            days: {
+                                /** @description Day n */
+                                index: number;
+                                /** @description of N booked days (1 for most jobs; Civil & carpentry can add days) */
+                                total: number;
+                                endsOn: string | null;
+                                /** @description The worker tapped “Done for today” */
+                                doneToday: boolean;
+                                /** @description Show “Finish job” instead of “Done for today” */
+                                isLastDay: boolean;
+                            };
                             completedAt: string | null;
                             rating: number | null;
                             note: string | null;
@@ -8760,6 +14237,18 @@ export interface paths {
                             };
                             /** @description "506, Tower B" or "Lobby · Tower A" */
                             place: string;
+                            /** @description “Working · day n of N”; in lists n follows the calendar */
+                            days: {
+                                /** @description Day n */
+                                index: number;
+                                /** @description of N booked days (1 for most jobs; Civil & carpentry can add days) */
+                                total: number;
+                                endsOn: string | null;
+                                /** @description The worker tapped “Done for today” */
+                                doneToday: boolean;
+                                /** @description Show “Finish job” instead of “Done for today” */
+                                isLastDay: boolean;
+                            };
                             completedAt: string | null;
                             rating: number | null;
                             note: string | null;
@@ -8951,6 +14440,18 @@ export interface paths {
                             };
                             /** @description "506, Tower B" or "Lobby · Tower A" */
                             place: string;
+                            /** @description “Working · day n of N”; in lists n follows the calendar */
+                            days: {
+                                /** @description Day n */
+                                index: number;
+                                /** @description of N booked days (1 for most jobs; Civil & carpentry can add days) */
+                                total: number;
+                                endsOn: string | null;
+                                /** @description The worker tapped “Done for today” */
+                                doneToday: boolean;
+                                /** @description Show “Finish job” instead of “Done for today” */
+                                isLastDay: boolean;
+                            };
                             completedAt: string | null;
                             rating: number | null;
                             note: string | null;
@@ -9262,6 +14763,18 @@ export interface paths {
                             };
                             /** @description "506, Tower B" or "Lobby · Tower A" */
                             place: string;
+                            /** @description “Working · day n of N”; in lists n follows the calendar */
+                            days: {
+                                /** @description Day n */
+                                index: number;
+                                /** @description of N booked days (1 for most jobs; Civil & carpentry can add days) */
+                                total: number;
+                                endsOn: string | null;
+                                /** @description The worker tapped “Done for today” */
+                                doneToday: boolean;
+                                /** @description Show “Finish job” instead of “Done for today” */
+                                isLastDay: boolean;
+                            };
                             completedAt: string | null;
                             rating: number | null;
                             note: string | null;
@@ -9465,6 +14978,228 @@ export interface paths {
                             };
                             /** @description "506, Tower B" or "Lobby · Tower A" */
                             place: string;
+                            /** @description “Working · day n of N”; in lists n follows the calendar */
+                            days: {
+                                /** @description Day n */
+                                index: number;
+                                /** @description of N booked days (1 for most jobs; Civil & carpentry can add days) */
+                                total: number;
+                                endsOn: string | null;
+                                /** @description The worker tapped “Done for today” */
+                                doneToday: boolean;
+                                /** @description Show “Finish job” instead of “Done for today” */
+                                isLastDay: boolean;
+                            };
+                            completedAt: string | null;
+                            rating: number | null;
+                            note: string | null;
+                            address: string;
+                            /** @description Society pin to navigate to; null until ops set it */
+                            destination: {
+                                latitude: number;
+                                longitude: number;
+                            } | null;
+                            /** @description Society address for navigation, without the flat or tower */
+                            navAddress: string;
+                            /** @description Which gate to use, what to tell the guard */
+                            entryNote: string | null;
+                            resident: {
+                                name: string | null;
+                                phone: string | null;
+                            } | null;
+                            codeHolderName: string | null;
+                            codeVerifiedAt: string | null;
+                            codeAttemptsLeft: number;
+                            codeLocked: boolean;
+                            acceptedAt: string | null;
+                            enRouteAt: string | null;
+                            arrivedAt: string | null;
+                            startedAt: string | null;
+                            jobNumberInMonth: number | null;
+                            monthTarget: number;
+                            photos: {
+                                before: number;
+                                after: number;
+                            };
+                            partRequests: {
+                                /** Format: uuid */
+                                id: string;
+                                /** @enum {string} */
+                                status: "pending" | "approved" | "declined" | "cancelled";
+                                total: number;
+                                note: string | null;
+                                sentAt: string;
+                                respondedAt: string | null;
+                                items: {
+                                    /** Format: uuid */
+                                    id: string;
+                                    name: string;
+                                    brand: string | null;
+                                    quantity: number;
+                                    unitPrice: number;
+                                    lineTotal: number;
+                                }[];
+                            }[];
+                            dispute: {
+                                /** Format: uuid */
+                                id: string;
+                                ref: string;
+                                category: string;
+                                description: string | null;
+                                status: string;
+                                workerResponse: string | null;
+                                workerResponseDueAt: string | null;
+                                createdAt: string;
+                            } | null;
+                            codeLog: {
+                                at: string;
+                                succeeded: boolean;
+                            }[];
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                410: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/worker/jobs/{id}/day-done": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** “Done for today” on a multi-day job (refused on the last day: finish the job instead) */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        note?: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            id: string;
+                            ref: string;
+                            /** @enum {string} */
+                            kind: "standard" | "emergency";
+                            /** @enum {string} */
+                            status: "pending_payment" | "searching" | "pool_widened" | "escalated" | "assigned" | "en_route" | "arrived" | "in_progress" | "completed" | "incomplete" | "cancelled" | "worker_no_show" | "resident_no_show" | "expired";
+                            category: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                                icon: string | null;
+                                tradeLabel: string | null;
+                            };
+                            issue: string;
+                            windowStart: string | null;
+                            windowEnd: string | null;
+                            society: {
+                                name: string;
+                                locality: string | null;
+                            };
+                            /** @description "506, Tower B" or "Lobby · Tower A" */
+                            place: string;
+                            /** @description “Working · day n of N”; in lists n follows the calendar */
+                            days: {
+                                /** @description Day n */
+                                index: number;
+                                /** @description of N booked days (1 for most jobs; Civil & carpentry can add days) */
+                                total: number;
+                                endsOn: string | null;
+                                /** @description The worker tapped “Done for today” */
+                                doneToday: boolean;
+                                /** @description Show “Finish job” instead of “Done for today” */
+                                isLastDay: boolean;
+                            };
                             completedAt: string | null;
                             rating: number | null;
                             note: string | null;
@@ -9662,6 +15397,18 @@ export interface paths {
                             };
                             /** @description "506, Tower B" or "Lobby · Tower A" */
                             place: string;
+                            /** @description “Working · day n of N”; in lists n follows the calendar */
+                            days: {
+                                /** @description Day n */
+                                index: number;
+                                /** @description of N booked days (1 for most jobs; Civil & carpentry can add days) */
+                                total: number;
+                                endsOn: string | null;
+                                /** @description The worker tapped “Done for today” */
+                                doneToday: boolean;
+                                /** @description Show “Finish job” instead of “Done for today” */
+                                isLastDay: boolean;
+                            };
                             completedAt: string | null;
                             rating: number | null;
                             note: string | null;
@@ -9861,6 +15608,18 @@ export interface paths {
                             };
                             /** @description "506, Tower B" or "Lobby · Tower A" */
                             place: string;
+                            /** @description “Working · day n of N”; in lists n follows the calendar */
+                            days: {
+                                /** @description Day n */
+                                index: number;
+                                /** @description of N booked days (1 for most jobs; Civil & carpentry can add days) */
+                                total: number;
+                                endsOn: string | null;
+                                /** @description The worker tapped “Done for today” */
+                                doneToday: boolean;
+                                /** @description Show “Finish job” instead of “Done for today” */
+                                isLastDay: boolean;
+                            };
                             completedAt: string | null;
                             rating: number | null;
                             note: string | null;
@@ -10174,6 +15933,18 @@ export interface paths {
                             };
                             /** @description "506, Tower B" or "Lobby · Tower A" */
                             place: string;
+                            /** @description “Working · day n of N”; in lists n follows the calendar */
+                            days: {
+                                /** @description Day n */
+                                index: number;
+                                /** @description of N booked days (1 for most jobs; Civil & carpentry can add days) */
+                                total: number;
+                                endsOn: string | null;
+                                /** @description The worker tapped “Done for today” */
+                                doneToday: boolean;
+                                /** @description Show “Finish job” instead of “Done for today” */
+                                isLastDay: boolean;
+                            };
                             completedAt: string | null;
                             rating: number | null;
                             note: string | null;
@@ -10616,6 +16387,18 @@ export interface paths {
                                 };
                                 /** @description "506, Tower B" or "Lobby · Tower A" */
                                 place: string;
+                                /** @description “Working · day n of N”; in lists n follows the calendar */
+                                days: {
+                                    /** @description Day n */
+                                    index: number;
+                                    /** @description of N booked days (1 for most jobs; Civil & carpentry can add days) */
+                                    total: number;
+                                    endsOn: string | null;
+                                    /** @description The worker tapped “Done for today” */
+                                    doneToday: boolean;
+                                    /** @description Show “Finish job” instead of “Done for today” */
+                                    isLastDay: boolean;
+                                };
                                 completedAt: string | null;
                                 rating: number | null;
                             }[];
@@ -10927,6 +16710,998 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admin/groups": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Service groups and their categories (read-only) */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            id: string;
+                            slug: string;
+                            name: string;
+                            /** @enum {string} */
+                            kind: "resident_allowance" | "common_area" | "addon";
+                            /** @enum {string} */
+                            countingUnit: "visit" | "worker_day";
+                            isActive: boolean;
+                            categories: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                                isActive: boolean;
+                            }[];
+                        }[];
+                    };
+                };
+                /** @description Default Response */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/service-catalog": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Every group, service and base price, for the register-society wizard */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            groups: {
+                                /** Format: uuid */
+                                id: string;
+                                slug: string;
+                                name: string;
+                                /** @enum {string} */
+                                kind: "resident_allowance" | "common_area" | "addon";
+                                /** @enum {string} */
+                                countingUnit: "visit" | "worker_day";
+                            }[];
+                            services: {
+                                /** Format: uuid */
+                                categoryId: string;
+                                name: string;
+                                icon: string | null;
+                                /** Format: uuid */
+                                groupId: string;
+                                enabled: boolean;
+                                items: {
+                                    /** Format: uuid */
+                                    serviceItemId: string;
+                                    name: string;
+                                    basePrice: number;
+                                    /** @description Current society price (base price until ops sets one) */
+                                    price: number;
+                                    /** @description Ops has typed a price for this society */
+                                    priceSet: boolean;
+                                    /** @description A price that starts later */
+                                    scheduled: {
+                                        price: number;
+                                        effectiveFrom: string;
+                                    } | null;
+                                }[];
+                            }[];
+                            allowances: {
+                                group: {
+                                    /** Format: uuid */
+                                    id: string;
+                                    slug: string;
+                                    name: string;
+                                    /** @enum {string} */
+                                    kind: "resident_allowance" | "common_area" | "addon";
+                                    /** @enum {string} */
+                                    countingUnit: "visit" | "worker_day";
+                                };
+                                /** @description Per resident this month (0 until set) */
+                                monthly: number;
+                                set: boolean;
+                                scheduled: {
+                                    monthly: number;
+                                    effectiveFrom: string;
+                                } | null;
+                            }[];
+                            reservePool: number;
+                            reserveThisMonth: {
+                                total: number;
+                                used: number;
+                            } | null;
+                            /** @description Residents with their own free-use numbers */
+                            overrides: number;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/societies/{id}/config": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Services opted, prices, free uses per group and reserve */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            groups: {
+                                /** Format: uuid */
+                                id: string;
+                                slug: string;
+                                name: string;
+                                /** @enum {string} */
+                                kind: "resident_allowance" | "common_area" | "addon";
+                                /** @enum {string} */
+                                countingUnit: "visit" | "worker_day";
+                            }[];
+                            services: {
+                                /** Format: uuid */
+                                categoryId: string;
+                                name: string;
+                                icon: string | null;
+                                /** Format: uuid */
+                                groupId: string;
+                                enabled: boolean;
+                                items: {
+                                    /** Format: uuid */
+                                    serviceItemId: string;
+                                    name: string;
+                                    basePrice: number;
+                                    /** @description Current society price (base price until ops sets one) */
+                                    price: number;
+                                    /** @description Ops has typed a price for this society */
+                                    priceSet: boolean;
+                                    /** @description A price that starts later */
+                                    scheduled: {
+                                        price: number;
+                                        effectiveFrom: string;
+                                    } | null;
+                                }[];
+                            }[];
+                            allowances: {
+                                group: {
+                                    /** Format: uuid */
+                                    id: string;
+                                    slug: string;
+                                    name: string;
+                                    /** @enum {string} */
+                                    kind: "resident_allowance" | "common_area" | "addon";
+                                    /** @enum {string} */
+                                    countingUnit: "visit" | "worker_day";
+                                };
+                                /** @description Per resident this month (0 until set) */
+                                monthly: number;
+                                set: boolean;
+                                scheduled: {
+                                    monthly: number;
+                                    effectiveFrom: string;
+                                } | null;
+                            }[];
+                            reservePool: number;
+                            reserveThisMonth: {
+                                total: number;
+                                used: number;
+                            } | null;
+                            /** @description Residents with their own free-use numbers */
+                            overrides: number;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+            };
+        };
+        /** Set any of: services opted, prices, free uses per group, reserve (send only what changes) */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description Every category the society opts for (others are switched off) */
+                        services?: string[];
+                        /** @description Society prices; items left out keep their current price */
+                        prices?: {
+                            /** Format: uuid */
+                            serviceItemId: string;
+                            price: number;
+                        }[];
+                        /** @description Free uses per resident per month, for Home repairs and Civil & carpentry */
+                        allowances?: {
+                            /** Format: uuid */
+                            groupId: string;
+                            monthly: number;
+                        }[];
+                        /** @description Society reserve: secretary-only visits a month */
+                        reservePool?: number;
+                        /**
+                         * Format: date
+                         * @description Free uses: from this month (default); prices: from today (default)
+                         */
+                        effectiveFrom?: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            groups: {
+                                /** Format: uuid */
+                                id: string;
+                                slug: string;
+                                name: string;
+                                /** @enum {string} */
+                                kind: "resident_allowance" | "common_area" | "addon";
+                                /** @enum {string} */
+                                countingUnit: "visit" | "worker_day";
+                            }[];
+                            services: {
+                                /** Format: uuid */
+                                categoryId: string;
+                                name: string;
+                                icon: string | null;
+                                /** Format: uuid */
+                                groupId: string;
+                                enabled: boolean;
+                                items: {
+                                    /** Format: uuid */
+                                    serviceItemId: string;
+                                    name: string;
+                                    basePrice: number;
+                                    /** @description Current society price (base price until ops sets one) */
+                                    price: number;
+                                    /** @description Ops has typed a price for this society */
+                                    priceSet: boolean;
+                                    /** @description A price that starts later */
+                                    scheduled: {
+                                        price: number;
+                                        effectiveFrom: string;
+                                    } | null;
+                                }[];
+                            }[];
+                            allowances: {
+                                group: {
+                                    /** Format: uuid */
+                                    id: string;
+                                    slug: string;
+                                    name: string;
+                                    /** @enum {string} */
+                                    kind: "resident_allowance" | "common_area" | "addon";
+                                    /** @enum {string} */
+                                    countingUnit: "visit" | "worker_day";
+                                };
+                                /** @description Per resident this month (0 until set) */
+                                monthly: number;
+                                set: boolean;
+                                scheduled: {
+                                    monthly: number;
+                                    effectiveFrom: string;
+                                } | null;
+                            }[];
+                            reservePool: number;
+                            reserveThisMonth: {
+                                total: number;
+                                used: number;
+                            } | null;
+                            /** @description Residents with their own free-use numbers */
+                            overrides: number;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/societies/{id}/maintenance": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Maintenance collection for a month (read-only; money is collected by homiGo for the society) */
+        get: {
+            parameters: {
+                query?: {
+                    month?: string;
+                };
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            month: string;
+                            perFlat: number | null;
+                            /** @description As billed this month */
+                            included: {
+                                /** Format: uuid */
+                                categoryId: string;
+                                name: string;
+                                amount: number;
+                            }[];
+                            totals: {
+                                flats: number;
+                                paid: number;
+                                unpaid: number;
+                                collected: number;
+                                outstanding: number;
+                                collectedOnline: number;
+                            };
+                            flats: {
+                                unitLabel: string;
+                                amount: number;
+                                /** @enum {string} */
+                                status: "due" | "paid" | "overdue" | "waived";
+                                paidAt: string | null;
+                                /** @enum {string|null} */
+                                paidVia: "online" | "cash" | "cheque" | "bank_transfer" | null;
+                            }[];
+                        };
+                    };
+                };
+                /** @description Default Response */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/residents/{id}/allowances": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A resident’s free uses: society default, override, this month */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            group: {
+                                /** Format: uuid */
+                                id: string;
+                                slug: string;
+                                name: string;
+                                /** @enum {string} */
+                                kind: "resident_allowance" | "common_area" | "addon";
+                                /** @enum {string} */
+                                countingUnit: "visit" | "worker_day";
+                            };
+                            societyDefault: number;
+                            override: {
+                                monthly: number;
+                                effectiveFrom: string;
+                                note: string | null;
+                            } | null;
+                            thisMonth: {
+                                total: number;
+                                used: number;
+                                remaining: number;
+                            } | null;
+                        }[];
+                    };
+                };
+                /** @description Default Response */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+            };
+        };
+        /** Give a resident their own free-use number for a group from this month (null goes back to the society default) */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        groupId: string;
+                        monthly: number | null;
+                        note?: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            group: {
+                                /** Format: uuid */
+                                id: string;
+                                slug: string;
+                                name: string;
+                                /** @enum {string} */
+                                kind: "resident_allowance" | "common_area" | "addon";
+                                /** @enum {string} */
+                                countingUnit: "visit" | "worker_day";
+                            };
+                            societyDefault: number;
+                            override: {
+                                monthly: number;
+                                effectiveFrom: string;
+                                note: string | null;
+                            } | null;
+                            thisMonth: {
+                                total: number;
+                                used: number;
+                                remaining: number;
+                            } | null;
+                        }[];
+                    };
+                };
+                /** @description Default Response */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/admin/me": {
         parameters: {
             query?: never;
@@ -11079,13 +17854,29 @@ export interface paths {
                             };
                             residents: number;
                             collectedThisMonth: number;
-                            pools: {
+                            pendingServiceRequests: number;
+                            /** @description Every live society, this month (bug #7) */
+                            reserves: {
                                 /** Format: uuid */
                                 societyId: string;
                                 name: string;
                                 total: number;
                                 used: number;
                             }[];
+                            /** @description All residents, this month */
+                            freeUses: {
+                                /** Format: uuid */
+                                groupId: string;
+                                name: string;
+                                total: number;
+                                used: number;
+                            }[];
+                            maintenance: {
+                                billed: number;
+                                unpaidFlats: number;
+                                outstanding: number;
+                                collected: number;
+                            };
                             daily: {
                                 date: string;
                                 total: number;
@@ -11595,7 +18386,8 @@ export interface paths {
                     kind?: "standard" | "emergency";
                     societyId?: string;
                     workerId?: string;
-                    funding?: "society_pool" | "self_pay" | "society_billed" | "homigo_credit";
+                    /** @description society_pool = the secretary's reserve; resident_allowance = the resident's free uses; addon_pack = a paid monthly pack */
+                    funding?: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack";
                     /** @description Created on/after (YYYY-MM-DD) */
                     from?: string;
                     /** @description Created on/before (YYYY-MM-DD) */
@@ -11633,6 +18425,11 @@ export interface paths {
                                     name: string;
                                     icon: string | null;
                                     tradeLabel: string | null;
+                                    group: {
+                                        slug: string;
+                                        /** @enum {string} */
+                                        countingUnit: "visit" | "worker_day";
+                                    } | null;
                                 };
                                 item: {
                                     /** Format: uuid */
@@ -11659,11 +18456,26 @@ export interface paths {
                                 /** @enum {string} */
                                 bookedByRole: "resident" | "secretary" | "admin";
                                 scheduledDate: string | null;
+                                /** @description Multi-day jobs: 1 use = 1 worker-day */
+                                days: {
+                                    /** @description Day n */
+                                    index: number;
+                                    /** @description of N booked days (1 for most jobs; Civil & carpentry can add days) */
+                                    total: number;
+                                    endsOn: string | null;
+                                    /** @description The worker tapped “Done for today” */
+                                    doneToday: boolean;
+                                    /** @description Show “Finish job” instead of “Done for today” */
+                                    isLastDay: boolean;
+                                };
                                 slotWindowId: number | null;
                                 windowStart: string | null;
                                 windowEnd: string | null;
-                                /** @enum {string} */
-                                funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit";
+                                /**
+                                 * @description society_pool = the secretary's reserve; resident_allowance = the resident's free uses; addon_pack = a paid monthly pack
+                                 * @enum {string}
+                                 */
+                                funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack";
                                 price: number;
                                 coveredAmount: number;
                                 payableAmount: number;
@@ -11815,6 +18627,11 @@ export interface paths {
                                 name: string;
                                 icon: string | null;
                                 tradeLabel: string | null;
+                                group: {
+                                    slug: string;
+                                    /** @enum {string} */
+                                    countingUnit: "visit" | "worker_day";
+                                } | null;
                             };
                             item: {
                                 /** Format: uuid */
@@ -11841,11 +18658,26 @@ export interface paths {
                             /** @enum {string} */
                             bookedByRole: "resident" | "secretary" | "admin";
                             scheduledDate: string | null;
+                            /** @description Multi-day jobs: 1 use = 1 worker-day */
+                            days: {
+                                /** @description Day n */
+                                index: number;
+                                /** @description of N booked days (1 for most jobs; Civil & carpentry can add days) */
+                                total: number;
+                                endsOn: string | null;
+                                /** @description The worker tapped “Done for today” */
+                                doneToday: boolean;
+                                /** @description Show “Finish job” instead of “Done for today” */
+                                isLastDay: boolean;
+                            };
                             slotWindowId: number | null;
                             windowStart: string | null;
                             windowEnd: string | null;
-                            /** @enum {string} */
-                            funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit";
+                            /**
+                             * @description society_pool = the secretary's reserve; resident_allowance = the resident's free uses; addon_pack = a paid monthly pack
+                             * @enum {string}
+                             */
+                            funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack";
                             price: number;
                             coveredAmount: number;
                             payableAmount: number;
@@ -11999,6 +18831,11 @@ export interface paths {
                                     name: string;
                                     icon: string | null;
                                     tradeLabel: string | null;
+                                    group: {
+                                        slug: string;
+                                        /** @enum {string} */
+                                        countingUnit: "visit" | "worker_day";
+                                    } | null;
                                 };
                                 item: {
                                     /** Format: uuid */
@@ -12025,11 +18862,26 @@ export interface paths {
                                 /** @enum {string} */
                                 bookedByRole: "resident" | "secretary" | "admin";
                                 scheduledDate: string | null;
+                                /** @description Multi-day jobs: 1 use = 1 worker-day */
+                                days: {
+                                    /** @description Day n */
+                                    index: number;
+                                    /** @description of N booked days (1 for most jobs; Civil & carpentry can add days) */
+                                    total: number;
+                                    endsOn: string | null;
+                                    /** @description The worker tapped “Done for today” */
+                                    doneToday: boolean;
+                                    /** @description Show “Finish job” instead of “Done for today” */
+                                    isLastDay: boolean;
+                                };
                                 slotWindowId: number | null;
                                 windowStart: string | null;
                                 windowEnd: string | null;
-                                /** @enum {string} */
-                                funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit";
+                                /**
+                                 * @description society_pool = the secretary's reserve; resident_allowance = the resident's free uses; addon_pack = a paid monthly pack
+                                 * @enum {string}
+                                 */
+                                funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack";
                                 price: number;
                                 coveredAmount: number;
                                 payableAmount: number;
@@ -12894,6 +19746,21 @@ export interface paths {
                             fullName: string;
                             phone: string;
                         };
+                        /** @description Wizard: services opted, prices, free uses per resident per group, reserve. All typed by ops; nothing is defaulted */
+                        config?: {
+                            services?: string[];
+                            prices?: {
+                                /** Format: uuid */
+                                serviceItemId: string;
+                                price: number;
+                            }[];
+                            allowances?: {
+                                /** Format: uuid */
+                                groupId: string;
+                                monthly: number;
+                            }[];
+                            reservePool?: number;
+                        };
                     };
                 };
             };
@@ -13216,6 +20083,11 @@ export interface paths {
                                     name: string;
                                     icon: string | null;
                                     tradeLabel: string | null;
+                                    group: {
+                                        slug: string;
+                                        /** @enum {string} */
+                                        countingUnit: "visit" | "worker_day";
+                                    } | null;
                                 };
                                 item: {
                                     /** Format: uuid */
@@ -13242,11 +20114,26 @@ export interface paths {
                                 /** @enum {string} */
                                 bookedByRole: "resident" | "secretary" | "admin";
                                 scheduledDate: string | null;
+                                /** @description Multi-day jobs: 1 use = 1 worker-day */
+                                days: {
+                                    /** @description Day n */
+                                    index: number;
+                                    /** @description of N booked days (1 for most jobs; Civil & carpentry can add days) */
+                                    total: number;
+                                    endsOn: string | null;
+                                    /** @description The worker tapped “Done for today” */
+                                    doneToday: boolean;
+                                    /** @description Show “Finish job” instead of “Done for today” */
+                                    isLastDay: boolean;
+                                };
                                 slotWindowId: number | null;
                                 windowStart: string | null;
                                 windowEnd: string | null;
-                                /** @enum {string} */
-                                funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit";
+                                /**
+                                 * @description society_pool = the secretary's reserve; resident_allowance = the resident's free uses; addon_pack = a paid monthly pack
+                                 * @enum {string}
+                                 */
+                                funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack";
                                 price: number;
                                 coveredAmount: number;
                                 payableAmount: number;
@@ -15082,6 +21969,11 @@ export interface paths {
                                     name: string;
                                     icon: string | null;
                                     tradeLabel: string | null;
+                                    group: {
+                                        slug: string;
+                                        /** @enum {string} */
+                                        countingUnit: "visit" | "worker_day";
+                                    } | null;
                                 };
                                 item: {
                                     /** Format: uuid */
@@ -15108,11 +22000,26 @@ export interface paths {
                                 /** @enum {string} */
                                 bookedByRole: "resident" | "secretary" | "admin";
                                 scheduledDate: string | null;
+                                /** @description Multi-day jobs: 1 use = 1 worker-day */
+                                days: {
+                                    /** @description Day n */
+                                    index: number;
+                                    /** @description of N booked days (1 for most jobs; Civil & carpentry can add days) */
+                                    total: number;
+                                    endsOn: string | null;
+                                    /** @description The worker tapped “Done for today” */
+                                    doneToday: boolean;
+                                    /** @description Show “Finish job” instead of “Done for today” */
+                                    isLastDay: boolean;
+                                };
                                 slotWindowId: number | null;
                                 windowStart: string | null;
                                 windowEnd: string | null;
-                                /** @enum {string} */
-                                funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit";
+                                /**
+                                 * @description society_pool = the secretary's reserve; resident_allowance = the resident's free uses; addon_pack = a paid monthly pack
+                                 * @enum {string}
+                                 */
+                                funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack";
                                 price: number;
                                 coveredAmount: number;
                                 payableAmount: number;
@@ -15579,6 +22486,11 @@ export interface paths {
                                     name: string;
                                     icon: string | null;
                                     tradeLabel: string | null;
+                                    group: {
+                                        slug: string;
+                                        /** @enum {string} */
+                                        countingUnit: "visit" | "worker_day";
+                                    } | null;
                                 };
                                 item: {
                                     /** Format: uuid */
@@ -15605,11 +22517,26 @@ export interface paths {
                                 /** @enum {string} */
                                 bookedByRole: "resident" | "secretary" | "admin";
                                 scheduledDate: string | null;
+                                /** @description Multi-day jobs: 1 use = 1 worker-day */
+                                days: {
+                                    /** @description Day n */
+                                    index: number;
+                                    /** @description of N booked days (1 for most jobs; Civil & carpentry can add days) */
+                                    total: number;
+                                    endsOn: string | null;
+                                    /** @description The worker tapped “Done for today” */
+                                    doneToday: boolean;
+                                    /** @description Show “Finish job” instead of “Done for today” */
+                                    isLastDay: boolean;
+                                };
                                 slotWindowId: number | null;
                                 windowStart: string | null;
                                 windowEnd: string | null;
-                                /** @enum {string} */
-                                funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit";
+                                /**
+                                 * @description society_pool = the secretary's reserve; resident_allowance = the resident's free uses; addon_pack = a paid monthly pack
+                                 * @enum {string}
+                                 */
+                                funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack";
                                 price: number;
                                 coveredAmount: number;
                                 payableAmount: number;
@@ -16093,7 +23020,7 @@ export interface paths {
                     from?: string;
                     to?: string;
                     q?: string;
-                    purpose?: string;
+                    purpose?: "booking_labour" | "parts" | "late_cancel_fee" | "society_invoice" | "maintenance" | "addon_pack" | "booking_extension";
                 };
                 header?: never;
                 path?: never;
@@ -16111,7 +23038,8 @@ export interface paths {
                             rows: {
                                 /** Format: uuid */
                                 id: string;
-                                purpose: string;
+                                /** @enum {string} */
+                                purpose: "booking_labour" | "parts" | "late_cancel_fee" | "society_invoice" | "maintenance" | "addon_pack" | "booking_extension";
                                 amount: number;
                                 method: string;
                                 status: string;
