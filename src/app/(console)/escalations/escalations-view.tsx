@@ -9,6 +9,7 @@ import { AssignDialog } from "@/components/bookings/assign-dialog"
 import { bookingColumns } from "@/components/bookings/columns"
 import { DataTable } from "@/components/shared/data-table"
 import { PageHeader } from "@/components/shared/page-header"
+import { StatusBadge } from "@/components/shared/status-badge"
 import { Button } from "@/components/ui/button"
 import { api, call } from "@/lib/api/client"
 import type { EscalationRow } from "@/lib/api/types"
@@ -24,6 +25,17 @@ export function EscalationsView() {
   })
   const columns: ColumnDef<EscalationRow>[] = [
     ...(bookingColumns as ColumnDef<EscalationRow>[]).filter((c) => c.id !== "worker" && c.header !== "Booked"),
+    {
+      id: "why",
+      header: "Why",
+      accessorFn: (b) => (b.category.group?.kind === "addon" ? "Add-on" : "No worker"),
+      cell: ({ row }) =>
+        row.original.category.group?.kind === "addon" ? (
+          <StatusBadge tone="info">Add-on · assign by hand</StatusBadge>
+        ) : (
+          <StatusBadge tone="warning">No worker accepted</StatusBadge>
+        ),
+    },
     { id: "escalated", header: "Escalated", accessorFn: (b) => b.escalatedAt, cell: ({ row }) => <span className="whitespace-nowrap text-xs text-muted-foreground">{ago(row.original.escalatedAt)}</span> },
     {
       id: "actions",
@@ -40,7 +52,7 @@ export function EscalationsView() {
     <>
       <PageHeader
         title="Escalations"
-        description="Nobody accepted these in time, or the worker didn’t turn up. Assign someone or cancel from the booking."
+        description="Add-on bookings land here straight away for you to assign. Others are here because nobody accepted in time, or the worker didn’t turn up."
       />
       <DataTable
         columns={columns}

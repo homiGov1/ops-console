@@ -499,6 +499,8 @@ export interface paths {
                                     workersFree: number;
                                     available: boolean;
                                     isPast: boolean;
+                                    /** @description Add-ons: homiGo ops assign a worker by hand, so only past windows close */
+                                    assignedByOps: boolean;
                                 }[];
                             }[];
                         };
@@ -2508,6 +2510,11 @@ export interface paths {
                                     tradeLabel: string | null;
                                     group: {
                                         slug: string;
+                                        /**
+                                         * @description addon = no automatic matching: homiGo ops assign the worker
+                                         * @enum {string}
+                                         */
+                                        kind: "resident_allowance" | "common_area" | "addon";
                                         /** @enum {string} */
                                         countingUnit: "visit" | "worker_day";
                                     } | null;
@@ -2770,6 +2777,11 @@ export interface paths {
                                     tradeLabel: string | null;
                                     group: {
                                         slug: string;
+                                        /**
+                                         * @description addon = no automatic matching: homiGo ops assign the worker
+                                         * @enum {string}
+                                         */
+                                        kind: "resident_allowance" | "common_area" | "addon";
                                         /** @enum {string} */
                                         countingUnit: "visit" | "worker_day";
                                     } | null;
@@ -2865,6 +2877,11 @@ export interface paths {
                                     tradeLabel: string | null;
                                     group: {
                                         slug: string;
+                                        /**
+                                         * @description addon = no automatic matching: homiGo ops assign the worker
+                                         * @enum {string}
+                                         */
+                                        kind: "resident_allowance" | "common_area" | "addon";
                                         /** @enum {string} */
                                         countingUnit: "visit" | "worker_day";
                                     } | null;
@@ -3000,6 +3017,11 @@ export interface paths {
                                 tradeLabel: string | null;
                                 group: {
                                     slug: string;
+                                    /**
+                                     * @description addon = no automatic matching: homiGo ops assign the worker
+                                     * @enum {string}
+                                     */
+                                    kind: "resident_allowance" | "common_area" | "addon";
                                     /** @enum {string} */
                                     countingUnit: "visit" | "worker_day";
                                 } | null;
@@ -3260,6 +3282,11 @@ export interface paths {
                                 tradeLabel: string | null;
                                 group: {
                                     slug: string;
+                                    /**
+                                     * @description addon = no automatic matching: homiGo ops assign the worker
+                                     * @enum {string}
+                                     */
+                                    kind: "resident_allowance" | "common_area" | "addon";
                                     /** @enum {string} */
                                     countingUnit: "visit" | "worker_day";
                                 } | null;
@@ -3661,6 +3688,11 @@ export interface paths {
                                 tradeLabel: string | null;
                                 group: {
                                     slug: string;
+                                    /**
+                                     * @description addon = no automatic matching: homiGo ops assign the worker
+                                     * @enum {string}
+                                     */
+                                    kind: "resident_allowance" | "common_area" | "addon";
                                     /** @enum {string} */
                                     countingUnit: "visit" | "worker_day";
                                 } | null;
@@ -4031,6 +4063,11 @@ export interface paths {
                                 tradeLabel: string | null;
                                 group: {
                                     slug: string;
+                                    /**
+                                     * @description addon = no automatic matching: homiGo ops assign the worker
+                                     * @enum {string}
+                                     */
+                                    kind: "resident_allowance" | "common_area" | "addon";
                                     /** @enum {string} */
                                     countingUnit: "visit" | "worker_day";
                                 } | null;
@@ -4301,6 +4338,11 @@ export interface paths {
                                 tradeLabel: string | null;
                                 group: {
                                     slug: string;
+                                    /**
+                                     * @description addon = no automatic matching: homiGo ops assign the worker
+                                     * @enum {string}
+                                     */
+                                    kind: "resident_allowance" | "common_area" | "addon";
                                     /** @enum {string} */
                                     countingUnit: "visit" | "worker_day";
                                 } | null;
@@ -4564,6 +4606,11 @@ export interface paths {
                                 tradeLabel: string | null;
                                 group: {
                                     slug: string;
+                                    /**
+                                     * @description addon = no automatic matching: homiGo ops assign the worker
+                                     * @enum {string}
+                                     */
+                                    kind: "resident_allowance" | "common_area" | "addon";
                                     /** @enum {string} */
                                     countingUnit: "visit" | "worker_day";
                                 } | null;
@@ -4839,6 +4886,11 @@ export interface paths {
                                 tradeLabel: string | null;
                                 group: {
                                     slug: string;
+                                    /**
+                                     * @description addon = no automatic matching: homiGo ops assign the worker
+                                     * @enum {string}
+                                     */
+                                    kind: "resident_allowance" | "common_area" | "addon";
                                     /** @enum {string} */
                                     countingUnit: "visit" | "worker_day";
                                 } | null;
@@ -5140,6 +5192,11 @@ export interface paths {
                                 tradeLabel: string | null;
                                 group: {
                                     slug: string;
+                                    /**
+                                     * @description addon = no automatic matching: homiGo ops assign the worker
+                                     * @enum {string}
+                                     */
+                                    kind: "resident_allowance" | "common_area" | "addon";
                                     /** @enum {string} */
                                     countingUnit: "visit" | "worker_day";
                                 } | null;
@@ -5410,6 +5467,11 @@ export interface paths {
                                 tradeLabel: string | null;
                                 group: {
                                     slug: string;
+                                    /**
+                                     * @description addon = no automatic matching: homiGo ops assign the worker
+                                     * @enum {string}
+                                     */
+                                    kind: "resident_allowance" | "common_area" | "addon";
                                     /** @enum {string} */
                                     countingUnit: "visit" | "worker_day";
                                 } | null;
@@ -5683,6 +5745,11 @@ export interface paths {
                                 tradeLabel: string | null;
                                 group: {
                                     slug: string;
+                                    /**
+                                     * @description addon = no automatic matching: homiGo ops assign the worker
+                                     * @enum {string}
+                                     */
+                                    kind: "resident_allowance" | "common_area" | "addon";
                                     /** @enum {string} */
                                     countingUnit: "visit" | "worker_day";
                                 } | null;
@@ -6068,6 +6135,11 @@ export interface paths {
                                     tradeLabel: string | null;
                                     group: {
                                         slug: string;
+                                        /**
+                                         * @description addon = no automatic matching: homiGo ops assign the worker
+                                         * @enum {string}
+                                         */
+                                        kind: "resident_allowance" | "common_area" | "addon";
                                         /** @enum {string} */
                                         countingUnit: "visit" | "worker_day";
                                     } | null;
@@ -8728,6 +8800,11 @@ export interface paths {
                                     tradeLabel: string | null;
                                     group: {
                                         slug: string;
+                                        /**
+                                         * @description addon = no automatic matching: homiGo ops assign the worker
+                                         * @enum {string}
+                                         */
+                                        kind: "resident_allowance" | "common_area" | "addon";
                                         /** @enum {string} */
                                         countingUnit: "visit" | "worker_day";
                                     } | null;
@@ -10439,6 +10516,11 @@ export interface paths {
                                 tradeLabel: string | null;
                                 group: {
                                     slug: string;
+                                    /**
+                                     * @description addon = no automatic matching: homiGo ops assign the worker
+                                     * @enum {string}
+                                     */
+                                    kind: "resident_allowance" | "common_area" | "addon";
                                     /** @enum {string} */
                                     countingUnit: "visit" | "worker_day";
                                 } | null;
@@ -10714,6 +10796,11 @@ export interface paths {
                                 tradeLabel: string | null;
                                 group: {
                                     slug: string;
+                                    /**
+                                     * @description addon = no automatic matching: homiGo ops assign the worker
+                                     * @enum {string}
+                                     */
+                                    kind: "resident_allowance" | "common_area" | "addon";
                                     /** @enum {string} */
                                     countingUnit: "visit" | "worker_day";
                                 } | null;
@@ -11030,6 +11117,11 @@ export interface paths {
                                 tradeLabel: string | null;
                                 group: {
                                     slug: string;
+                                    /**
+                                     * @description addon = no automatic matching: homiGo ops assign the worker
+                                     * @enum {string}
+                                     */
+                                    kind: "resident_allowance" | "common_area" | "addon";
                                     /** @enum {string} */
                                     countingUnit: "visit" | "worker_day";
                                 } | null;
@@ -11303,6 +11395,11 @@ export interface paths {
                                 tradeLabel: string | null;
                                 group: {
                                     slug: string;
+                                    /**
+                                     * @description addon = no automatic matching: homiGo ops assign the worker
+                                     * @enum {string}
+                                     */
+                                    kind: "resident_allowance" | "common_area" | "addon";
                                     /** @enum {string} */
                                     countingUnit: "visit" | "worker_day";
                                 } | null;
@@ -11586,6 +11683,11 @@ export interface paths {
                                 tradeLabel: string | null;
                                 group: {
                                     slug: string;
+                                    /**
+                                     * @description addon = no automatic matching: homiGo ops assign the worker
+                                     * @enum {string}
+                                     */
+                                    kind: "resident_allowance" | "common_area" | "addon";
                                     /** @enum {string} */
                                     countingUnit: "visit" | "worker_day";
                                 } | null;
@@ -11869,6 +11971,11 @@ export interface paths {
                                 tradeLabel: string | null;
                                 group: {
                                     slug: string;
+                                    /**
+                                     * @description addon = no automatic matching: homiGo ops assign the worker
+                                     * @enum {string}
+                                     */
+                                    kind: "resident_allowance" | "common_area" | "addon";
                                     /** @enum {string} */
                                     countingUnit: "visit" | "worker_day";
                                 } | null;
@@ -18575,6 +18682,11 @@ export interface paths {
                                     tradeLabel: string | null;
                                     group: {
                                         slug: string;
+                                        /**
+                                         * @description addon = no automatic matching: homiGo ops assign the worker
+                                         * @enum {string}
+                                         */
+                                        kind: "resident_allowance" | "common_area" | "addon";
                                         /** @enum {string} */
                                         countingUnit: "visit" | "worker_day";
                                     } | null;
@@ -18777,6 +18889,11 @@ export interface paths {
                                 tradeLabel: string | null;
                                 group: {
                                     slug: string;
+                                    /**
+                                     * @description addon = no automatic matching: homiGo ops assign the worker
+                                     * @enum {string}
+                                     */
+                                    kind: "resident_allowance" | "common_area" | "addon";
                                     /** @enum {string} */
                                     countingUnit: "visit" | "worker_day";
                                 } | null;
@@ -18981,6 +19098,11 @@ export interface paths {
                                     tradeLabel: string | null;
                                     group: {
                                         slug: string;
+                                        /**
+                                         * @description addon = no automatic matching: homiGo ops assign the worker
+                                         * @enum {string}
+                                         */
+                                        kind: "resident_allowance" | "common_area" | "addon";
                                         /** @enum {string} */
                                         countingUnit: "visit" | "worker_day";
                                     } | null;
@@ -19291,6 +19413,10 @@ export interface paths {
                             monthlyTarget: number;
                             isOnline: boolean;
                             busy: boolean;
+                            /** @description Has this booking's trade (add-ons list every active worker) */
+                            hasTrade: boolean;
+                            /** @description Works in the society's area */
+                            servesArea: boolean;
                         }[];
                     };
                 };
@@ -20233,6 +20359,11 @@ export interface paths {
                                     tradeLabel: string | null;
                                     group: {
                                         slug: string;
+                                        /**
+                                         * @description addon = no automatic matching: homiGo ops assign the worker
+                                         * @enum {string}
+                                         */
+                                        kind: "resident_allowance" | "common_area" | "addon";
                                         /** @enum {string} */
                                         countingUnit: "visit" | "worker_day";
                                     } | null;
@@ -22119,6 +22250,11 @@ export interface paths {
                                     tradeLabel: string | null;
                                     group: {
                                         slug: string;
+                                        /**
+                                         * @description addon = no automatic matching: homiGo ops assign the worker
+                                         * @enum {string}
+                                         */
+                                        kind: "resident_allowance" | "common_area" | "addon";
                                         /** @enum {string} */
                                         countingUnit: "visit" | "worker_day";
                                     } | null;
@@ -22636,6 +22772,11 @@ export interface paths {
                                     tradeLabel: string | null;
                                     group: {
                                         slug: string;
+                                        /**
+                                         * @description addon = no automatic matching: homiGo ops assign the worker
+                                         * @enum {string}
+                                         */
+                                        kind: "resident_allowance" | "common_area" | "addon";
                                         /** @enum {string} */
                                         countingUnit: "visit" | "worker_day";
                                     } | null;

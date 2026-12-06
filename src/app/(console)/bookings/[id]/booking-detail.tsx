@@ -319,7 +319,7 @@ export function BookingDetailView({ id }: { id: string }) {
         </div>
       </div>
 
-      <AssignDialog booking={{ id: b.id, ref: b.ref, issue: b.issue }} open={assignOpen} onOpenChange={setAssignOpen} />
+      <AssignDialog booking={{ id: b.id, ref: b.ref, issue: b.issue, category: b.category }} open={assignOpen} onOpenChange={setAssignOpen} />
       <ActionDialog
         open={!!codeAction}
         onOpenChange={(o) => !o && setCodeAction(null)}

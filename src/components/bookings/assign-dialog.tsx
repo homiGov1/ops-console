@@ -12,8 +12,9 @@ import { Skeleton } from "@/components/ui/skeleton"
 import { api, call } from "@/lib/api/client"
 import { phone } from "@/lib/format"
 
-/** Pick an eligible worker (right trade, serves the area) and give them the booking. */
-export function AssignDialog({ booking, open, onOpenChange }: { booking: { id: string; ref: string; issue: string } | null; open: boolean; onOpenChange: (o: boolean) => void }) {
+/** Pick a worker and give them the booking. Add-ons list every active worker (right trade and area first). */
+export function AssignDialog({ booking, open, onOpenChange }: { booking: { id: string; ref: string; issue: string; category?: { group: { kind: string } | null } } | null; open: boolean; onOpenChange: (o: boolean) => void }) {
+  const addon = booking?.category?.group?.kind === "addon"
   const qc = useQueryClient()
   const [picked, setPicked] = useState<string | null>(null)
   const workers = useQuery({
@@ -37,7 +38,12 @@ export function AssignDialog({ booking, open, onOpenChange }: { booking: { id: s
       <DialogContent className="sm:max-w-lg">
         <DialogHeader>
           <DialogTitle>Assign {booking?.ref}</DialogTitle>
-          <DialogDescription>{booking?.issue}. Workers with the right trade in this society’s area; free and online first.</DialogDescription>
+          <DialogDescription>
+            {booking?.issue}.{" "}
+            {addon
+              ? "Add-on: any active worker can take it. Right trade and area first, then free and online."
+              : "Workers with the right trade in this society’s area; free and online first."}
+          </DialogDescription>
         </DialogHeader>
         <div className="-mx-1 flex max-h-[50vh] flex-col gap-1 overflow-y-auto px-1">
           {workers.isLoading && Array.from({ length: 3 }).map((_, i) => <Skeleton key={i} className="h-14 w-full" />)}
@@ -53,6 +59,8 @@ export function AssignDialog({ booking, open, onOpenChange }: { booking: { id: s
                   {w.name ?? "Unnamed"}
                   {w.isOnline ? <StatusBadge tone="success">Online</StatusBadge> : <StatusBadge tone="neutral">Offline</StatusBadge>}
                   {w.busy && <StatusBadge tone="warning">Busy then</StatusBadge>}
+                  {!w.hasTrade && <StatusBadge tone="neutral">Other trade</StatusBadge>}
+                  {!w.servesArea && <StatusBadge tone="neutral">Outside area</StatusBadge>}
                 </div>
                 <p className="text-xs text-muted-foreground">
                   {phone(w.phone)} · {w.jobsThisMonth}/{w.monthlyTarget} jobs this month
@@ -66,7 +74,7 @@ export function AssignDialog({ booking, open, onOpenChange }: { booking: { id: s
           ))}
           {workers.data && !workers.data.length && (
             <p className="rounded-lg border border-dashed p-6 text-center text-sm text-muted-foreground">
-              No active worker has this trade in this area. Approve a worker’s KYC or add the area to a worker first.
+              {addon ? "No active workers yet. Approve a worker’s KYC first." : "No active worker has this trade in this area. Approve a worker’s KYC or add the area to a worker first."}
             </p>
           )}
           {workers.error && <p className="text-sm text-destructive">{workers.error.message}</p>}
