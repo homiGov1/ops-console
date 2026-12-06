@@ -16,7 +16,7 @@ import { Skeleton } from "@/components/ui/skeleton"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { api, call } from "@/lib/api/client"
-import { dateTime, label, money, phone, slot, time } from "@/lib/format"
+import { date, dateTime, label, money, phone, slot, time } from "@/lib/format"
 
 const ASSIGNABLE = ["searching", "pool_widened", "escalated", "worker_no_show"]
 // Ops can also cancel once the worker is at the door, or after a no-show.
@@ -262,6 +262,12 @@ export function BookingDetailView({ id }: { id: string }) {
                 items={[
                   ["Service", `${b.category.name}${b.item ? ` · ${b.item.name}` : ""}`],
                   ["Slot", slot(b.windowStart, b.windowEnd)],
+                  ...(b.days.total > 1 || data.extensions.length
+                    ? ([[
+                        "Days",
+                        `Day ${b.days.index} of ${b.days.total} · same slot until ${date(b.days.endsOn)}${b.days.doneToday ? " · today marked done" : ""}`,
+                      ]] as [string, string][])
+                    : []),
                   ["Paid by", label(b.funding)],
                   ["Price", `${money(b.price)} (covered ${money(b.coveredAmount)}, payable ${money(b.payableAmount)})`],
                   ["Booked by", label(b.bookedByRole)],
@@ -275,6 +281,31 @@ export function BookingDetailView({ id }: { id: string }) {
               />
             </CardContent>
           </Card>
+          {data.extensions.length > 0 && (
+            <Card size="sm">
+              <CardHeader><CardTitle>Extra days</CardTitle></CardHeader>
+              <CardContent className="flex flex-col gap-3 text-sm">
+                {data.extensions.map((x) => (
+                  <div key={x.id} className="flex flex-col gap-0.5">
+                    <div className="flex flex-wrap items-center gap-2 font-medium">
+                      +{x.extraDays} {x.extraDays === 1 ? "day" : "days"}, until {date(x.newEndDate)}
+                      <StatusBadge tone={x.status === "applied" ? "success" : x.status === "pending_payment" ? "warning" : "neutral"}>
+                        {x.status === "applied" ? "Added" : x.status === "pending_payment" ? "Waiting for payment" : "Cancelled"}
+                      </StatusBadge>
+                    </div>
+                    <p className="text-xs text-muted-foreground">
+                      {[
+                        x.freeDays ? `${x.freeDays} from free uses` : null,
+                        x.paidDays ? `${x.paidDays} paid · ${money(x.amount)}` : null,
+                        x.requestedBy ? `asked by ${x.requestedBy}` : null,
+                        dateTime(x.appliedAt ?? x.createdAt),
+                      ].filter(Boolean).join(" · ")}
+                    </p>
+                  </div>
+                ))}
+              </CardContent>
+            </Card>
+          )}
           <Card size="sm">
             <CardHeader><CardTitle>People</CardTitle></CardHeader>
             <CardContent className="flex flex-col gap-3 text-sm">
