@@ -1974,7 +1974,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Pay this bill and any older unpaid ones in one payment (Razorpay checkout, or dev payments without keys) */
+        /** Pay this bill, any older unpaid ones and every overdue one in one payment (Razorpay checkout, or dev payments without keys) */
         post: {
             parameters: {
                 query?: never;
