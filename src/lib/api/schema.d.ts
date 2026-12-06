@@ -8874,6 +8874,155 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/secretary/coverage": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Booking for your own flat: your free uses / pack visits and which ways to pay are open (NOT_A_RESIDENT when you have no flat) */
+        get: {
+            parameters: {
+                query: {
+                    categoryId: string;
+                    serviceItemId?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            group: {
+                                /** Format: uuid */
+                                id: string;
+                                slug: string;
+                                name: string;
+                                /** @enum {string} */
+                                kind: "resident_allowance" | "common_area" | "addon";
+                                /** @enum {string} */
+                                countingUnit: "visit" | "worker_day";
+                            };
+                            /** @description Society price for the picked item (labour) */
+                            price: number | null;
+                            /** @description Home repairs / Civil & carpentry only; remaining already counts open bookings waiting for a worker */
+                            allowance: {
+                                total: number;
+                                used: number;
+                                remaining: number;
+                                remainingAfter: number;
+                                resetsOn: string;
+                            } | null;
+                            /** @description Add-ons covered by a paid monthly pack */
+                            pack: {
+                                /** Format: uuid */
+                                packId: string;
+                                total: number;
+                                used: number;
+                                remaining: number;
+                                remainingAfter: number;
+                            } | null;
+                            reserveRemaining: number;
+                            options: {
+                                /** @description Book with a free use */
+                                allowance: boolean;
+                                /** @description Book against the monthly pack (₹0) */
+                                pack: boolean;
+                                /** @description Out of free uses and the reserve has visits: send a request */
+                                askSecretary: boolean;
+                                /** @description Pay now */
+                                self: boolean;
+                            };
+                            /** @enum {string|null} */
+                            recommended: "allowance" | "pack" | "askSecretary" | "self" | null;
+                            /** @description Common-area services: only the secretary books these */
+                            secretaryOnly: boolean;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/secretary/join-requests": {
         parameters: {
             query?: never;
@@ -9822,7 +9971,6 @@ export interface paths {
                             escalationPhone: string | null;
                             plan: {
                                 name: string;
-                                monthlyVisitPool: number;
                                 monthlyFee: number;
                             } | null;
                             planRenewsOn: string | null;
@@ -17985,11 +18133,11 @@ export interface paths {
                     };
                     content: {
                         "application/json": {
+                            /** @description Plans set the monthly fee; the reserve size is per society */
                             plans: {
                                 /** Format: uuid */
                                 id: string;
                                 name: string;
-                                pool: number;
                                 fee: number;
                                 isActive: boolean;
                             }[];
@@ -24712,7 +24860,6 @@ export interface paths {
                 content: {
                     "application/json": {
                         name: string;
-                        pool: number;
                         fee: number;
                         /** @default true */
                         isActive?: boolean;
