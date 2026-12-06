@@ -3156,6 +3156,7 @@ export interface paths {
                                 extraDays: number;
                                 freeDays: number;
                                 paidDays: number;
+                                /** @description Paid for the paid days */
                                 amount: number;
                                 /** @enum {string} */
                                 status: "pending_payment" | "applied" | "cancelled";
@@ -3416,6 +3417,7 @@ export interface paths {
                                 extraDays: number;
                                 freeDays: number;
                                 paidDays: number;
+                                /** @description Paid for the paid days */
                                 amount: number;
                                 /** @enum {string} */
                                 status: "pending_payment" | "applied" | "cancelled";
@@ -3817,6 +3819,7 @@ export interface paths {
                                 extraDays: number;
                                 freeDays: number;
                                 paidDays: number;
+                                /** @description Paid for the paid days */
                                 amount: number;
                                 /** @enum {string} */
                                 status: "pending_payment" | "applied" | "cancelled";
@@ -4187,6 +4190,7 @@ export interface paths {
                                 extraDays: number;
                                 freeDays: number;
                                 paidDays: number;
+                                /** @description Paid for the paid days */
                                 amount: number;
                                 /** @enum {string} */
                                 status: "pending_payment" | "applied" | "cancelled";
@@ -4457,6 +4461,7 @@ export interface paths {
                                 extraDays: number;
                                 freeDays: number;
                                 paidDays: number;
+                                /** @description Paid for the paid days */
                                 amount: number;
                                 /** @enum {string} */
                                 status: "pending_payment" | "applied" | "cancelled";
@@ -4720,6 +4725,7 @@ export interface paths {
                                 extraDays: number;
                                 freeDays: number;
                                 paidDays: number;
+                                /** @description Paid for the paid days */
                                 amount: number;
                                 /** @enum {string} */
                                 status: "pending_payment" | "applied" | "cancelled";
@@ -4995,6 +5001,7 @@ export interface paths {
                                 extraDays: number;
                                 freeDays: number;
                                 paidDays: number;
+                                /** @description Paid for the paid days */
                                 amount: number;
                                 /** @enum {string} */
                                 status: "pending_payment" | "applied" | "cancelled";
@@ -5296,6 +5303,7 @@ export interface paths {
                                 extraDays: number;
                                 freeDays: number;
                                 paidDays: number;
+                                /** @description Paid for the paid days */
                                 amount: number;
                                 /** @enum {string} */
                                 status: "pending_payment" | "applied" | "cancelled";
@@ -5566,6 +5574,7 @@ export interface paths {
                                 extraDays: number;
                                 freeDays: number;
                                 paidDays: number;
+                                /** @description Paid for the paid days */
                                 amount: number;
                                 /** @enum {string} */
                                 status: "pending_payment" | "applied" | "cancelled";
@@ -5839,6 +5848,7 @@ export interface paths {
                                 extraDays: number;
                                 freeDays: number;
                                 paidDays: number;
+                                /** @description Paid for the paid days */
                                 amount: number;
                                 /** @enum {string} */
                                 status: "pending_payment" | "applied" | "cancelled";
@@ -6044,6 +6054,7 @@ export interface paths {
                                 extraDays: number;
                                 freeDays: number;
                                 paidDays: number;
+                                /** @description Paid for the paid days */
                                 amount: number;
                                 /** @enum {string} */
                                 status: "pending_payment" | "applied" | "cancelled";
@@ -6224,6 +6235,7 @@ export interface paths {
                                     extraDays: number;
                                     freeDays: number;
                                     paidDays: number;
+                                    /** @description Paid for the paid days */
                                     amount: number;
                                     /** @enum {string} */
                                     status: "pending_payment" | "applied" | "cancelled";
@@ -10595,6 +10607,7 @@ export interface paths {
                                 extraDays: number;
                                 freeDays: number;
                                 paidDays: number;
+                                /** @description Paid for the paid days */
                                 amount: number;
                                 /** @enum {string} */
                                 status: "pending_payment" | "applied" | "cancelled";
@@ -11186,6 +11199,7 @@ export interface paths {
                                 extraDays: number;
                                 freeDays: number;
                                 paidDays: number;
+                                /** @description Paid for the paid days */
                                 amount: number;
                                 /** @enum {string} */
                                 status: "pending_payment" | "applied" | "cancelled";
@@ -11459,6 +11473,7 @@ export interface paths {
                                 extraDays: number;
                                 freeDays: number;
                                 paidDays: number;
+                                /** @description Paid for the paid days */
                                 amount: number;
                                 /** @enum {string} */
                                 status: "pending_payment" | "applied" | "cancelled";
@@ -11742,6 +11757,7 @@ export interface paths {
                                 extraDays: number;
                                 freeDays: number;
                                 paidDays: number;
+                                /** @description Paid for the paid days */
                                 amount: number;
                                 /** @enum {string} */
                                 status: "pending_payment" | "applied" | "cancelled";
@@ -12025,6 +12041,7 @@ export interface paths {
                                 extraDays: number;
                                 freeDays: number;
                                 paidDays: number;
+                                /** @description Paid for the paid days */
                                 amount: number;
                                 /** @enum {string} */
                                 status: "pending_payment" | "applied" | "cancelled";
@@ -19178,6 +19195,22 @@ export interface paths {
                             codeAttempts: number;
                             /** @description Too many wrong codes since the last ops reset */
                             codeLocked: boolean;
+                            /** @description Extra days, oldest first */
+                            extensions: {
+                                /** Format: uuid */
+                                id: string;
+                                extraDays: number;
+                                freeDays: number;
+                                paidDays: number;
+                                /** @description Paid for the paid days */
+                                amount: number;
+                                /** @enum {string} */
+                                status: "pending_payment" | "applied" | "cancelled";
+                                newEndDate: string;
+                                createdAt: string;
+                                appliedAt: string | null;
+                                requestedBy: string | null;
+                            }[];
                         };
                     };
                 };
