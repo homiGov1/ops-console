@@ -40,7 +40,7 @@ export function KycView() {
                 className={`rounded-lg border p-3 text-left transition-colors hover:bg-muted/50 ${w.id === selected ? "border-primary bg-muted/40" : ""}`}
               >
                 <p className="text-sm font-medium">{w.name ?? "Unnamed"}</p>
-                <p className="text-xs text-muted-foreground">{w.trades.join(", ") || "No trade"} · {w.docsInReview ? `${w.docsInReview} to review` : "ready to work?"}</p>
+                <p className="text-xs text-muted-foreground">{w.trades.join(", ") || "No trade"} · {w.docsInReview ? `${w.docsInReview} to review` : "all approved"}</p>
                 <p className="text-xs text-muted-foreground">{ago(w.submittedAt)}</p>
               </button>
             ))}

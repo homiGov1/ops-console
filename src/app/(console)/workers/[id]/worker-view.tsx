@@ -212,8 +212,8 @@ export function WorkerView({ id }: { id: string }) {
           await qc.invalidateQueries({ queryKey: ["admin"] })
         }}
       >
-        <Field label="Type REMOVE to confirm">
-          <Input value={typed} onChange={(e) => setTyped(e.target.value)} autoComplete="off" />
+        <Field label="Type REMOVE to confirm" htmlFor="remove-confirm">
+          <Input id="remove-confirm" value={typed} onChange={(e) => setTyped(e.target.value)} autoComplete="off" />
         </Field>
       </ActionDialog>
     </>
