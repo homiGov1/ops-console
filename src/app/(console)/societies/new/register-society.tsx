@@ -212,7 +212,7 @@ export function RegisterSociety() {
           {step === S.services &&
             (catalog && setup ? (
               <div className="flex flex-col gap-4">
-                <div className="sticky top-2 z-10 bg-card">
+                <div className="sticky top-16 z-[5] bg-card">
                   <MaintenanceSummary setup={setup} />
                 </div>
                 <ServicesEditor cfg={catalog} value={setup} onChange={setSetup} errors={errors} />
