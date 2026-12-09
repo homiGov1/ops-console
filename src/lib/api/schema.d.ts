@@ -942,7 +942,7 @@ export interface paths {
                                 /** @enum {string} */
                                 status: "due" | "paid" | "overdue" | "lapsed";
                             } | null;
-                            /** @description The oldest period still to pay (this month or next) */
+                            /** @description The oldest period still to pay (this month or next), with how close it is to its due date */
                             unpaid: {
                                 /** Format: uuid */
                                 id: string;
@@ -953,6 +953,15 @@ export interface paths {
                                 saving: number;
                                 /** @enum {string} */
                                 status: "due" | "paid" | "overdue" | "lapsed";
+                                /**
+                                 * @description due = blue card (E1), dueSoon = amber (E2, ≤3 days), overdue = red (E4)
+                                 * @enum {string}
+                                 */
+                                state: "due" | "dueSoon" | "overdue";
+                                /** @description Days until the due date; null when overdue */
+                                daysLeft: number | null;
+                                /** @description Days past the due date; null unless overdue */
+                                daysLate: number | null;
                             } | null;
                             /** @description This month’s visits; empty until the month is paid */
                             visits: {
@@ -1104,7 +1113,7 @@ export interface paths {
                                 /** @enum {string} */
                                 status: "due" | "paid" | "overdue" | "lapsed";
                             } | null;
-                            /** @description The oldest period still to pay (this month or next) */
+                            /** @description The oldest period still to pay (this month or next), with how close it is to its due date */
                             unpaid: {
                                 /** Format: uuid */
                                 id: string;
@@ -1115,6 +1124,15 @@ export interface paths {
                                 saving: number;
                                 /** @enum {string} */
                                 status: "due" | "paid" | "overdue" | "lapsed";
+                                /**
+                                 * @description due = blue card (E1), dueSoon = amber (E2, ≤3 days), overdue = red (E4)
+                                 * @enum {string}
+                                 */
+                                state: "due" | "dueSoon" | "overdue";
+                                /** @description Days until the due date; null when overdue */
+                                daysLeft: number | null;
+                                /** @description Days past the due date; null unless overdue */
+                                daysLate: number | null;
                             } | null;
                             /** @description This month’s visits; empty until the month is paid */
                             visits: {
@@ -1270,7 +1288,7 @@ export interface paths {
                                 /** @enum {string} */
                                 status: "due" | "paid" | "overdue" | "lapsed";
                             } | null;
-                            /** @description The oldest period still to pay (this month or next) */
+                            /** @description The oldest period still to pay (this month or next), with how close it is to its due date */
                             unpaid: {
                                 /** Format: uuid */
                                 id: string;
@@ -1281,6 +1299,15 @@ export interface paths {
                                 saving: number;
                                 /** @enum {string} */
                                 status: "due" | "paid" | "overdue" | "lapsed";
+                                /**
+                                 * @description due = blue card (E1), dueSoon = amber (E2, ≤3 days), overdue = red (E4)
+                                 * @enum {string}
+                                 */
+                                state: "due" | "dueSoon" | "overdue";
+                                /** @description Days until the due date; null when overdue */
+                                daysLeft: number | null;
+                                /** @description Days past the due date; null unless overdue */
+                                daysLate: number | null;
                             } | null;
                             /** @description This month’s visits; empty until the month is paid */
                             visits: {
@@ -1417,7 +1444,7 @@ export interface paths {
                                 /** @enum {string} */
                                 status: "due" | "paid" | "overdue" | "lapsed";
                             } | null;
-                            /** @description The oldest period still to pay (this month or next) */
+                            /** @description The oldest period still to pay (this month or next), with how close it is to its due date */
                             unpaid: {
                                 /** Format: uuid */
                                 id: string;
@@ -1428,6 +1455,15 @@ export interface paths {
                                 saving: number;
                                 /** @enum {string} */
                                 status: "due" | "paid" | "overdue" | "lapsed";
+                                /**
+                                 * @description due = blue card (E1), dueSoon = amber (E2, ≤3 days), overdue = red (E4)
+                                 * @enum {string}
+                                 */
+                                state: "due" | "dueSoon" | "overdue";
+                                /** @description Days until the due date; null when overdue */
+                                daysLeft: number | null;
+                                /** @description Days past the due date; null unless overdue */
+                                daysLate: number | null;
                             } | null;
                             /** @description This month’s visits; empty until the month is paid */
                             visits: {
@@ -1582,7 +1618,7 @@ export interface paths {
                                     /** @enum {string} */
                                     status: "due" | "paid" | "overdue" | "lapsed";
                                 } | null;
-                                /** @description The oldest period still to pay (this month or next) */
+                                /** @description The oldest period still to pay (this month or next), with how close it is to its due date */
                                 unpaid: {
                                     /** Format: uuid */
                                     id: string;
@@ -1593,6 +1629,15 @@ export interface paths {
                                     saving: number;
                                     /** @enum {string} */
                                     status: "due" | "paid" | "overdue" | "lapsed";
+                                    /**
+                                     * @description due = blue card (E1), dueSoon = amber (E2, ≤3 days), overdue = red (E4)
+                                     * @enum {string}
+                                     */
+                                    state: "due" | "dueSoon" | "overdue";
+                                    /** @description Days until the due date; null when overdue */
+                                    daysLeft: number | null;
+                                    /** @description Days past the due date; null unless overdue */
+                                    daysLate: number | null;
                                 } | null;
                                 /** @description This month’s visits; empty until the month is paid */
                                 visits: {
@@ -1753,12 +1798,14 @@ export interface paths {
                                  * @enum {string}
                                  */
                                 state: "due" | "dueSoon" | "overdue";
+                                /** @description Days until the due date; null when overdue */
+                                daysLeft: number | null;
+                                /** @description Days past the due date; null unless overdue */
+                                daysLate: number | null;
                                 /** @description Sum of every unpaid bill */
                                 amount: number;
                                 /** @description Due date of the oldest unpaid bill */
                                 dueDate: string;
-                                daysLeft: number | null;
-                                daysLate: number | null;
                                 /** @description period_start of each unpaid bill, oldest first */
                                 months: string[];
                                 billIds: string[];
@@ -2032,12 +2079,14 @@ export interface paths {
                                      * @enum {string}
                                      */
                                     state: "due" | "dueSoon" | "overdue";
+                                    /** @description Days until the due date; null when overdue */
+                                    daysLeft: number | null;
+                                    /** @description Days past the due date; null unless overdue */
+                                    daysLate: number | null;
                                     /** @description Sum of every unpaid bill */
                                     amount: number;
                                     /** @description Due date of the oldest unpaid bill */
                                     dueDate: string;
-                                    daysLeft: number | null;
-                                    daysLate: number | null;
                                     /** @description period_start of each unpaid bill, oldest first */
                                     months: string[];
                                     billIds: string[];
@@ -2454,12 +2503,14 @@ export interface paths {
                                  * @enum {string}
                                  */
                                 state: "due" | "dueSoon" | "overdue";
+                                /** @description Days until the due date; null when overdue */
+                                daysLeft: number | null;
+                                /** @description Days past the due date; null unless overdue */
+                                daysLate: number | null;
                                 /** @description Sum of every unpaid bill */
                                 amount: number;
                                 /** @description Due date of the oldest unpaid bill */
                                 dueDate: string;
-                                daysLeft: number | null;
-                                daysLate: number | null;
                                 /** @description period_start of each unpaid bill, oldest first */
                                 months: string[];
                                 billIds: string[];
@@ -2486,7 +2537,7 @@ export interface paths {
                                     /** @enum {string} */
                                     status: "due" | "paid" | "overdue" | "lapsed";
                                 } | null;
-                                /** @description The oldest period still to pay (this month or next) */
+                                /** @description The oldest period still to pay (this month or next), with how close it is to its due date */
                                 unpaid: {
                                     /** Format: uuid */
                                     id: string;
@@ -2497,6 +2548,15 @@ export interface paths {
                                     saving: number;
                                     /** @enum {string} */
                                     status: "due" | "paid" | "overdue" | "lapsed";
+                                    /**
+                                     * @description due = blue card (E1), dueSoon = amber (E2, ≤3 days), overdue = red (E4)
+                                     * @enum {string}
+                                     */
+                                    state: "due" | "dueSoon" | "overdue";
+                                    /** @description Days until the due date; null when overdue */
+                                    daysLeft: number | null;
+                                    /** @description Days past the due date; null unless overdue */
+                                    daysLate: number | null;
                                 } | null;
                                 /** @description This month’s visits; empty until the month is paid */
                                 visits: {
@@ -6127,6 +6187,11 @@ export interface paths {
                     "application/json": {
                         days: number;
                         /**
+                         * Format: uuid
+                         * @description New for each opening of the "Needs more time" sheet; repeating it returns the same extension
+                         */
+                        requestId: string;
+                        /**
                          * @description Used only when some days are paid
                          * @default upi
                          * @enum {string}
@@ -7206,7 +7271,7 @@ export interface paths {
                                 /** @enum {string} */
                                 status: "due" | "paid" | "overdue" | "lapsed";
                             } | null;
-                            /** @description The oldest period still to pay (this month or next) */
+                            /** @description The oldest period still to pay (this month or next), with how close it is to its due date */
                             unpaid: {
                                 /** Format: uuid */
                                 id: string;
@@ -7217,6 +7282,15 @@ export interface paths {
                                 saving: number;
                                 /** @enum {string} */
                                 status: "due" | "paid" | "overdue" | "lapsed";
+                                /**
+                                 * @description due = blue card (E1), dueSoon = amber (E2, ≤3 days), overdue = red (E4)
+                                 * @enum {string}
+                                 */
+                                state: "due" | "dueSoon" | "overdue";
+                                /** @description Days until the due date; null when overdue */
+                                daysLeft: number | null;
+                                /** @description Days past the due date; null unless overdue */
+                                daysLate: number | null;
                             } | null;
                             /** @description This month’s visits; empty until the month is paid */
                             visits: {
@@ -7368,7 +7442,7 @@ export interface paths {
                                 /** @enum {string} */
                                 status: "due" | "paid" | "overdue" | "lapsed";
                             } | null;
-                            /** @description The oldest period still to pay (this month or next) */
+                            /** @description The oldest period still to pay (this month or next), with how close it is to its due date */
                             unpaid: {
                                 /** Format: uuid */
                                 id: string;
@@ -7379,6 +7453,15 @@ export interface paths {
                                 saving: number;
                                 /** @enum {string} */
                                 status: "due" | "paid" | "overdue" | "lapsed";
+                                /**
+                                 * @description due = blue card (E1), dueSoon = amber (E2, ≤3 days), overdue = red (E4)
+                                 * @enum {string}
+                                 */
+                                state: "due" | "dueSoon" | "overdue";
+                                /** @description Days until the due date; null when overdue */
+                                daysLeft: number | null;
+                                /** @description Days past the due date; null unless overdue */
+                                daysLate: number | null;
                             } | null;
                             /** @description This month’s visits; empty until the month is paid */
                             visits: {
@@ -7534,7 +7617,7 @@ export interface paths {
                                 /** @enum {string} */
                                 status: "due" | "paid" | "overdue" | "lapsed";
                             } | null;
-                            /** @description The oldest period still to pay (this month or next) */
+                            /** @description The oldest period still to pay (this month or next), with how close it is to its due date */
                             unpaid: {
                                 /** Format: uuid */
                                 id: string;
@@ -7545,6 +7628,15 @@ export interface paths {
                                 saving: number;
                                 /** @enum {string} */
                                 status: "due" | "paid" | "overdue" | "lapsed";
+                                /**
+                                 * @description due = blue card (E1), dueSoon = amber (E2, ≤3 days), overdue = red (E4)
+                                 * @enum {string}
+                                 */
+                                state: "due" | "dueSoon" | "overdue";
+                                /** @description Days until the due date; null when overdue */
+                                daysLeft: number | null;
+                                /** @description Days past the due date; null unless overdue */
+                                daysLate: number | null;
                             } | null;
                             /** @description This month’s visits; empty until the month is paid */
                             visits: {
@@ -7681,7 +7773,7 @@ export interface paths {
                                 /** @enum {string} */
                                 status: "due" | "paid" | "overdue" | "lapsed";
                             } | null;
-                            /** @description The oldest period still to pay (this month or next) */
+                            /** @description The oldest period still to pay (this month or next), with how close it is to its due date */
                             unpaid: {
                                 /** Format: uuid */
                                 id: string;
@@ -7692,6 +7784,15 @@ export interface paths {
                                 saving: number;
                                 /** @enum {string} */
                                 status: "due" | "paid" | "overdue" | "lapsed";
+                                /**
+                                 * @description due = blue card (E1), dueSoon = amber (E2, ≤3 days), overdue = red (E4)
+                                 * @enum {string}
+                                 */
+                                state: "due" | "dueSoon" | "overdue";
+                                /** @description Days until the due date; null when overdue */
+                                daysLeft: number | null;
+                                /** @description Days past the due date; null unless overdue */
+                                daysLate: number | null;
                             } | null;
                             /** @description This month’s visits; empty until the month is paid */
                             visits: {
@@ -7846,7 +7947,7 @@ export interface paths {
                                     /** @enum {string} */
                                     status: "due" | "paid" | "overdue" | "lapsed";
                                 } | null;
-                                /** @description The oldest period still to pay (this month or next) */
+                                /** @description The oldest period still to pay (this month or next), with how close it is to its due date */
                                 unpaid: {
                                     /** Format: uuid */
                                     id: string;
@@ -7857,6 +7958,15 @@ export interface paths {
                                     saving: number;
                                     /** @enum {string} */
                                     status: "due" | "paid" | "overdue" | "lapsed";
+                                    /**
+                                     * @description due = blue card (E1), dueSoon = amber (E2, ≤3 days), overdue = red (E4)
+                                     * @enum {string}
+                                     */
+                                    state: "due" | "dueSoon" | "overdue";
+                                    /** @description Days until the due date; null when overdue */
+                                    daysLeft: number | null;
+                                    /** @description Days past the due date; null unless overdue */
+                                    daysLate: number | null;
                                 } | null;
                                 /** @description This month’s visits; empty until the month is paid */
                                 visits: {
@@ -13141,6 +13251,8 @@ export interface paths {
                                 last4: string;
                                 status: string;
                                 holder: string;
+                                /** @description A cancelled-cheque photo was sent with this account */
+                                hasCheque: boolean;
                             } | null;
                         };
                     };
@@ -13519,6 +13631,8 @@ export interface paths {
                         bankName: string;
                         ifsc: string;
                         accountNumber: string;
+                        /** @description Optional cancelled-cheque photo (path from POST /v1/uploads/sign, kind kyc) */
+                        chequePath?: string;
                     };
                 };
             };
@@ -23054,7 +23168,7 @@ export interface paths {
                 query?: {
                     page?: number;
                     pageSize?: number;
-                    /** @description Comma-separated */
+                    /** @description Comma-separated. Without it, removed (deactivated) workers are left out */
                     status?: string;
                     kyc?: "not_started" | "pending" | "in_review" | "approved" | "rejected";
                     online?: "true" | "false";
@@ -23179,7 +23293,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Workers with documents waiting for review, oldest first */
+        /** Workers with documents to review or waiting for Ready to work, oldest first */
         get: {
             parameters: {
                 query?: never;
@@ -23373,7 +23487,10 @@ export interface paths {
                                 ifsc: string;
                                 last4: string;
                                 verification: string;
+                                /** @description Signed link to the cancelled-cheque photo (15 min), if the worker sent one */
+                                chequeUrl: string | null;
                             } | null;
+                            canApprove: boolean;
                             months: {
                                 month: string;
                                 jobsCompleted: number;
@@ -23588,7 +23705,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Approve or reject one KYC document (all approved → worker becomes active) */
+        /** Approve or reject one KYC document (all approved → the worker waits for Ready to work) */
         post: {
             parameters: {
                 query?: never;
@@ -23716,6 +23833,224 @@ export interface paths {
                         /** @enum {string} */
                         status: "active" | "suspended" | "deactivated";
                         reason?: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            ok: true;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/workers/{id}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Ready to work: switch on a worker whose documents are all approved */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            ok: true;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/workers/{id}/remove": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Remove a worker from homiGo (history kept; upcoming jobs go to the Ops queue) */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        reason: string;
                     };
                 };
             };
