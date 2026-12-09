@@ -21,8 +21,8 @@ const TITLES: Record<Doc["type"], string> = {
   bank_account: "Bank account",
 }
 
-function DocImage({ url, side }: { url: string | null; side: string }) {
-  if (!url) return <div className="flex h-20 items-center justify-center rounded-md border border-dashed bg-muted/40 text-xs text-muted-foreground">No {side} image uploaded</div>
+function DocImage({ url, side, empty }: { url: string | null; side: string; empty?: string }) {
+  if (!url) return <div className="flex h-20 items-center justify-center rounded-md border border-dashed bg-muted/40 text-xs text-muted-foreground">{empty ?? `No ${side} image uploaded`}</div>
   return (
     <a href={url} target="_blank" rel="noreferrer" className="group relative block overflow-hidden rounded-md border bg-muted">
       {/* eslint-disable-next-line @next/next/no-img-element -- short-lived signed URL */}
@@ -32,7 +32,7 @@ function DocImage({ url, side }: { url: string | null; side: string }) {
   )
 }
 
-/** Every current KYC document with approve / reject. All approved → the worker becomes active. */
+/** Every current KYC document with approve / reject. All approved → Ops marks the worker ready to work. */
 export function DocumentsReview({ worker }: { worker: WorkerDetail }) {
   const qc = useQueryClient()
   const [rejecting, setRejecting] = useState<Doc | null>(null)
@@ -68,16 +68,19 @@ export function DocumentsReview({ worker }: { worker: WorkerDetail }) {
             <span className="ml-auto text-xs text-muted-foreground">{d.submittedAt ? `submitted ${ago(d.submittedAt)}` : "not submitted"}</span>
           </div>
           {d.type === "bank_account" ? (
-            <div className="rounded-md bg-muted/40 p-3 text-sm">
-              {worker.bank ? (
-                <>
-                  <p className="font-medium">{worker.bank.holder}</p>
-                  <p className="text-muted-foreground">{worker.bank.bankName} · IFSC {worker.bank.ifsc} · A/c ending {worker.bank.last4}</p>
-                  <p className="mt-1 text-xs text-muted-foreground">Check the holder name matches the ID. Verification: {label(worker.bank.verification)}</p>
-                </>
-              ) : (
-                <p className="text-muted-foreground">No bank account saved yet.</p>
-              )}
+            <div className="grid gap-3 sm:grid-cols-2">
+              <div className="rounded-md bg-muted/40 p-3 text-sm">
+                {worker.bank ? (
+                  <>
+                    <p className="font-medium">{worker.bank.holder}</p>
+                    <p className="text-muted-foreground">{worker.bank.bankName} · IFSC {worker.bank.ifsc} · A/c ending {worker.bank.last4}</p>
+                    <p className="mt-1 text-xs text-muted-foreground">Check the holder name matches the ID. Verification: {label(worker.bank.verification)}</p>
+                  </>
+                ) : (
+                  <p className="text-muted-foreground">No bank account saved yet.</p>
+                )}
+              </div>
+              {worker.bank && <DocImage url={worker.bank.chequeUrl} side="cancelled cheque" empty="No cancelled cheque (optional)" />}
             </div>
           ) : (
             <div className="grid gap-3 sm:grid-cols-2">

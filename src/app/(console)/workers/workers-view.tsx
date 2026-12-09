@@ -29,7 +29,11 @@ const columns: ColumnDef<WorkerRow>[] = [
       </div>
     ),
   },
-  { accessorKey: "status", header: "Status", cell: ({ row }) => <StatusBadge status={row.original.status} /> },
+  {
+    accessorKey: "status",
+    header: "Status",
+    cell: ({ row }) => <StatusBadge status={row.original.status}>{row.original.status === "deactivated" ? "Removed" : undefined}</StatusBadge>,
+  },
   { accessorKey: "kycStatus", header: "KYC", cell: ({ row }) => <StatusBadge status={row.original.kycStatus} /> },
   { id: "trades", header: "Trades", accessorFn: (w) => w.trades.join(", "), cell: ({ row }) => <span className="line-clamp-1 max-w-48 text-sm">{row.original.trades.join(", ") || "—"}</span> },
   { id: "areas", header: "Areas", accessorFn: (w) => w.areas.join(", "), cell: ({ row }) => <span className="line-clamp-1 max-w-48 text-sm">{row.original.areas.join(", ") || "—"}</span> },
@@ -85,7 +89,7 @@ export function WorkersView() {
                 { value: "active", label: "Active" },
                 { value: "onboarding,kyc_pending,in_review", label: "Onboarding" },
                 { value: "suspended", label: "Suspended" },
-                { value: "deactivated", label: "Deactivated" },
+                { value: "deactivated", label: "Removed" },
               ]}
             />
             <SimpleSelect
