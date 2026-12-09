@@ -5,6 +5,7 @@ import Link from "next/link"
 
 import { PageHeader } from "@/components/shared/page-header"
 import { DocumentsReview } from "@/components/workers/documents-review"
+import { isPending, VerificationCard } from "@/components/workers/verification-card"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -24,7 +25,7 @@ export function KycView() {
 
   return (
     <>
-      <PageHeader title="KYC review" description="Workers can go online once every document is approved. Oldest first." />
+      <PageHeader title="KYC review" description="Review documents, then mark the worker ready to work. Oldest first." />
       {queue.data && !queue.data.length && !url.get("worker") ? (
         <Card><CardContent className="py-12 text-center text-sm text-muted-foreground">Nothing to review. New submissions show up here.</CardContent></Card>
       ) : (
@@ -39,7 +40,7 @@ export function KycView() {
                 className={`rounded-lg border p-3 text-left transition-colors hover:bg-muted/50 ${w.id === selected ? "border-primary bg-muted/40" : ""}`}
               >
                 <p className="text-sm font-medium">{w.name ?? "Unnamed"}</p>
-                <p className="text-xs text-muted-foreground">{w.trades.join(", ") || "No trade"} · {w.docsInReview} to review</p>
+                <p className="text-xs text-muted-foreground">{w.trades.join(", ") || "No trade"} · {w.docsInReview ? `${w.docsInReview} to review` : "ready to work?"}</p>
                 <p className="text-xs text-muted-foreground">{ago(w.submittedAt)}</p>
               </button>
             ))}
@@ -58,6 +59,7 @@ export function KycView() {
                   </div>
                   <Button variant="outline" size="sm" className="ml-auto" render={<Link href={`/workers/${worker.data.worker.id}`} />}>Full profile</Button>
                 </div>
+                {isPending(worker.data.worker.status) && <VerificationCard worker={worker.data} />}
                 <DocumentsReview worker={worker.data} />
               </div>
             )}

@@ -1,7 +1,7 @@
 "use client"
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
-import { BanIcon, CheckCircle2Icon, StarIcon } from "lucide-react"
+import { BanIcon, CheckCircle2Icon, StarIcon, UserXIcon } from "lucide-react"
 import { useRouter } from "next/navigation"
 import { useState } from "react"
 import { toast } from "sonner"
@@ -14,6 +14,7 @@ import { Field } from "@/components/shared/form"
 import { Facts, PageHeader } from "@/components/shared/page-header"
 import { StatusBadge } from "@/components/shared/status-badge"
 import { DocumentsReview } from "@/components/workers/documents-review"
+import { isPending, VerificationCard } from "@/components/workers/verification-card"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
@@ -57,7 +58,9 @@ function PayForm({ w }: { w: WorkerDetail["worker"] }) {
 export function WorkerView({ id }: { id: string }) {
   const router = useRouter()
   const qc = useQueryClient()
-  const [statusDialog, setStatusDialog] = useState<"suspended" | "deactivated" | "active" | null>(null)
+  const [statusDialog, setStatusDialog] = useState<"suspended" | "active" | null>(null)
+  const [removing, setRemoving] = useState(false)
+  const [typed, setTyped] = useState("")
   const { data, isLoading, error } = useQuery({
     queryKey: ["admin", "worker", id],
     queryFn: () => call(api.GET("/v1/admin/workers/{id}", { params: { path: { id } } })),
@@ -72,22 +75,22 @@ export function WorkerView({ id }: { id: string }) {
       <PageHeader
         title={
           <span className="flex flex-wrap items-center gap-2">
-            {w.name ?? "Unnamed"} <StatusBadge status={w.status} />
+            {w.name ?? "Unnamed"} <StatusBadge status={w.status}>{w.status === "deactivated" ? "Removed" : undefined}</StatusBadge>
             {w.isOnline && <StatusBadge tone="success">Online</StatusBadge>}
           </span>
         }
         description={`${phone(w.phone)} · ${w.trades.join(", ") || "No trade"} · ${w.areas.join(", ") || "No area"}`}
         actions={
-          w.status === "active" ? (
+          w.status === "deactivated" ? null : (
             <>
-              <Button variant="outline" onClick={() => setStatusDialog("suspended")}><BanIcon /> Suspend</Button>
-              <Button variant="ghost" onClick={() => setStatusDialog("deactivated")}>Deactivate</Button>
+              {w.status === "active" && <Button variant="outline" onClick={() => setStatusDialog("suspended")}><BanIcon /> Suspend</Button>}
+              {w.status === "suspended" && <Button onClick={() => setStatusDialog("active")}><CheckCircle2Icon /> Reactivate</Button>}
+              <Button variant="ghost" className="text-destructive" onClick={() => setRemoving(true)}><UserXIcon /> Remove from homiGo</Button>
             </>
-          ) : w.status === "suspended" || w.status === "deactivated" ? (
-            <Button onClick={() => setStatusDialog("active")} disabled={w.kycStatus !== "approved"}><CheckCircle2Icon /> Reactivate</Button>
-          ) : null
+          )
         }
       />
+      {isPending(w.status) && <VerificationCard worker={data} />}
       {w.suspendedReason && <p className="rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-sm">Reason: {w.suspendedReason}</p>}
 
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
@@ -178,9 +181,9 @@ export function WorkerView({ id }: { id: string }) {
       <ActionDialog
         open={!!statusDialog}
         onOpenChange={(o) => !o && setStatusDialog(null)}
-        title={statusDialog === "active" ? "Reactivate worker?" : statusDialog === "suspended" ? "Suspend worker?" : "Deactivate worker?"}
+        title={statusDialog === "active" ? "Reactivate worker?" : "Suspend worker?"}
         description={statusDialog === "active" ? "They can go online and get jobs again." : "They go offline straight away and stop getting jobs. The worker sees the reason."}
-        confirmLabel={statusDialog === "active" ? "Reactivate" : statusDialog === "suspended" ? "Suspend" : "Deactivate"}
+        confirmLabel={statusDialog === "active" ? "Reactivate" : "Suspend"}
         destructive={statusDialog !== "active"}
         reason={statusDialog === "active" ? undefined : { label: "Reason", required: true }}
         onConfirm={async (reason) => {
@@ -189,6 +192,30 @@ export function WorkerView({ id }: { id: string }) {
           await qc.invalidateQueries({ queryKey: ["admin"] })
         }}
       />
+
+      <ActionDialog
+        open={removing}
+        onOpenChange={(o) => {
+          setRemoving(o)
+          if (!o) setTyped("")
+        }}
+        title={`Remove ${w.name ?? "this worker"} from homiGo?`}
+        description="They're signed out of work for good: offline now, no new offers, and their upcoming jobs go to the Escalations queue for you to assign. Their job and pay history stays. This can't be undone."
+        confirmLabel="Remove worker"
+        destructive
+        reason={{ label: "Reason (the worker sees this)", required: true }}
+        onConfirm={async (reason) => {
+          if (typed.trim().toUpperCase() !== "REMOVE") throw new Error("Type REMOVE to confirm.")
+          await call(api.POST("/v1/admin/workers/{id}/remove", { params: { path: { id } }, body: { reason } }))
+          toast.success("Worker removed")
+          setTyped("")
+          await qc.invalidateQueries({ queryKey: ["admin"] })
+        }}
+      >
+        <Field label="Type REMOVE to confirm">
+          <Input value={typed} onChange={(e) => setTyped(e.target.value)} autoComplete="off" />
+        </Field>
+      </ActionDialog>
     </>
   )
 }
