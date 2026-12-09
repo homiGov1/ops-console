@@ -307,6 +307,16 @@ export function AdminsSettings() {
 }
 
 // ── Catalog (read-only) ─────────────────────────────────────────────────────
+const KIND: Record<string, string> = {
+  resident_allowance: "Free uses per resident",
+  common_area: "Secretary only · society reserve and maintenance",
+  addon: "Paid add-ons · one-off or monthly pack",
+}
+
+/** How a group's free uses work, for the catalog cards. */
+const groupKind = (g: { kind: string; pooling: string }) =>
+  g.kind === "resident_allowance" && g.pooling === "society_shared" ? "Shared pool for the whole society · the secretary books it" : (KIND[g.kind] ?? g.kind)
+
 export function CatalogSettings() {
   const { data, isLoading } = useQuery({ queryKey: ["catalog"], queryFn: () => call(api.GET("/v1/catalog")) })
   const { data: groups } = useQuery({ queryKey: ["admin", "groups"], queryFn: () => call(api.GET("/v1/admin/groups")) })
@@ -322,7 +332,7 @@ export function CatalogSettings() {
             <CardHeader>
               <CardTitle>{g.name}</CardTitle>
               <CardDescription>
-                {{ resident_allowance: "Free uses per resident", common_area: "Secretary only · society reserve and maintenance", addon: "Paid add-ons · one-off or monthly pack" }[g.kind] ?? g.kind}
+                {groupKind(g)}
                 {g.countingUnit === "worker_day" ? " · 1 use = 1 worker-day" : ""}
               </CardDescription>
             </CardHeader>

@@ -23,7 +23,7 @@ export function useSocietyConfig(id: string) {
 export function SetupTab({ id }: { id: string }) {
   const { data: cfg, isLoading } = useSocietyConfig(id)
   if (isLoading || !cfg) return <Skeleton className="h-60 w-full" />
-  const notSet = cfg.allowances.some((a) => !a.set)
+  const notSet = cfg.allowances.some((a) => !a.set) || cfg.pools.some((p) => !p.set)
   return (
     <div className="grid gap-4 lg:grid-cols-2">
       <AllowancesCard id={id} cfg={cfg} notSet={notSet} />
@@ -55,14 +55,14 @@ function AllowancesCard({ id, cfg, notSet }: { id: string; cfg: SocietyConfig; n
     const e = setupErrors(edit, cfg, "allowances")
     setErrors(e)
     if (Object.keys(e).length) return
-    const { allowances, reservePool } = setupInput(edit, cfg)
-    save.mutate({ allowances, reservePool })
+    const { allowances, pools, reservePool } = setupInput(edit, cfg)
+    save.mutate({ allowances, pools, reservePool })
   }
   return (
     <Card>
       <CardHeader>
         <CardTitle>Free uses & reserve</CardTitle>
-        <CardDescription>Per resident each month; changes apply to this month straight away</CardDescription>
+        <CardDescription>Shared pools are one number for the society; free uses are per resident. Changes apply to this month straight away</CardDescription>
         {!edit && (
           <CardAction>
             <Button size="sm" variant="ghost" onClick={() => setEdit(setupFrom(cfg, { blank: false }))}><PencilIcon /> Edit</Button>
@@ -74,6 +74,17 @@ function AllowancesCard({ id, cfg, notSet }: { id: string; cfg: SocietyConfig; n
           <AllowancesEditor cfg={cfg} value={edit} onChange={setEdit} errors={errors} />
         ) : (
           <dl className="grid gap-3 text-sm sm:grid-cols-2">
+            {cfg.pools.map((p) => (
+              <div key={p.group.id}>
+                <dt className="text-xs text-muted-foreground">{p.group.name} · shared pool</dt>
+                <dd className="text-lg font-medium tabular">
+                  {p.set ? p.monthly : <span className="text-sm font-normal text-destructive">Not set</span>}
+                  {p.set && <span className="text-xs font-normal text-muted-foreground"> {UNIT[p.group.countingUnit]} / month, whole society</span>}
+                </dd>
+                {p.thisMonth && <dd className="text-xs text-muted-foreground">{p.thisMonth.used} of {p.thisMonth.total} used this month</dd>}
+                {p.scheduled && <dd className="text-xs text-muted-foreground">{p.scheduled.monthly} from {p.scheduled.effectiveFrom}</dd>}
+              </div>
+            ))}
             {cfg.allowances.map((a) => (
               <div key={a.group.id}>
                 <dt className="text-xs text-muted-foreground">{a.group.name}</dt>
@@ -94,7 +105,7 @@ function AllowancesCard({ id, cfg, notSet }: { id: string; cfg: SocietyConfig; n
               <dd className="text-lg font-medium tabular">{cfg.overrides}</dd>
               <dd className="text-xs text-muted-foreground">Set from the Residents tab</dd>
             </div>
-            {notSet && <p className="text-xs text-destructive sm:col-span-2">Residents get 0 free uses in a group until you set it.</p>}
+            {notSet && <p className="text-xs text-destructive sm:col-span-2">A group gives 0 free uses until you set it.</p>}
           </dl>
         )}
       </CardContent>

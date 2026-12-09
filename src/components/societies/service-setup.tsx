@@ -7,13 +7,15 @@ import type { SocietyConfig, SocietyConfigInput } from "@/lib/api/types"
 import { money } from "@/lib/format"
 
 /**
- * v3 society setup typed by ops: services opted, per-society prices, free uses per resident per group, reserve.
- * Numbers are never defaulted: free uses and reserve start empty and must be typed. Prices start at the base price.
+ * v3 society setup typed by ops: services opted, per-society prices, free uses per resident (per-resident groups),
+ * one monthly pool for the whole society (shared groups), and the reserve.
+ * Numbers are never defaulted: free uses, pools and reserve start empty and must be typed. Prices start at the base price.
  */
 export type Setup = {
   services: string[]
   prices: Record<string, string>
   allowances: Record<string, string>
+  pools: Record<string, string>
   reserve: string
 }
 
@@ -26,6 +28,7 @@ export function setupFrom(cfg: SocietyConfig, { blank }: { blank: boolean }): Se
     services: cfg.services.filter((s) => s.enabled).map((s) => s.categoryId),
     prices,
     allowances: Object.fromEntries(cfg.allowances.map((a) => [a.group.id, blank || !a.set ? "" : String(a.monthly)])),
+    pools: Object.fromEntries(cfg.pools.map((p) => [p.group.id, blank || !p.set ? "" : String(p.monthly)])),
     reserve: blank ? "" : String(cfg.reservePool),
   }
 }
@@ -42,6 +45,7 @@ export function setupErrors(s: Setup, cfg: SocietyConfig, part: "services" | "al
   }
   if (part !== "services") {
     for (const a of cfg.allowances) if (!wholeNumber(s.allowances[a.group.id] ?? "")) e[`allowance.${a.group.id}`] = "Type a number (0 for none)"
+    for (const p of cfg.pools) if (!wholeNumber(s.pools[p.group.id] ?? "")) e[`pool.${p.group.id}`] = "Type a number (0 for none)"
     if (!wholeNumber(s.reserve)) e.reserve = "Type a number (0 for none)"
   }
   return e
@@ -58,13 +62,31 @@ export function setupInput(s: Setup, cfg: SocietyConfig, since?: Setup): Society
     services: s.services,
     prices,
     allowances: cfg.allowances.map((a) => ({ groupId: a.group.id, monthly: Number(s.allowances[a.group.id]) })),
+    pools: cfg.pools.map((p) => ({ groupId: p.group.id, monthly: Number(s.pools[p.group.id]) })),
     reservePool: Number(s.reserve),
   }
 }
 
+/** Free uses (per resident), shared pools (whole society) and the reserve. */
 export function AllowancesEditor({ cfg, value, onChange, errors }: { cfg: SocietyConfig; value: Setup; onChange: (s: Setup) => void; errors: Record<string, string> }) {
   return (
     <div className="grid gap-4 sm:grid-cols-2">
+      {cfg.pools.map((p) => (
+        <Field
+          key={p.group.id}
+          label={`${p.group.name}: shared pool / month`}
+          htmlFor={`pool-${p.group.id}`}
+          error={errors[`pool.${p.group.id}`]}
+          hint={`One number for the whole society, in ${UNIT[p.group.countingUnit] ?? p.group.countingUnit}. Residents ask the secretary to book from it${p.scheduled ? ` · ${p.scheduled.monthly} from ${p.scheduled.effectiveFrom}` : ""}`}
+        >
+          <Input
+            id={`pool-${p.group.id}`}
+            inputMode="numeric"
+            value={value.pools[p.group.id] ?? ""}
+            onChange={(e) => onChange({ ...value, pools: { ...value.pools, [p.group.id]: e.target.value.replace(/\D/g, "") } })}
+          />
+        </Field>
+      ))}
       {cfg.allowances.map((a) => (
         <Field
           key={a.group.id}

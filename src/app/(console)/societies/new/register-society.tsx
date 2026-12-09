@@ -305,8 +305,11 @@ export function RegisterSociety() {
                   <dd>{catalog?.services.filter((c) => setup?.services.includes(c.categoryId)).map((c) => c.name).join(", ") || "None"}</dd>
                 </div>
                 <div>
-                  <dt className="text-xs text-muted-foreground">Free uses per resident / month</dt>
+                  <dt className="text-xs text-muted-foreground">Free uses / month</dt>
                   <dd>{catalog?.allowances.map((a) => `${a.group.name} ${setup?.allowances[a.group.id] || 0}`).join(" · ")}</dd>
+                  {catalog?.pools.map((p) => (
+                    <dd key={p.group.id}>{p.group.name} {setup?.pools[p.group.id] || 0} / month, shared by the society</dd>
+                  ))}
                   <dd className="text-muted-foreground">Society reserve {setup?.reserve || 0} visits / month</dd>
                 </div>
                 <div><dt className="text-xs text-muted-foreground">Workers from</dt><dd>{chosenArea ? `${chosenArea.name}, ${chosenArea.city}` : "—"}</dd></div>
