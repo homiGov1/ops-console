@@ -9583,6 +9583,103 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/secretary/my-flat": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Link (or change) the flat you live in, so you can book for it as "My flat" */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        unitId: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            unitLabel: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/secretary/towers/{id}/flats": {
         parameters: {
             query?: never;
@@ -20407,6 +20504,11 @@ export interface paths {
                         secretary?: {
                             fullName: string;
                             phone: string;
+                            /** @description The flat they live in, from the towers in this request */
+                            flat?: {
+                                towerName: string;
+                                number: string;
+                            };
                         };
                         /** @description Wizard: services opted, prices, free uses per resident, shared pools, reserve. All typed by ops; nothing is defaulted */
                         config?: {
@@ -20708,6 +20810,12 @@ export interface paths {
                                 invitedAt: string;
                                 acceptedAt: string | null;
                                 hasAccount: boolean;
+                                /** @description The flat they live in, in this society (booked as "My flat") */
+                                flat: {
+                                    /** Format: uuid */
+                                    unitId: string;
+                                    label: string;
+                                } | null;
                             }[];
                             towers: {
                                 /** Format: uuid */
@@ -21735,6 +21843,119 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admin/secretaries/{id}/flat": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Link the flat the secretary lives in, so they can book for it as "My flat" */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        unitId: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            ok: true;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/admin/secretaries/{id}": {
         parameters: {
             query?: never;
@@ -22453,6 +22674,12 @@ export interface paths {
                             invitedAt: string;
                             acceptedAt: string | null;
                             hasAccount: boolean;
+                            /** @description The flat they live in, in this society (booked as "My flat") */
+                            flat: {
+                                /** Format: uuid */
+                                unitId: string;
+                                label: string;
+                            } | null;
                             society: {
                                 /** Format: uuid */
                                 id: string;
@@ -22607,6 +22834,12 @@ export interface paths {
                                 invitedAt: string;
                                 acceptedAt: string | null;
                                 hasAccount: boolean;
+                                /** @description The flat they live in, in this society (booked as "My flat") */
+                                flat: {
+                                    /** Format: uuid */
+                                    unitId: string;
+                                    label: string;
+                                } | null;
                                 society: {
                                     /** Format: uuid */
                                     id: string;
