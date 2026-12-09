@@ -403,6 +403,15 @@ export function SocietyDetailView({ id }: { id: string }) {
         </Alert>
       )}
 
+      {s.uncoveredServices.length > 0 && (
+        <Alert>
+          <AlertTitle>No workers yet for {s.uncoveredServices.map((c) => c.name).join(", ")}</AlertTitle>
+          <AlertDescription>
+            Nobody in {x.serviceArea?.name ?? "this society’s area"} has these trades, so their bookings come to Escalations for you to assign. Add the trade to a worker to fix it.
+          </AlertDescription>
+        </Alert>
+      )}
+
       <div className="grid gap-4 md:grid-cols-3">
         <Card size="sm">
           <CardHeader><CardTitle>Join code</CardTitle><CardDescription>Residents enter this in the app</CardDescription></CardHeader>

@@ -481,7 +481,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Slot windows with free workers per day, for the caller’s society */
+        /** Slot windows with free workers per day, for the caller’s society. assignedByOps: homiGo assigns the worker (add-ons, or no worker covers this trade yet), so the window stays bookable */
         get: {
             parameters: {
                 query: {
@@ -21668,6 +21668,12 @@ export interface paths {
                                     unitId: string;
                                     label: string;
                                 } | null;
+                            }[];
+                            /** @description Opted services no active worker covers in the society’s area; their bookings go to Escalations for Ops to assign */
+                            uncoveredServices: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
                             }[];
                             towers: {
                                 /** Format: uuid */
