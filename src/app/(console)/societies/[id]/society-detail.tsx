@@ -206,7 +206,7 @@ function EditDetailsDialog({ s, open, onOpenChange }: { s: SocietyDetail; open: 
   const x = s.society
   const [f, setF] = useState({
     name: x.name, addressLine: x.addressLine ?? "", locality: x.locality ?? "", city: x.city, state: x.state, pincode: x.pincode ?? "",
-    escalationPhone: x.escalationPhone ?? "", billingDay: x.billingDay, serviceAreaId: x.serviceArea?.id ?? "", joinCode: x.joinCode,
+    escalationPhone: x.escalationPhone ?? "", serviceAreaId: x.serviceArea?.id ?? "", joinCode: x.joinCode,
     entryNote: x.entryNote ?? "",
   })
   const [pin, setPin] = useState<Pin | null>(x.latitude != null && x.longitude != null ? { latitude: x.latitude, longitude: x.longitude } : null)
@@ -217,7 +217,7 @@ function EditDetailsDialog({ s, open, onOpenChange }: { s: SocietyDetail; open: 
           params: { path: { id: x.id } },
           body: {
             name: f.name.trim(), addressLine: f.addressLine.trim() || undefined, locality: f.locality.trim() || undefined, city: f.city.trim(),
-            state: f.state.trim(), pincode: f.pincode || undefined, billingDay: f.billingDay, serviceAreaId: f.serviceAreaId || undefined,
+            state: f.state.trim(), pincode: f.pincode || undefined, serviceAreaId: f.serviceAreaId || undefined,
             escalationPhone: f.escalationPhone ? (toE164(f.escalationPhone) ?? f.escalationPhone) : undefined, joinCode: f.joinCode,
             latitude: pin?.latitude ?? null, longitude: pin?.longitude ?? null, entryNote: f.entryNote.trim() || null,
           },
@@ -240,9 +240,6 @@ function EditDetailsDialog({ s, open, onOpenChange }: { s: SocietyDetail; open: 
           <div className="sm:col-span-2"><EntryNoteField value={f.entryNote} onChange={(v) => setF({ ...f, entryNote: v })} /></div>
           <Field label="Service area">
             <SimpleSelect value={f.serviceAreaId} onChange={(v) => setF({ ...f, serviceAreaId: v })} options={(lk?.serviceAreas ?? []).map((a) => ({ value: a.id, label: `${a.name}, ${a.city}` }))} />
-          </Field>
-          <Field label="Billing day">
-            <SimpleSelect value={String(f.billingDay)} onChange={(v) => setF({ ...f, billingDay: Number(v) })} options={Array.from({ length: 28 }, (_, i) => ({ value: String(i + 1), label: String(i + 1) }))} />
           </Field>
           <Field label="Escalation phone"><Input value={f.escalationPhone} onChange={(e) => setF({ ...f, escalationPhone: e.target.value })} /></Field>
           <Field label="Join code" hint="Changing it stops the old code working"><Input value={f.joinCode} onChange={(e) => setF({ ...f, joinCode: e.target.value.toUpperCase().replace(/[^A-Z0-9-]/g, "") })} /></Field>
@@ -371,11 +368,7 @@ function CommonAreasTab({ s }: { s: SocietyDetail }) {
 export function SocietyDetailView({ id }: { id: string }) {
   const params = useSearchParams()
   const router = useRouter()
-  const { data: lk } = useLookups()
   const [editing, setEditing] = useState(false)
-  const [planOpen, setPlanOpen] = useState(false)
-  const [planId, setPlanId] = useState("")
-  const qc = useQueryClient()
   const { data: s, isLoading, error } = useQuery({
     queryKey: ["admin", "society", id],
     queryFn: () => call(api.GET("/v1/admin/societies/{id}", { params: { path: { id } } })),
@@ -419,9 +412,8 @@ export function SocietyDetailView({ id }: { id: string }) {
         </Card>
         <Card size="sm">
           <CardHeader>
-            <CardTitle>{x.plan?.name ?? "No plan"}</CardTitle>
-            <CardDescription>Society reserve this month</CardDescription>
-            <CardAction><Button size="sm" variant="ghost" onClick={() => { setPlanId(x.plan?.id ?? ""); setPlanOpen(true) }}>Change</Button></CardAction>
+            <CardTitle>Society reserve</CardTitle>
+            <CardDescription>Used this month · set under Services &amp; free uses</CardDescription>
           </CardHeader>
           <CardContent className="flex flex-col gap-2">
             <span className="text-xl font-semibold tabular">{x.pool ? `${x.pool.used} / ${x.pool.total}` : "—"}</span>
@@ -450,9 +442,6 @@ export function SocietyDetailView({ id }: { id: string }) {
               <Facts
                 items={[
                   ["Service area", x.serviceArea?.name ?? "—"],
-                  ["Billing day", String(x.billingDay)],
-                  ["Plan started", date(x.planStartedOn)],
-                  ["Renews", date(x.planRenewsOn)],
                   ["Escalation phone", phone(x.escalationPhone)],
                   ["Registered", date(x.createdAt)],
                   ["Residents", Object.entries(s.residentCounts).map(([k, v]) => `${v} ${k}`).join(", ") || "None"],
@@ -514,16 +503,6 @@ export function SocietyDetailView({ id }: { id: string }) {
       </Tabs>
 
       <EditDetailsDialog s={s} open={editing} onOpenChange={setEditing} key={editing ? "open" : "closed"} />
-      <ActionDialog
-        open={planOpen}
-        onOpenChange={setPlanOpen}
-        title="Change plan"
-        description="The plan sets the monthly fee. Free uses and the reserve don’t change; edit them under Services & free uses."
-        confirmLabel="Change plan"
-        onConfirm={() => call(api.POST("/v1/admin/societies/{id}/plan", { params: { path: { id } }, body: { planId } })).then(() => { toast.success("Plan changed"); return qc.invalidateQueries({ queryKey: ["admin"] }) })}
-      >
-        <SimpleSelect value={planId} onChange={setPlanId} options={(lk?.plans ?? []).filter((p) => p.isActive).map((p) => ({ value: p.id, label: `${p.name} · ${money(p.fee)} / month` }))} />
-      </ActionDialog>
     </>
   )
 }

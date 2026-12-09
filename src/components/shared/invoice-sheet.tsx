@@ -53,7 +53,7 @@ export function InvoiceSheet() {
                 {!data.lines.length && <p className="p-3 text-muted-foreground">No line items.</p>}
               </div>
               <div className="flex flex-col gap-1 text-sm">
-                <div className="flex justify-between"><span className="text-muted-foreground">Plan fee</span><span className="tabular">{money(data.planFee, true)}</span></div>
+                {data.planFee > 0 && <div className="flex justify-between"><span className="text-muted-foreground">Plan fee</span><span className="tabular">{money(data.planFee, true)}</span></div>}
                 <div className="flex justify-between"><span className="text-muted-foreground">Emergencies</span><span className="tabular">{money(data.emergencyTotal, true)}</span></div>
                 <div className="flex justify-between"><span className="text-muted-foreground">Extras</span><span className="tabular">{money(data.extrasTotal, true)}</span></div>
                 <div className="mt-1 flex justify-between border-t pt-2 font-semibold"><span>Total due</span><span className="tabular">{money(data.total, true)}</span></div>

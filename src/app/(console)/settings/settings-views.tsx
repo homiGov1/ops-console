@@ -47,63 +47,6 @@ function useSave<T>(fn: (v: T) => Promise<unknown>, msg: string, done?: () => vo
   })
 }
 
-// ── Plans ───────────────────────────────────────────────────────────────────
-export function PlansSettings() {
-  const isSuper = useSuper()
-  const { data: lk, isLoading } = useLookups()
-  const [edit, setEdit] = useState<{ id?: string; name: string; fee: string; isActive: boolean } | null>(null)
-  const save = useSave(
-    () => call(api.POST("/v1/admin/settings/plans", { body: { id: edit!.id, name: edit!.name.trim(), fee: Number(edit!.fee), isActive: edit!.isActive } })),
-    "Plan saved",
-    () => setEdit(null),
-  )
-  return (
-    <>
-      {!isSuper && <ReadOnly />}
-      <div className="flex items-end justify-between gap-2">
-        <div>
-          <h2 className="font-semibold">Plans</h2>
-          <p className="text-sm text-muted-foreground">Free visits a society gets each month and what it pays. Changing a plan doesn’t touch a society’s current month.</p>
-        </div>
-        {isSuper && <Button size="sm" onClick={() => setEdit({ name: "", fee: "", isActive: true })}><PlusIcon /> Add plan</Button>}
-      </div>
-      {isLoading && <Skeleton className="h-32 w-full" />}
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-        {lk?.plans.map((p) => (
-          <Card key={p.id} size="sm" className={p.isActive ? undefined : "opacity-60"}>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">{p.name} {!p.isActive && <StatusBadge tone="neutral">Off</StatusBadge>}</CardTitle>
-              <CardDescription>Monthly fee · reserve size is set per society</CardDescription>
-            </CardHeader>
-            <CardContent className="flex items-center justify-between">
-              <span className="text-lg font-semibold tabular">{money(p.fee)}<span className="text-xs font-normal text-muted-foreground"> / month</span></span>
-              {isSuper && <Button variant="ghost" size="icon-sm" aria-label="Edit plan" onClick={() => setEdit({ id: p.id, name: p.name, fee: String(p.fee), isActive: p.isActive })}><PencilIcon /></Button>}
-            </CardContent>
-          </Card>
-        ))}
-      </div>
-      <Dialog open={!!edit} onOpenChange={(o) => !o && setEdit(null)}>
-        <DialogContent className="sm:max-w-md">
-          <DialogHeader><DialogTitle>{edit?.id ? "Edit plan" : "Add plan"}</DialogTitle></DialogHeader>
-          {edit && (
-            <div className="grid gap-3">
-              <Field label="Name"><Input value={edit.name} onChange={(e) => setEdit({ ...edit, name: e.target.value })} placeholder="Starter 25" /></Field>
-              <div className="grid grid-cols-2 gap-3">
-                <Field label="Monthly fee (₹)"><Input inputMode="numeric" value={edit.fee} onChange={(e) => setEdit({ ...edit, fee: e.target.value.replace(/[^\d.]/g, "") })} /></Field>
-              </div>
-              <label className="flex items-center gap-2 text-sm"><Switch checked={edit.isActive} onCheckedChange={(v) => setEdit({ ...edit, isActive: v })} /> Offered to new societies</label>
-            </div>
-          )}
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setEdit(null)}>Cancel</Button>
-            <Button disabled={!edit?.name.trim() || edit?.fee === "" || save.isPending} onClick={() => save.mutate(undefined)}>Save</Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
-    </>
-  )
-}
-
 // ── Service areas ───────────────────────────────────────────────────────────
 export function AreasSettings() {
   const isSuper = useSuper()

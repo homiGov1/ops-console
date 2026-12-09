@@ -284,7 +284,7 @@ export function RequestsView() {
   ]
   return (
     <>
-      <PageHeader title="Change requests" description="Secretaries asking for plan, flats, common-area or handover changes. Make the change on the society’s page, then mark it done." />
+      <PageHeader title="Change requests" description="Secretaries asking for service, flats, common-area or handover changes. Make the change on the society’s page, then mark it done." />
       <DataTable
         columns={columns} data={data} isLoading={isLoading} exportName="change-requests" empty="No requests here."
         toolbar={

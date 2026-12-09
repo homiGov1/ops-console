@@ -5,6 +5,7 @@ import { PencilIcon } from "lucide-react"
 import { useState } from "react"
 import { toast } from "sonner"
 
+import { MaintenanceSummary } from "@/components/societies/maintenance-summary"
 import { AllowancesEditor, ServicesEditor, setupErrors, setupFrom, setupInput, type Setup } from "@/components/societies/service-setup"
 import { Button } from "@/components/ui/button"
 import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
@@ -152,7 +153,8 @@ function ServicesCard({ id, cfg }: { id: string; cfg: SocietyConfig }) {
           </CardAction>
         )}
       </CardHeader>
-      <CardContent>
+      <CardContent className="flex flex-col gap-4">
+        <MaintenanceSummary setup={edit?.value ?? setupFrom(cfg, { blank: false })} societyId={id} />
         {edit ? (
           <ServicesEditor cfg={cfg} value={edit.value} onChange={(value) => setEdit({ ...edit, value })} errors={errors} />
         ) : (

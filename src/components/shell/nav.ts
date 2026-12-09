@@ -100,6 +100,6 @@ export const SEGMENT_LABELS: Record<string, string> = {
   people: "People", residents: "Residents", secretaries: "Secretaries", workers: "Workers", kyc: "KYC review",
   transactions: "Transactions", payments: "Payments", refunds: "Refunds", ledger: "Ledger", invoices: "Invoices",
   payouts: "Payouts", support: "Support", disputes: "Disputes", sos: "SOS", problems: "Problems", requests: "Change requests",
-  settings: "Settings", plans: "Plans", areas: "Service areas", app: "App settings", admins: "Admin users", catalog: "Catalog",
+  settings: "Settings", areas: "Service areas", app: "App settings", admins: "Admin users", catalog: "Catalog",
   activity: "Activity log",
 }

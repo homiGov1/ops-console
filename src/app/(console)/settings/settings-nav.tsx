@@ -7,10 +7,9 @@ import { usePathname } from "next/navigation"
 import { useMe } from "@/lib/api/queries"
 
 const ITEMS = [
-  { href: "/settings/plans", title: "Plans" },
+  { href: "/settings/catalog", title: "Catalog" },
   { href: "/settings/areas", title: "Service areas" },
   { href: "/settings/app", title: "App settings" },
-  { href: "/settings/catalog", title: "Catalog" },
   { href: "/settings/admins", title: "Admin users", superOnly: true },
   { href: "/settings/activity", title: "Activity log" },
 ]

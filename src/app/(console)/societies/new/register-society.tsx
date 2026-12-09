@@ -9,9 +9,10 @@ import { z } from "zod"
 
 import { Field, SimpleSelect, fieldErrors } from "@/components/shared/form"
 import { PageHeader } from "@/components/shared/page-header"
-import { phone as fmtPhone } from "@/lib/format"
+import { phone as fmtPhone, money } from "@/lib/format"
 import { toE164 } from "@/components/societies/phone"
 import { EntryNoteField, LocationField } from "@/components/societies/location-field"
+import { MaintenanceSummary, useMaintenancePreview } from "@/components/societies/maintenance-summary"
 import { AllowancesEditor, ServicesEditor, setupErrors, setupFrom, setupInput, type Setup } from "@/components/societies/service-setup"
 import { TowerBuilder } from "@/components/societies/tower-builder"
 import type { TowerInput } from "@/components/societies/units"
@@ -19,20 +20,18 @@ import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
 import { Switch } from "@/components/ui/switch"
 import { api, call } from "@/lib/api/client"
 import { useLookups } from "@/lib/api/queries"
 import type { CreateSociety } from "@/lib/api/types"
-import { money } from "@/lib/format"
 import { mapsViewUrl, pinLabel, type Pin } from "@/lib/geo"
 
 const KINDS = ["lobby", "lift", "terrace", "parking", "garden", "office", "clubhouse", "pool", "gym", "corridor", "water_tank", "other"] as const
 type Kind = (typeof KINDS)[number]
 type Area = { name: string; kind: Kind; towerName: string }
 
-const STEPS = ["Details", "Plan", "Services & prices", "Free uses & reserve", "Towers & flats", "Common areas", "Secretary", "Review"] as const
-const S = { details: 0, plan: 1, services: 2, allowances: 3, towers: 4, areas: 5, secretary: 6, review: 7 } as const
+const STEPS = ["Details", "Services & prices", "Free uses & reserve", "Towers & flats", "Common areas", "Secretary", "Review"] as const
+const S = { details: 0, services: 1, allowances: 2, towers: 3, areas: 4, secretary: 5, review: 6 } as const
 
 const details = z.object({
   name: z.string().trim().min(2, "Enter the society’s name"),
@@ -42,11 +41,7 @@ const details = z.object({
   state: z.string().trim().min(2, "Enter the state"),
   pincode: z.string().regex(/^[0-9]{6}$/, "6-digit pincode").or(z.literal("")),
   escalationPhone: z.string().refine((v) => !v || !!toE164(v), "Enter a 10-digit mobile"),
-})
-const plan = z.object({
-  planId: z.string().min(1, "Pick a plan"),
   serviceAreaId: z.string().min(1, "Pick the service area workers come from"),
-  billingDay: z.number().int().min(1).max(28),
   joinCode: z.string().regex(/^[A-Z0-9-]{4,24}$/, "4–24 letters, numbers or -").or(z.literal("")),
 })
 const secretary = z.object({
@@ -60,10 +55,9 @@ export function RegisterSociety() {
   const { data: lk } = useLookups()
   const [step, setStep] = useState(0)
   const [errors, setErrors] = useState<Record<string, string>>({})
-  const [d, setD] = useState({ name: "", addressLine: "", locality: "", city: "Bengaluru", state: "Karnataka", pincode: "", escalationPhone: "" })
+  const [d, setD] = useState({ name: "", addressLine: "", locality: "", city: "Bengaluru", state: "Karnataka", pincode: "", escalationPhone: "", serviceAreaId: "", joinCode: "" })
   const [pin, setPin] = useState<Pin | null>(null)
   const [entryNote, setEntryNote] = useState("")
-  const [p, setP] = useState({ planId: "", serviceAreaId: "", billingDay: 1, joinCode: "" })
   const [towers, setTowers] = useState<TowerInput[]>([])
   const onTowers = useCallback((t: TowerInput[]) => setTowers(t), [])
   const [areas, setAreas] = useState<Area[]>([{ name: "Main lobby", kind: "lobby", towerName: "" }])
@@ -74,10 +68,9 @@ export function RegisterSociety() {
   const [edited, setSetup] = useState<Setup | null>(null)
   const setup = edited ?? (catalog ? setupFrom(catalog, { blank: true }) : null)
 
-  const plans = (lk?.plans ?? []).filter((x) => x.isActive)
-  const chosenPlan = plans.find((x) => x.id === p.planId)
-  const chosenArea = lk?.serviceAreas.find((a) => a.id === p.serviceAreaId)
+  const chosenArea = lk?.serviceAreas.find((a) => a.id === d.serviceAreaId)
   const unitCount = towers.reduce((s, t) => s + t.units.length, 0)
+  const { data: maintenance } = useMaintenancePreview(setup)
 
   const validate = (i: number) => {
     if (i === S.services || i === S.allowances) {
@@ -87,7 +80,7 @@ export function RegisterSociety() {
       return !Object.keys(e).length
     }
     const r =
-      i === S.details ? details.safeParse(d) : i === S.plan ? plan.safeParse(p) : i === S.secretary && !sec.skip ? secretary.safeParse(sec) : { success: true as const }
+      i === S.details ? details.safeParse(d) : i === S.secretary && !sec.skip ? secretary.safeParse(sec) : { success: true as const }
     if (i === S.areas && areas.some((a) => !a.name.trim())) {
       setErrors({ areas: "Give every common area a name, or remove it" })
       return false
@@ -110,10 +103,8 @@ export function RegisterSociety() {
         longitude: pin?.longitude,
         entryNote: entryNote.trim() || undefined,
         escalationPhone: d.escalationPhone ? toE164(d.escalationPhone)! : undefined,
-        planId: p.planId,
-        serviceAreaId: p.serviceAreaId,
-        billingDay: p.billingDay,
-        joinCode: p.joinCode || undefined,
+        serviceAreaId: d.serviceAreaId,
+        joinCode: d.joinCode || undefined,
         activate,
         towers,
         commonAreas: areas.filter((a) => a.name.trim()).map((a) => ({ name: a.name.trim(), kind: a.kind, towerName: a.towerName || undefined, isActive: true })),
@@ -165,8 +156,7 @@ export function RegisterSociety() {
           <CardDescription>
             {[
               "Where the society is and how workers get in. The name is what residents see.",
-              "The plan fee, and which workers serve the society.",
-              "The services this society opts for, and what each costs here. Prices start at the base price.",
+              "The services this society opts for, and what each costs here. Prices start at the base price. Common-area services make up the monthly maintenance each flat pays.",
               "Free services each resident gets every month, per group, and the reserve only the secretary books from. Type every number: nothing is filled in for you.",
               "Every flat residents can join. You can add more later.",
               "Places only the secretary books for (lobby, lifts, terrace…).",
@@ -205,48 +195,31 @@ export function RegisterSociety() {
               <Field label="Escalation phone (optional)" htmlFor="esc" error={err("escalationPhone")} hint="Society office or security desk ops can call" className="sm:col-span-2">
                 <Input id="esc" inputMode="tel" value={d.escalationPhone} onChange={(e) => setD({ ...d, escalationPhone: e.target.value })} placeholder="98450 12345" />
               </Field>
+              <Field label="Service area" error={err("serviceAreaId")} hint="Only workers who serve this area get its jobs">
+                <SimpleSelect
+                  value={d.serviceAreaId}
+                  onChange={(v) => setD({ ...d, serviceAreaId: v })}
+                  placeholder="Pick an area"
+                  options={(lk?.serviceAreas ?? []).filter((a) => a.isActive).map((a) => ({ value: a.id, label: `${a.name}, ${a.city}` }))}
+                />
+              </Field>
+              <Field label="Join code (optional)" htmlFor="code" error={err("joinCode")} hint="Leave empty to generate one">
+                <Input id="code" value={d.joinCode} onChange={(e) => setD({ ...d, joinCode: e.target.value.toUpperCase().replace(/[^A-Z0-9-]/g, "") })} />
+              </Field>
             </div>
           )}
 
-          {step === S.plan && (
-            <div className="flex flex-col gap-5">
-              <div className="grid gap-1.5">
-                <Label>Plan</Label>
-                <div className="grid gap-2 sm:grid-cols-3">
-                  {plans.map((x) => (
-                    <button
-                      type="button"
-                      key={x.id}
-                      onClick={() => setP({ ...p, planId: x.id })}
-                      className={`rounded-lg border p-3 text-left transition-colors hover:bg-muted/50 ${p.planId === x.id ? "border-primary ring-2 ring-primary/20" : ""}`}
-                    >
-                      <p className="text-sm font-medium">{x.name}</p>
-                      <p className="mt-1 text-sm tabular">{money(x.fee)}<span className="text-xs text-muted-foreground"> / month</span></p>
-                    </button>
-                  ))}
+          {step === S.services &&
+            (catalog && setup ? (
+              <div className="flex flex-col gap-4">
+                <div className="sticky top-2 z-10 bg-card">
+                  <MaintenanceSummary setup={setup} />
                 </div>
-                {err("planId") && <p className="text-xs text-destructive">{err("planId")}</p>}
+                <ServicesEditor cfg={catalog} value={setup} onChange={setSetup} errors={errors} />
               </div>
-              <div className="grid gap-4 sm:grid-cols-2">
-                <Field label="Service area" error={err("serviceAreaId")} hint="Only workers who serve this area get its jobs">
-                  <SimpleSelect
-                    value={p.serviceAreaId}
-                    onChange={(v) => setP({ ...p, serviceAreaId: v })}
-                    placeholder="Pick an area"
-                    options={(lk?.serviceAreas ?? []).filter((a) => a.isActive).map((a) => ({ value: a.id, label: `${a.name}, ${a.city}` }))}
-                  />
-                </Field>
-                <Field label="Billing day" hint="Day of the month the invoice is raised">
-                  <SimpleSelect value={String(p.billingDay)} onChange={(v) => setP({ ...p, billingDay: Number(v) })} options={Array.from({ length: 28 }, (_, i) => ({ value: String(i + 1), label: String(i + 1) }))} />
-                </Field>
-                <Field label="Join code (optional)" htmlFor="code" error={err("joinCode")} hint="Leave empty to generate one, e.g. PRESTIGELA-7K3Q" className="sm:col-span-2">
-                  <Input id="code" value={p.joinCode} onChange={(e) => setP({ ...p, joinCode: e.target.value.toUpperCase().replace(/[^A-Z0-9-]/g, "") })} />
-                </Field>
-              </div>
-            </div>
-          )}
-
-          {step === S.services && (catalog && setup ? <ServicesEditor cfg={catalog} value={setup} onChange={setSetup} errors={errors} /> : <p className="text-sm text-muted-foreground">Loading services…</p>)}
+            ) : (
+              <p className="text-sm text-muted-foreground">Loading services…</p>
+            ))}
 
           {step === S.allowances && (catalog && setup ? <AllowancesEditor cfg={catalog} value={setup} onChange={setSetup} errors={errors} /> : <p className="text-sm text-muted-foreground">Loading…</p>)}
 
@@ -324,7 +297,6 @@ export function RegisterSociety() {
                   <dd>{pin ? <a href={mapsViewUrl(pin)} target="_blank" rel="noreferrer" className="tabular text-primary underline-offset-4 hover:underline">{pinLabel(pin)}</a> : "Not set"}</dd>
                   {entryNote.trim() && <dd className="text-muted-foreground">{entryNote.trim()}</dd>}
                 </div>
-                <div><dt className="text-xs text-muted-foreground">Plan</dt><dd className="font-medium">{chosenPlan?.name}</dd><dd className="text-muted-foreground">{money(chosenPlan?.fee)} / month · bills on day {p.billingDay}</dd></div>
                 <div>
                   <dt className="text-xs text-muted-foreground">Services</dt>
                   <dd>{catalog?.services.filter((c) => setup?.services.includes(c.categoryId)).map((c) => c.name).join(", ") || "None"}</dd>
@@ -337,8 +309,14 @@ export function RegisterSociety() {
                   ))}
                   <dd className="text-muted-foreground">Society reserve {setup?.reserve || 0} visits / month</dd>
                 </div>
+                <div>
+                  <dt className="text-xs text-muted-foreground">Monthly maintenance</dt>
+                  <dd className="font-medium">{maintenance ? `${money(maintenance.perFlat)} per flat` : "—"}</dd>
+                  {maintenance && unitCount > 0 && <dd className="text-muted-foreground">{money(maintenance.perFlat * unitCount)} a month for {unitCount} flats</dd>}
+                  <dd className="text-xs text-muted-foreground">If every common-area service is included; the secretary chooses</dd>
+                </div>
                 <div><dt className="text-xs text-muted-foreground">Workers from</dt><dd>{chosenArea ? `${chosenArea.name}, ${chosenArea.city}` : "—"}</dd></div>
-                <div><dt className="text-xs text-muted-foreground">Join code</dt><dd>{p.joinCode || "Generated when created"}</dd></div>
+                <div><dt className="text-xs text-muted-foreground">Join code</dt><dd>{d.joinCode || "Generated when created"}</dd></div>
                 <div><dt className="text-xs text-muted-foreground">Flats</dt><dd>{towers.length} towers, {unitCount} flats</dd></div>
                 <div><dt className="text-xs text-muted-foreground">Common areas</dt><dd>{areas.filter((a) => a.name.trim()).map((a) => a.name).join(", ") || "None"}</dd></div>
                 <div><dt className="text-xs text-muted-foreground">Secretary</dt><dd>{sec.skip ? "Added later" : `${sec.fullName} · ${fmtPhone(toE164(sec.phone))}`}</dd>{!sec.skip && secTower && sec.flat && <dd className="text-muted-foreground">Lives in {sec.flat}, {secTower.name}</dd>}</div>

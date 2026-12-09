@@ -177,7 +177,7 @@ export function AppSidebar() {
       <SidebarFooter>
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton isActive={isActive(pathname, SETTINGS.href)} tooltip="Settings" render={<Link href="/settings/plans" />}>
+            <SidebarMenuButton isActive={isActive(pathname, SETTINGS.href)} tooltip="Settings" render={<Link href="/settings/catalog" />}>
               <SETTINGS.icon />
               <span>Settings</span>
             </SidebarMenuButton>

@@ -10392,11 +10392,8 @@ export interface paths {
                             pincode: string | null;
                             joinCode: string;
                             escalationPhone: string | null;
-                            plan: {
-                                name: string;
-                                monthlyFee: number;
-                            } | null;
-                            planRenewsOn: string | null;
+                            /** @description What each flat pays a month on its latest maintenance bill; null before the first bill */
+                            maintenancePerFlat: number | null;
                             homes: number;
                             towers: {
                                 /** Format: uuid */
@@ -17535,6 +17532,137 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admin/maintenance-preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Monthly maintenance per flat for the services and prices being set up (nothing is saved) */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /**
+                         * Format: uuid
+                         * @description Leave out while registering a society (base prices); give it on the Setup tab (society prices)
+                         */
+                        societyId?: string;
+                        /** @description Every service opted; only common-area ones count towards maintenance */
+                        services: string[];
+                        /**
+                         * @description Prices typed but not saved yet
+                         * @default []
+                         */
+                        prices?: {
+                            /** Format: uuid */
+                            serviceItemId: string;
+                            price: number;
+                        }[];
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            lines: {
+                                /** Format: uuid */
+                                categoryId: string;
+                                name: string;
+                                amount: number;
+                            }[];
+                            /** @description Each flat a month, if every common-area service is in maintenance (the secretary picks which are) */
+                            perFlat: number;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/admin/service-catalog": {
         parameters: {
             query?: never;
@@ -19440,7 +19568,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Plans, service areas, categories and societies for filters and forms */
+        /** Service areas, categories and societies for filters and forms */
         get: {
             parameters: {
                 query?: never;
@@ -19457,14 +19585,6 @@ export interface paths {
                     };
                     content: {
                         "application/json": {
-                            /** @description Plans set the monthly fee; the reserve size is per society */
-                            plans: {
-                                /** Format: uuid */
-                                id: string;
-                                name: string;
-                                fee: number;
-                                isActive: boolean;
-                            }[];
                             serviceAreas: {
                                 /** Format: uuid */
                                 id: string;
@@ -21102,11 +21222,6 @@ export interface paths {
                                 locality: string | null;
                                 /** @enum {string} */
                                 status: "onboarding" | "active" | "grace" | "suspended" | "churned";
-                                plan: {
-                                    /** Format: uuid */
-                                    id: string;
-                                    name: string;
-                                } | null;
                                 pool: {
                                     total: number;
                                     used: number;
@@ -21216,12 +21331,9 @@ export interface paths {
                         entryNote?: string | null;
                         /** Format: uuid */
                         serviceAreaId?: string;
-                        billingDay?: number;
                         escalationPhone?: string;
                         /** @description Leave empty to generate one */
                         joinCode?: string;
-                        /** Format: uuid */
-                        planId: string;
                         /**
                          * @description Start as active instead of onboarding
                          * @default false
@@ -21513,11 +21625,6 @@ export interface paths {
                                 locality: string | null;
                                 /** @enum {string} */
                                 status: "onboarding" | "active" | "grace" | "suspended" | "churned";
-                                plan: {
-                                    /** Format: uuid */
-                                    id: string;
-                                    name: string;
-                                } | null;
                                 pool: {
                                     total: number;
                                     used: number;
@@ -21541,9 +21648,6 @@ export interface paths {
                                     id: string;
                                     name: string;
                                 } | null;
-                                billingDay: number;
-                                planStartedOn: string | null;
-                                planRenewsOn: string | null;
                                 escalationPhone: string | null;
                             };
                             secretaries: {
@@ -21814,7 +21918,6 @@ export interface paths {
                         entryNote?: string | null;
                         /** Format: uuid */
                         serviceAreaId?: string;
-                        billingDay?: number;
                         escalationPhone?: string;
                         /** @description Leave empty to generate one */
                         joinCode?: string;
@@ -21926,118 +22029,6 @@ export interface paths {
                     "application/json": {
                         /** @enum {string} */
                         status: "onboarding" | "active" | "grace" | "suspended" | "churned";
-                    };
-                };
-            };
-            responses: {
-                /** @description Default Response */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @enum {boolean} */
-                            ok: true;
-                        };
-                    };
-                };
-                /** @description Default Response */
-                401: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            code: string;
-                            message: string;
-                            hint?: string;
-                        };
-                    };
-                };
-                /** @description Default Response */
-                403: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            code: string;
-                            message: string;
-                            hint?: string;
-                        };
-                    };
-                };
-                /** @description Default Response */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            code: string;
-                            message: string;
-                            hint?: string;
-                        };
-                    };
-                };
-                /** @description Default Response */
-                409: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            code: string;
-                            message: string;
-                            hint?: string;
-                        };
-                    };
-                };
-                /** @description Default Response */
-                422: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            code: string;
-                            message: string;
-                            hint?: string;
-                        };
-                    };
-                };
-            };
-        };
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/admin/societies/{id}/plan": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path: {
-                    id: string;
-                };
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    "application/json": {
-                        /** Format: uuid */
-                        planId: string;
                     };
                 };
             };
@@ -26487,120 +26478,6 @@ export interface paths {
                         /** @enum {string} */
                         status: "open" | "in_progress" | "done" | "rejected";
                         note?: string;
-                    };
-                };
-            };
-            responses: {
-                /** @description Default Response */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @enum {boolean} */
-                            ok: true;
-                        };
-                    };
-                };
-                /** @description Default Response */
-                401: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            code: string;
-                            message: string;
-                            hint?: string;
-                        };
-                    };
-                };
-                /** @description Default Response */
-                403: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            code: string;
-                            message: string;
-                            hint?: string;
-                        };
-                    };
-                };
-                /** @description Default Response */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            code: string;
-                            message: string;
-                            hint?: string;
-                        };
-                    };
-                };
-                /** @description Default Response */
-                409: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            code: string;
-                            message: string;
-                            hint?: string;
-                        };
-                    };
-                };
-                /** @description Default Response */
-                422: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            code: string;
-                            message: string;
-                            hint?: string;
-                        };
-                    };
-                };
-            };
-        };
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/admin/settings/plans": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    "application/json": {
-                        name: string;
-                        fee: number;
-                        /** @default true */
-                        isActive?: boolean;
-                        /** Format: uuid */
-                        id?: string;
                     };
                 };
             };

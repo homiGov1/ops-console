@@ -30,7 +30,6 @@ const columns: ColumnDef<SocietyRow>[] = [
   },
   { accessorKey: "status", header: "Status", cell: ({ row }) => <StatusBadge status={row.original.status} /> },
   { accessorKey: "joinCode", header: "Join code", cell: ({ row }) => <code className="rounded bg-muted px-1.5 py-0.5 text-xs">{row.original.joinCode}</code> },
-  { id: "plan", header: "Plan", accessorFn: (s) => s.plan?.name ?? "", cell: ({ row }) => row.original.plan?.name ?? "—" },
   {
     id: "pool",
     header: "Reserve used",
@@ -70,7 +69,7 @@ export function SocietiesView() {
     <>
       <PageHeader
         title="Societies"
-        description="Every society on homiGo, its plan and its secretary."
+        description="Every society on homiGo, its reserve and its secretary."
         actions={
           <Button render={<Link href="/societies/new" />}>
             <PlusIcon /> Register society

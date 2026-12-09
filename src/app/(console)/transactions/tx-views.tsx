@@ -182,7 +182,7 @@ export function InvoicesView({ children }: { children?: React.ReactNode }) {
   const { data: lk } = useLookups()
   return (
     <>
-      <PageHeader title="Society invoices" description="Monthly plan fee plus anything billed to the society." />
+      <PageHeader title="Society invoices" description="Anything billed to the society each month." />
       <ReadOnlyNote />
       <DataTable
         columns={invoiceColumns} data={data?.rows} total={data?.total} isLoading={isLoading} page={page} pageSize={50}
