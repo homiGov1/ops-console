@@ -349,6 +349,11 @@ export interface paths {
                                 kind: "resident_allowance" | "common_area" | "addon";
                                 /** @enum {string} */
                                 countingUnit: "visit" | "worker_day";
+                                /**
+                                 * @description per_resident = each resident has their own monthly free uses; society_shared = one monthly pool the whole society shares, booked by the secretary
+                                 * @enum {string}
+                                 */
+                                pooling: "per_resident" | "society_shared";
                             }[];
                             categories: {
                                 /** Format: uuid */
@@ -374,6 +379,11 @@ export interface paths {
                                     kind: "resident_allowance" | "common_area" | "addon";
                                     /** @enum {string} */
                                     countingUnit: "visit" | "worker_day";
+                                    /**
+                                     * @description per_resident = each resident has their own monthly free uses; society_shared = one monthly pool the whole society shares, booked by the secretary
+                                     * @enum {string}
+                                     */
+                                    pooling: "per_resident" | "society_shared";
                                 };
                                 items: {
                                     /** Format: uuid */
@@ -2421,6 +2431,11 @@ export interface paths {
                                     kind: "resident_allowance" | "common_area" | "addon";
                                     /** @enum {string} */
                                     countingUnit: "visit" | "worker_day";
+                                    /**
+                                     * @description per_resident = each resident has their own monthly free uses; society_shared = one monthly pool the whole society shares, booked by the secretary
+                                     * @enum {string}
+                                     */
+                                    pooling: "per_resident" | "society_shared";
                                 };
                                 /** @description Set by homiGo ops; 0 until set */
                                 total: number;
@@ -2560,10 +2575,10 @@ export interface paths {
                                 windowStart: string | null;
                                 windowEnd: string | null;
                                 /**
-                                 * @description society_pool = the secretary's reserve; resident_allowance = the resident's free uses; addon_pack = a paid monthly pack
+                                 * @description society_pool = the secretary's reserve; resident_allowance = the resident's own free uses; society_group_pool = the society's shared pool (Carpentry, mason & more), booked by the secretary; addon_pack = a paid monthly pack
                                  * @enum {string}
                                  */
-                                funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack";
+                                funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack" | "society_group_pool";
                                 price: number;
                                 coveredAmount: number;
                                 payableAmount: number;
@@ -2660,6 +2675,11 @@ export interface paths {
                                     kind: "resident_allowance" | "common_area" | "addon";
                                     /** @enum {string} */
                                     countingUnit: "visit" | "worker_day";
+                                    /**
+                                     * @description per_resident = each resident has their own monthly free uses; society_shared = one monthly pool the whole society shares, booked by the secretary
+                                     * @enum {string}
+                                     */
+                                    pooling: "per_resident" | "society_shared";
                                 };
                                 /** @description Set by homiGo ops; 0 until set */
                                 total: number;
@@ -2827,10 +2847,10 @@ export interface paths {
                                 windowStart: string | null;
                                 windowEnd: string | null;
                                 /**
-                                 * @description society_pool = the secretary's reserve; resident_allowance = the resident's free uses; addon_pack = a paid monthly pack
+                                 * @description society_pool = the secretary's reserve; resident_allowance = the resident's own free uses; society_group_pool = the society's shared pool (Carpentry, mason & more), booked by the secretary; addon_pack = a paid monthly pack
                                  * @enum {string}
                                  */
-                                funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack";
+                                funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack" | "society_group_pool";
                                 price: number;
                                 coveredAmount: number;
                                 payableAmount: number;
@@ -2927,10 +2947,10 @@ export interface paths {
                                 windowStart: string | null;
                                 windowEnd: string | null;
                                 /**
-                                 * @description society_pool = the secretary's reserve; resident_allowance = the resident's free uses; addon_pack = a paid monthly pack
+                                 * @description society_pool = the secretary's reserve; resident_allowance = the resident's own free uses; society_group_pool = the society's shared pool (Carpentry, mason & more), booked by the secretary; addon_pack = a paid monthly pack
                                  * @enum {string}
                                  */
-                                funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack";
+                                funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack" | "society_group_pool";
                                 price: number;
                                 coveredAmount: number;
                                 payableAmount: number;
@@ -2986,7 +3006,7 @@ export interface paths {
                         scheduledDate: string;
                         slotWindowId: number;
                         /**
-                         * @description A free use (Home repairs / Civil & carpentry), a monthly-pack visit (add-ons), or pay now. The server re-checks.
+                         * @description One of your own free uses (per-resident groups), a monthly-pack visit (add-ons), or pay now. Shared-pool services go through a request. The server re-checks.
                          * @enum {string}
                          */
                         payWith: "allowance" | "pack" | "self";
@@ -3067,10 +3087,10 @@ export interface paths {
                             windowStart: string | null;
                             windowEnd: string | null;
                             /**
-                             * @description society_pool = the secretary's reserve; resident_allowance = the resident's free uses; addon_pack = a paid monthly pack
+                             * @description society_pool = the secretary's reserve; resident_allowance = the resident's own free uses; society_group_pool = the society's shared pool (Carpentry, mason & more), booked by the secretary; addon_pack = a paid monthly pack
                              * @enum {string}
                              */
-                            funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack";
+                            funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack" | "society_group_pool";
                             price: number;
                             coveredAmount: number;
                             payableAmount: number;
@@ -3333,10 +3353,10 @@ export interface paths {
                             windowStart: string | null;
                             windowEnd: string | null;
                             /**
-                             * @description society_pool = the secretary's reserve; resident_allowance = the resident's free uses; addon_pack = a paid monthly pack
+                             * @description society_pool = the secretary's reserve; resident_allowance = the resident's own free uses; society_group_pool = the society's shared pool (Carpentry, mason & more), booked by the secretary; addon_pack = a paid monthly pack
                              * @enum {string}
                              */
-                            funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack";
+                            funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack" | "society_group_pool";
                             price: number;
                             coveredAmount: number;
                             payableAmount: number;
@@ -3546,15 +3566,27 @@ export interface paths {
                                 kind: "resident_allowance" | "common_area" | "addon";
                                 /** @enum {string} */
                                 countingUnit: "visit" | "worker_day";
+                                /**
+                                 * @description per_resident = each resident has their own monthly free uses; society_shared = one monthly pool the whole society shares, booked by the secretary
+                                 * @enum {string}
+                                 */
+                                pooling: "per_resident" | "society_shared";
                             };
                             /** @description Society price for the picked item (labour) */
                             price: number | null;
-                            /** @description Home repairs / Civil & carpentry only; remaining already counts open bookings waiting for a worker */
+                            /** @description Per-resident groups (Plumbing & electrical): the caller's own free uses; remaining already counts open bookings waiting for a worker */
                             allowance: {
                                 total: number;
                                 used: number;
                                 remaining: number;
                                 remainingAfter: number;
+                                resetsOn: string;
+                            } | null;
+                            /** @description Shared groups (Carpentry, mason & more): the society's pool, the same number in every flat */
+                            pool: {
+                                total: number;
+                                used: number;
+                                remaining: number;
                                 resetsOn: string;
                             } | null;
                             /** @description Add-ons covered by a paid monthly pack */
@@ -3568,17 +3600,19 @@ export interface paths {
                             } | null;
                             reserveRemaining: number;
                             options: {
-                                /** @description Book with a free use */
+                                /** @description Book with one of your own free uses */
                                 allowance: boolean;
+                                /** @description Secretary, own flat: book from the society's shared pool */
+                                pool: boolean;
                                 /** @description Book against the monthly pack (₹0) */
                                 pack: boolean;
-                                /** @description Out of free uses and the reserve has visits: send a request */
+                                /** @description Send the secretary a request: shared groups while the pool has uses; per-resident groups once your own are gone and the reserve or a pool has some */
                                 askSecretary: boolean;
                                 /** @description Pay now */
                                 self: boolean;
                             };
                             /** @enum {string|null} */
-                            recommended: "allowance" | "pack" | "askSecretary" | "self" | null;
+                            recommended: "allowance" | "pool" | "pack" | "askSecretary" | "self" | null;
                             /** @description Common-area services: only the secretary books these */
                             secretaryOnly: boolean;
                         };
@@ -3740,10 +3774,10 @@ export interface paths {
                             windowStart: string | null;
                             windowEnd: string | null;
                             /**
-                             * @description society_pool = the secretary's reserve; resident_allowance = the resident's free uses; addon_pack = a paid monthly pack
+                             * @description society_pool = the secretary's reserve; resident_allowance = the resident's own free uses; society_group_pool = the society's shared pool (Carpentry, mason & more), booked by the secretary; addon_pack = a paid monthly pack
                              * @enum {string}
                              */
-                            funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack";
+                            funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack" | "society_group_pool";
                             price: number;
                             coveredAmount: number;
                             payableAmount: number;
@@ -4116,10 +4150,10 @@ export interface paths {
                             windowStart: string | null;
                             windowEnd: string | null;
                             /**
-                             * @description society_pool = the secretary's reserve; resident_allowance = the resident's free uses; addon_pack = a paid monthly pack
+                             * @description society_pool = the secretary's reserve; resident_allowance = the resident's own free uses; society_group_pool = the society's shared pool (Carpentry, mason & more), booked by the secretary; addon_pack = a paid monthly pack
                              * @enum {string}
                              */
-                            funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack";
+                            funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack" | "society_group_pool";
                             price: number;
                             coveredAmount: number;
                             payableAmount: number;
@@ -4392,10 +4426,10 @@ export interface paths {
                             windowStart: string | null;
                             windowEnd: string | null;
                             /**
-                             * @description society_pool = the secretary's reserve; resident_allowance = the resident's free uses; addon_pack = a paid monthly pack
+                             * @description society_pool = the secretary's reserve; resident_allowance = the resident's own free uses; society_group_pool = the society's shared pool (Carpentry, mason & more), booked by the secretary; addon_pack = a paid monthly pack
                              * @enum {string}
                              */
-                            funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack";
+                            funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack" | "society_group_pool";
                             price: number;
                             coveredAmount: number;
                             payableAmount: number;
@@ -4661,10 +4695,10 @@ export interface paths {
                             windowStart: string | null;
                             windowEnd: string | null;
                             /**
-                             * @description society_pool = the secretary's reserve; resident_allowance = the resident's free uses; addon_pack = a paid monthly pack
+                             * @description society_pool = the secretary's reserve; resident_allowance = the resident's own free uses; society_group_pool = the society's shared pool (Carpentry, mason & more), booked by the secretary; addon_pack = a paid monthly pack
                              * @enum {string}
                              */
-                            funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack";
+                            funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack" | "society_group_pool";
                             price: number;
                             coveredAmount: number;
                             payableAmount: number;
@@ -4942,10 +4976,10 @@ export interface paths {
                             windowStart: string | null;
                             windowEnd: string | null;
                             /**
-                             * @description society_pool = the secretary's reserve; resident_allowance = the resident's free uses; addon_pack = a paid monthly pack
+                             * @description society_pool = the secretary's reserve; resident_allowance = the resident's own free uses; society_group_pool = the society's shared pool (Carpentry, mason & more), booked by the secretary; addon_pack = a paid monthly pack
                              * @enum {string}
                              */
-                            funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack";
+                            funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack" | "society_group_pool";
                             price: number;
                             coveredAmount: number;
                             payableAmount: number;
@@ -5249,10 +5283,10 @@ export interface paths {
                             windowStart: string | null;
                             windowEnd: string | null;
                             /**
-                             * @description society_pool = the secretary's reserve; resident_allowance = the resident's free uses; addon_pack = a paid monthly pack
+                             * @description society_pool = the secretary's reserve; resident_allowance = the resident's own free uses; society_group_pool = the society's shared pool (Carpentry, mason & more), booked by the secretary; addon_pack = a paid monthly pack
                              * @enum {string}
                              */
-                            funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack";
+                            funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack" | "society_group_pool";
                             price: number;
                             coveredAmount: number;
                             payableAmount: number;
@@ -5525,10 +5559,10 @@ export interface paths {
                             windowStart: string | null;
                             windowEnd: string | null;
                             /**
-                             * @description society_pool = the secretary's reserve; resident_allowance = the resident's free uses; addon_pack = a paid monthly pack
+                             * @description society_pool = the secretary's reserve; resident_allowance = the resident's own free uses; society_group_pool = the society's shared pool (Carpentry, mason & more), booked by the secretary; addon_pack = a paid monthly pack
                              * @enum {string}
                              */
-                            funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack";
+                            funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack" | "society_group_pool";
                             price: number;
                             coveredAmount: number;
                             payableAmount: number;
@@ -5804,10 +5838,10 @@ export interface paths {
                             windowStart: string | null;
                             windowEnd: string | null;
                             /**
-                             * @description society_pool = the secretary's reserve; resident_allowance = the resident's free uses; addon_pack = a paid monthly pack
+                             * @description society_pool = the secretary's reserve; resident_allowance = the resident's own free uses; society_group_pool = the society's shared pool (Carpentry, mason & more), booked by the secretary; addon_pack = a paid monthly pack
                              * @enum {string}
                              */
-                            funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack";
+                            funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack" | "society_group_pool";
                             price: number;
                             coveredAmount: number;
                             payableAmount: number;
@@ -6196,10 +6230,10 @@ export interface paths {
                                 windowStart: string | null;
                                 windowEnd: string | null;
                                 /**
-                                 * @description society_pool = the secretary's reserve; resident_allowance = the resident's free uses; addon_pack = a paid monthly pack
+                                 * @description society_pool = the secretary's reserve; resident_allowance = the resident's own free uses; society_group_pool = the society's shared pool (Carpentry, mason & more), booked by the secretary; addon_pack = a paid monthly pack
                                  * @enum {string}
                                  */
-                                funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack";
+                                funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack" | "society_group_pool";
                                 price: number;
                                 coveredAmount: number;
                                 payableAmount: number;
@@ -6456,6 +6490,11 @@ export interface paths {
                             group: {
                                 slug: string;
                                 name: string;
+                                /**
+                                 * @description per_resident = each resident has their own monthly free uses; society_shared = one monthly pool the whole society shares, booked by the secretary
+                                 * @enum {string}
+                                 */
+                                pooling: "per_resident" | "society_shared";
                             } | null;
                             item: {
                                 /** Format: uuid */
@@ -6474,6 +6513,15 @@ export interface paths {
                              * @description The booking the secretary made for it
                              */
                             bookingId: string | null;
+                            /** @description Booked: the society reserve or a shared pool paid for it */
+                            paidFrom: {
+                                /** @enum {string} */
+                                source: "reserve" | "pool";
+                                pool: {
+                                    slug: string;
+                                    name: string;
+                                } | null;
+                            } | null;
                             createdAt: string;
                             resident: {
                                 /** Format: uuid */
@@ -6501,7 +6549,7 @@ export interface paths {
             };
         };
         put?: never;
-        /** Ask the secretary to book from the society reserve (only when this group’s free uses are 0 and the reserve has visits) */
+        /** Ask the secretary for a free booking: Carpentry & more while the shared pool has uses; Plumbing & electrical once your own are gone and the reserve or a pool has some */
         post: {
             parameters: {
                 query?: never;
@@ -6547,6 +6595,11 @@ export interface paths {
                             group: {
                                 slug: string;
                                 name: string;
+                                /**
+                                 * @description per_resident = each resident has their own monthly free uses; society_shared = one monthly pool the whole society shares, booked by the secretary
+                                 * @enum {string}
+                                 */
+                                pooling: "per_resident" | "society_shared";
                             } | null;
                             item: {
                                 /** Format: uuid */
@@ -6565,6 +6618,15 @@ export interface paths {
                              * @description The booking the secretary made for it
                              */
                             bookingId: string | null;
+                            /** @description Booked: the society reserve or a shared pool paid for it */
+                            paidFrom: {
+                                /** @enum {string} */
+                                source: "reserve" | "pool";
+                                pool: {
+                                    slug: string;
+                                    name: string;
+                                } | null;
+                            } | null;
                             createdAt: string;
                             resident: {
                                 /** Format: uuid */
@@ -6664,6 +6726,11 @@ export interface paths {
                             group: {
                                 slug: string;
                                 name: string;
+                                /**
+                                 * @description per_resident = each resident has their own monthly free uses; society_shared = one monthly pool the whole society shares, booked by the secretary
+                                 * @enum {string}
+                                 */
+                                pooling: "per_resident" | "society_shared";
                             } | null;
                             item: {
                                 /** Format: uuid */
@@ -6682,6 +6749,15 @@ export interface paths {
                              * @description The booking the secretary made for it
                              */
                             bookingId: string | null;
+                            /** @description Booked: the society reserve or a shared pool paid for it */
+                            paidFrom: {
+                                /** @enum {string} */
+                                source: "reserve" | "pool";
+                                pool: {
+                                    slug: string;
+                                    name: string;
+                                } | null;
+                            } | null;
                             createdAt: string;
                             resident: {
                                 /** Format: uuid */
@@ -6786,6 +6862,11 @@ export interface paths {
                             group: {
                                 slug: string;
                                 name: string;
+                                /**
+                                 * @description per_resident = each resident has their own monthly free uses; society_shared = one monthly pool the whole society shares, booked by the secretary
+                                 * @enum {string}
+                                 */
+                                pooling: "per_resident" | "society_shared";
                             } | null;
                             item: {
                                 /** Format: uuid */
@@ -6804,6 +6885,15 @@ export interface paths {
                              * @description The booking the secretary made for it
                              */
                             bookingId: string | null;
+                            /** @description Booked: the society reserve or a shared pool paid for it */
+                            paidFrom: {
+                                /** @enum {string} */
+                                source: "reserve" | "pool";
+                                pool: {
+                                    slug: string;
+                                    name: string;
+                                } | null;
+                            } | null;
                             createdAt: string;
                             resident: {
                                 /** Format: uuid */
@@ -8789,6 +8879,29 @@ export interface paths {
                                 /** @description Date the reserve refills (exclusive end of the month) */
                                 resetsOn: string;
                             } | null;
+                            /** @description This month: your own free uses for per-resident groups (only with a flat linked) and the society's shared pools */
+                            freeUses: {
+                                group: {
+                                    /** Format: uuid */
+                                    id: string;
+                                    slug: string;
+                                    name: string;
+                                    /** @enum {string} */
+                                    kind: "resident_allowance" | "common_area" | "addon";
+                                    /** @enum {string} */
+                                    countingUnit: "visit" | "worker_day";
+                                    /**
+                                     * @description per_resident = each resident has their own monthly free uses; society_shared = one monthly pool the whole society shares, booked by the secretary
+                                     * @enum {string}
+                                     */
+                                    pooling: "per_resident" | "society_shared";
+                                };
+                                /** @description Set by homiGo ops; 0 until set */
+                                total: number;
+                                used: number;
+                                remaining: number;
+                                resetsOn: string;
+                            }[];
                             /** @description Residents waiting to join */
                             pendingRequests: number;
                             /** @description Residents asking for a booking from the reserve */
@@ -8862,10 +8975,10 @@ export interface paths {
                                 windowStart: string | null;
                                 windowEnd: string | null;
                                 /**
-                                 * @description society_pool = the secretary's reserve; resident_allowance = the resident's free uses; addon_pack = a paid monthly pack
+                                 * @description society_pool = the secretary's reserve; resident_allowance = the resident's own free uses; society_group_pool = the society's shared pool (Carpentry, mason & more), booked by the secretary; addon_pack = a paid monthly pack
                                  * @enum {string}
                                  */
-                                funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack";
+                                funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack" | "society_group_pool";
                                 price: number;
                                 coveredAmount: number;
                                 payableAmount: number;
@@ -8999,15 +9112,27 @@ export interface paths {
                                 kind: "resident_allowance" | "common_area" | "addon";
                                 /** @enum {string} */
                                 countingUnit: "visit" | "worker_day";
+                                /**
+                                 * @description per_resident = each resident has their own monthly free uses; society_shared = one monthly pool the whole society shares, booked by the secretary
+                                 * @enum {string}
+                                 */
+                                pooling: "per_resident" | "society_shared";
                             };
                             /** @description Society price for the picked item (labour) */
                             price: number | null;
-                            /** @description Home repairs / Civil & carpentry only; remaining already counts open bookings waiting for a worker */
+                            /** @description Per-resident groups (Plumbing & electrical): the caller's own free uses; remaining already counts open bookings waiting for a worker */
                             allowance: {
                                 total: number;
                                 used: number;
                                 remaining: number;
                                 remainingAfter: number;
+                                resetsOn: string;
+                            } | null;
+                            /** @description Shared groups (Carpentry, mason & more): the society's pool, the same number in every flat */
+                            pool: {
+                                total: number;
+                                used: number;
+                                remaining: number;
                                 resetsOn: string;
                             } | null;
                             /** @description Add-ons covered by a paid monthly pack */
@@ -9021,17 +9146,19 @@ export interface paths {
                             } | null;
                             reserveRemaining: number;
                             options: {
-                                /** @description Book with a free use */
+                                /** @description Book with one of your own free uses */
                                 allowance: boolean;
+                                /** @description Secretary, own flat: book from the society's shared pool */
+                                pool: boolean;
                                 /** @description Book against the monthly pack (₹0) */
                                 pack: boolean;
-                                /** @description Out of free uses and the reserve has visits: send a request */
+                                /** @description Send the secretary a request: shared groups while the pool has uses; per-resident groups once your own are gone and the reserve or a pool has some */
                                 askSecretary: boolean;
                                 /** @description Pay now */
                                 self: boolean;
                             };
                             /** @enum {string|null} */
-                            recommended: "allowance" | "pack" | "askSecretary" | "self" | null;
+                            recommended: "allowance" | "pool" | "pack" | "askSecretary" | "self" | null;
                             /** @description Common-area services: only the secretary books these */
                             secretaryOnly: boolean;
                         };
@@ -10578,10 +10705,10 @@ export interface paths {
                             windowStart: string | null;
                             windowEnd: string | null;
                             /**
-                             * @description society_pool = the secretary's reserve; resident_allowance = the resident's free uses; addon_pack = a paid monthly pack
+                             * @description society_pool = the secretary's reserve; resident_allowance = the resident's own free uses; society_group_pool = the society's shared pool (Carpentry, mason & more), booked by the secretary; addon_pack = a paid monthly pack
                              * @enum {string}
                              */
-                            funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack";
+                            funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack" | "society_group_pool";
                             price: number;
                             coveredAmount: number;
                             payableAmount: number;
@@ -10859,10 +10986,10 @@ export interface paths {
                             windowStart: string | null;
                             windowEnd: string | null;
                             /**
-                             * @description society_pool = the secretary's reserve; resident_allowance = the resident's free uses; addon_pack = a paid monthly pack
+                             * @description society_pool = the secretary's reserve; resident_allowance = the resident's own free uses; society_group_pool = the society's shared pool (Carpentry, mason & more), booked by the secretary; addon_pack = a paid monthly pack
                              * @enum {string}
                              */
-                            funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack";
+                            funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack" | "society_group_pool";
                             price: number;
                             coveredAmount: number;
                             payableAmount: number;
@@ -11095,14 +11222,19 @@ export interface paths {
                         slotWindowId: number;
                         /**
                          * Format: uuid
-                         * @description Booking a resident’s request: target, resident and reserve funding come from it
+                         * @description Approving a resident’s request: target and resident come from it; pay with reserve or pool
                          */
                         serviceRequestId?: string;
                         /**
-                         * @description reserve = society reserve; allowance / pack = your own free uses or monthly pack (your flat only); self = pay now
+                         * @description reserve = society reserve; pool = the society's shared pool; allowance / pack = your own free uses or monthly pack (your flat only); self = pay now
                          * @enum {string}
                          */
-                        payWith: "reserve" | "allowance" | "pack" | "self";
+                        payWith: "reserve" | "pool" | "allowance" | "pack" | "self";
+                        /**
+                         * Format: uuid
+                         * @description payWith pool for a service outside the shared group (an exchange): which pool pays
+                         */
+                        poolGroupId?: string;
                     };
                 };
             };
@@ -11180,10 +11312,10 @@ export interface paths {
                             windowStart: string | null;
                             windowEnd: string | null;
                             /**
-                             * @description society_pool = the secretary's reserve; resident_allowance = the resident's free uses; addon_pack = a paid monthly pack
+                             * @description society_pool = the secretary's reserve; resident_allowance = the resident's own free uses; society_group_pool = the society's shared pool (Carpentry, mason & more), booked by the secretary; addon_pack = a paid monthly pack
                              * @enum {string}
                              */
-                            funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack";
+                            funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack" | "society_group_pool";
                             price: number;
                             coveredAmount: number;
                             payableAmount: number;
@@ -11459,10 +11591,10 @@ export interface paths {
                             windowStart: string | null;
                             windowEnd: string | null;
                             /**
-                             * @description society_pool = the secretary's reserve; resident_allowance = the resident's free uses; addon_pack = a paid monthly pack
+                             * @description society_pool = the secretary's reserve; resident_allowance = the resident's own free uses; society_group_pool = the society's shared pool (Carpentry, mason & more), booked by the secretary; addon_pack = a paid monthly pack
                              * @enum {string}
                              */
-                            funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack";
+                            funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack" | "society_group_pool";
                             price: number;
                             coveredAmount: number;
                             payableAmount: number;
@@ -11748,10 +11880,10 @@ export interface paths {
                             windowStart: string | null;
                             windowEnd: string | null;
                             /**
-                             * @description society_pool = the secretary's reserve; resident_allowance = the resident's free uses; addon_pack = a paid monthly pack
+                             * @description society_pool = the secretary's reserve; resident_allowance = the resident's own free uses; society_group_pool = the society's shared pool (Carpentry, mason & more), booked by the secretary; addon_pack = a paid monthly pack
                              * @enum {string}
                              */
-                            funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack";
+                            funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack" | "society_group_pool";
                             price: number;
                             coveredAmount: number;
                             payableAmount: number;
@@ -12037,10 +12169,10 @@ export interface paths {
                             windowStart: string | null;
                             windowEnd: string | null;
                             /**
-                             * @description society_pool = the secretary's reserve; resident_allowance = the resident's free uses; addon_pack = a paid monthly pack
+                             * @description society_pool = the secretary's reserve; resident_allowance = the resident's own free uses; society_group_pool = the society's shared pool (Carpentry, mason & more), booked by the secretary; addon_pack = a paid monthly pack
                              * @enum {string}
                              */
-                            funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack";
+                            funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack" | "society_group_pool";
                             price: number;
                             coveredAmount: number;
                             payableAmount: number;
@@ -12267,6 +12399,11 @@ export interface paths {
                             group: {
                                 slug: string;
                                 name: string;
+                                /**
+                                 * @description per_resident = each resident has their own monthly free uses; society_shared = one monthly pool the whole society shares, booked by the secretary
+                                 * @enum {string}
+                                 */
+                                pooling: "per_resident" | "society_shared";
                             } | null;
                             item: {
                                 /** Format: uuid */
@@ -12285,6 +12422,15 @@ export interface paths {
                              * @description The booking the secretary made for it
                              */
                             bookingId: string | null;
+                            /** @description Booked: the society reserve or a shared pool paid for it */
+                            paidFrom: {
+                                /** @enum {string} */
+                                source: "reserve" | "pool";
+                                pool: {
+                                    slug: string;
+                                    name: string;
+                                } | null;
+                            } | null;
                             createdAt: string;
                             resident: {
                                 /** Format: uuid */
@@ -12399,6 +12545,11 @@ export interface paths {
                             group: {
                                 slug: string;
                                 name: string;
+                                /**
+                                 * @description per_resident = each resident has their own monthly free uses; society_shared = one monthly pool the whole society shares, booked by the secretary
+                                 * @enum {string}
+                                 */
+                                pooling: "per_resident" | "society_shared";
                             } | null;
                             item: {
                                 /** Format: uuid */
@@ -12417,6 +12568,15 @@ export interface paths {
                              * @description The booking the secretary made for it
                              */
                             bookingId: string | null;
+                            /** @description Booked: the society reserve or a shared pool paid for it */
+                            paidFrom: {
+                                /** @enum {string} */
+                                source: "reserve" | "pool";
+                                pool: {
+                                    slug: string;
+                                    name: string;
+                                } | null;
+                            } | null;
                             createdAt: string;
                             resident: {
                                 /** Format: uuid */
@@ -12425,7 +12585,7 @@ export interface paths {
                                 phone: string | null;
                                 unitLabel: string;
                             };
-                            /** @description The resident’s free uses in this group this month */
+                            /** @description The resident’s own free uses in this group this month (per-resident groups) */
                             allowance: {
                                 total: number;
                                 used: number;
@@ -12438,6 +12598,29 @@ export interface paths {
                                 /** @description Date the reserve refills (exclusive end of the month) */
                                 resetsOn: string;
                             } | null;
+                            /** @description The society's shared pools this month. A shared-group request is paid from its own pool; a per-resident one from the reserve or any pool (exchange) */
+                            pools: {
+                                group: {
+                                    /** Format: uuid */
+                                    id: string;
+                                    slug: string;
+                                    name: string;
+                                    /** @enum {string} */
+                                    kind: "resident_allowance" | "common_area" | "addon";
+                                    /** @enum {string} */
+                                    countingUnit: "visit" | "worker_day";
+                                    /**
+                                     * @description per_resident = each resident has their own monthly free uses; society_shared = one monthly pool the whole society shares, booked by the secretary
+                                     * @enum {string}
+                                     */
+                                    pooling: "per_resident" | "society_shared";
+                                };
+                                /** @description Set by homiGo ops; 0 until set */
+                                total: number;
+                                used: number;
+                                remaining: number;
+                                resetsOn: string;
+                            }[];
                         };
                     };
                 };
@@ -12555,6 +12738,11 @@ export interface paths {
                             group: {
                                 slug: string;
                                 name: string;
+                                /**
+                                 * @description per_resident = each resident has their own monthly free uses; society_shared = one monthly pool the whole society shares, booked by the secretary
+                                 * @enum {string}
+                                 */
+                                pooling: "per_resident" | "society_shared";
                             } | null;
                             item: {
                                 /** Format: uuid */
@@ -12573,6 +12761,15 @@ export interface paths {
                              * @description The booking the secretary made for it
                              */
                             bookingId: string | null;
+                            /** @description Booked: the society reserve or a shared pool paid for it */
+                            paidFrom: {
+                                /** @enum {string} */
+                                source: "reserve" | "pool";
+                                pool: {
+                                    slug: string;
+                                    name: string;
+                                } | null;
+                            } | null;
                             createdAt: string;
                             resident: {
                                 /** Format: uuid */
@@ -12581,7 +12778,7 @@ export interface paths {
                                 phone: string | null;
                                 unitLabel: string;
                             };
-                            /** @description The resident’s free uses in this group this month */
+                            /** @description The resident’s own free uses in this group this month (per-resident groups) */
                             allowance: {
                                 total: number;
                                 used: number;
@@ -12594,6 +12791,29 @@ export interface paths {
                                 /** @description Date the reserve refills (exclusive end of the month) */
                                 resetsOn: string;
                             } | null;
+                            /** @description The society's shared pools this month. A shared-group request is paid from its own pool; a per-resident one from the reserve or any pool (exchange) */
+                            pools: {
+                                group: {
+                                    /** Format: uuid */
+                                    id: string;
+                                    slug: string;
+                                    name: string;
+                                    /** @enum {string} */
+                                    kind: "resident_allowance" | "common_area" | "addon";
+                                    /** @enum {string} */
+                                    countingUnit: "visit" | "worker_day";
+                                    /**
+                                     * @description per_resident = each resident has their own monthly free uses; society_shared = one monthly pool the whole society shares, booked by the secretary
+                                     * @enum {string}
+                                     */
+                                    pooling: "per_resident" | "society_shared";
+                                };
+                                /** @description Set by homiGo ops; 0 until set */
+                                total: number;
+                                used: number;
+                                remaining: number;
+                                resetsOn: string;
+                            }[];
                         };
                     };
                 };
@@ -17014,6 +17234,11 @@ export interface paths {
                             kind: "resident_allowance" | "common_area" | "addon";
                             /** @enum {string} */
                             countingUnit: "visit" | "worker_day";
+                            /**
+                             * @description per_resident = each resident has their own monthly free uses; society_shared = one monthly pool the whole society shares, booked by the secretary
+                             * @enum {string}
+                             */
+                            pooling: "per_resident" | "society_shared";
                             isActive: boolean;
                             categories: {
                                 /** Format: uuid */
@@ -17132,6 +17357,11 @@ export interface paths {
                                 kind: "resident_allowance" | "common_area" | "addon";
                                 /** @enum {string} */
                                 countingUnit: "visit" | "worker_day";
+                                /**
+                                 * @description per_resident = each resident has their own monthly free uses; society_shared = one monthly pool the whole society shares, booked by the secretary
+                                 * @enum {string}
+                                 */
+                                pooling: "per_resident" | "society_shared";
                             }[];
                             services: {
                                 /** Format: uuid */
@@ -17167,6 +17397,11 @@ export interface paths {
                                     kind: "resident_allowance" | "common_area" | "addon";
                                     /** @enum {string} */
                                     countingUnit: "visit" | "worker_day";
+                                    /**
+                                     * @description per_resident = each resident has their own monthly free uses; society_shared = one monthly pool the whole society shares, booked by the secretary
+                                     * @enum {string}
+                                     */
+                                    pooling: "per_resident" | "society_shared";
                                 };
                                 /** @description Per resident this month (0 until set) */
                                 monthly: number;
@@ -17174,6 +17409,34 @@ export interface paths {
                                 scheduled: {
                                     monthly: number;
                                     effectiveFrom: string;
+                                } | null;
+                            }[];
+                            pools: {
+                                group: {
+                                    /** Format: uuid */
+                                    id: string;
+                                    slug: string;
+                                    name: string;
+                                    /** @enum {string} */
+                                    kind: "resident_allowance" | "common_area" | "addon";
+                                    /** @enum {string} */
+                                    countingUnit: "visit" | "worker_day";
+                                    /**
+                                     * @description per_resident = each resident has their own monthly free uses; society_shared = one monthly pool the whole society shares, booked by the secretary
+                                     * @enum {string}
+                                     */
+                                    pooling: "per_resident" | "society_shared";
+                                };
+                                /** @description For the whole society this month (0 until set) */
+                                monthly: number;
+                                set: boolean;
+                                scheduled: {
+                                    monthly: number;
+                                    effectiveFrom: string;
+                                } | null;
+                                thisMonth: {
+                                    total: number;
+                                    used: number;
                                 } | null;
                             }[];
                             reservePool: number;
@@ -17268,7 +17531,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Services opted, prices, free uses per group and reserve */
+        /** Services opted, prices, free uses per resident, shared pools and reserve */
         get: {
             parameters: {
                 query?: never;
@@ -17296,6 +17559,11 @@ export interface paths {
                                 kind: "resident_allowance" | "common_area" | "addon";
                                 /** @enum {string} */
                                 countingUnit: "visit" | "worker_day";
+                                /**
+                                 * @description per_resident = each resident has their own monthly free uses; society_shared = one monthly pool the whole society shares, booked by the secretary
+                                 * @enum {string}
+                                 */
+                                pooling: "per_resident" | "society_shared";
                             }[];
                             services: {
                                 /** Format: uuid */
@@ -17331,6 +17599,11 @@ export interface paths {
                                     kind: "resident_allowance" | "common_area" | "addon";
                                     /** @enum {string} */
                                     countingUnit: "visit" | "worker_day";
+                                    /**
+                                     * @description per_resident = each resident has their own monthly free uses; society_shared = one monthly pool the whole society shares, booked by the secretary
+                                     * @enum {string}
+                                     */
+                                    pooling: "per_resident" | "society_shared";
                                 };
                                 /** @description Per resident this month (0 until set) */
                                 monthly: number;
@@ -17338,6 +17611,34 @@ export interface paths {
                                 scheduled: {
                                     monthly: number;
                                     effectiveFrom: string;
+                                } | null;
+                            }[];
+                            pools: {
+                                group: {
+                                    /** Format: uuid */
+                                    id: string;
+                                    slug: string;
+                                    name: string;
+                                    /** @enum {string} */
+                                    kind: "resident_allowance" | "common_area" | "addon";
+                                    /** @enum {string} */
+                                    countingUnit: "visit" | "worker_day";
+                                    /**
+                                     * @description per_resident = each resident has their own monthly free uses; society_shared = one monthly pool the whole society shares, booked by the secretary
+                                     * @enum {string}
+                                     */
+                                    pooling: "per_resident" | "society_shared";
+                                };
+                                /** @description For the whole society this month (0 until set) */
+                                monthly: number;
+                                set: boolean;
+                                scheduled: {
+                                    monthly: number;
+                                    effectiveFrom: string;
+                                } | null;
+                                thisMonth: {
+                                    total: number;
+                                    used: number;
                                 } | null;
                             }[];
                             reservePool: number;
@@ -17417,7 +17718,7 @@ export interface paths {
                 };
             };
         };
-        /** Set any of: services opted, prices, free uses per group, reserve (send only what changes) */
+        /** Set any of: services opted, prices, free uses per resident, shared pools, reserve (send only what changes) */
         put: {
             parameters: {
                 query?: never;
@@ -17438,8 +17739,14 @@ export interface paths {
                             serviceItemId: string;
                             price: number;
                         }[];
-                        /** @description Free uses per resident per month, for Home repairs and Civil & carpentry */
+                        /** @description Free uses per resident per month, for per-resident groups (Plumbing & electrical) */
                         allowances?: {
+                            /** Format: uuid */
+                            groupId: string;
+                            monthly: number;
+                        }[];
+                        /** @description Free uses the whole society shares per month, for shared groups (Carpentry, mason & more) */
+                        pools?: {
                             /** Format: uuid */
                             groupId: string;
                             monthly: number;
@@ -17448,7 +17755,7 @@ export interface paths {
                         reservePool?: number;
                         /**
                          * Format: date
-                         * @description Free uses: from this month (default); prices: from today (default)
+                         * @description Free uses and pools: from this month (default); prices: from today (default)
                          */
                         effectiveFrom?: string;
                     };
@@ -17471,6 +17778,11 @@ export interface paths {
                                 kind: "resident_allowance" | "common_area" | "addon";
                                 /** @enum {string} */
                                 countingUnit: "visit" | "worker_day";
+                                /**
+                                 * @description per_resident = each resident has their own monthly free uses; society_shared = one monthly pool the whole society shares, booked by the secretary
+                                 * @enum {string}
+                                 */
+                                pooling: "per_resident" | "society_shared";
                             }[];
                             services: {
                                 /** Format: uuid */
@@ -17506,6 +17818,11 @@ export interface paths {
                                     kind: "resident_allowance" | "common_area" | "addon";
                                     /** @enum {string} */
                                     countingUnit: "visit" | "worker_day";
+                                    /**
+                                     * @description per_resident = each resident has their own monthly free uses; society_shared = one monthly pool the whole society shares, booked by the secretary
+                                     * @enum {string}
+                                     */
+                                    pooling: "per_resident" | "society_shared";
                                 };
                                 /** @description Per resident this month (0 until set) */
                                 monthly: number;
@@ -17513,6 +17830,34 @@ export interface paths {
                                 scheduled: {
                                     monthly: number;
                                     effectiveFrom: string;
+                                } | null;
+                            }[];
+                            pools: {
+                                group: {
+                                    /** Format: uuid */
+                                    id: string;
+                                    slug: string;
+                                    name: string;
+                                    /** @enum {string} */
+                                    kind: "resident_allowance" | "common_area" | "addon";
+                                    /** @enum {string} */
+                                    countingUnit: "visit" | "worker_day";
+                                    /**
+                                     * @description per_resident = each resident has their own monthly free uses; society_shared = one monthly pool the whole society shares, booked by the secretary
+                                     * @enum {string}
+                                     */
+                                    pooling: "per_resident" | "society_shared";
+                                };
+                                /** @description For the whole society this month (0 until set) */
+                                monthly: number;
+                                set: boolean;
+                                scheduled: {
+                                    monthly: number;
+                                    effectiveFrom: string;
+                                } | null;
+                                thisMonth: {
+                                    total: number;
+                                    used: number;
                                 } | null;
                             }[];
                             reservePool: number;
@@ -17766,6 +18111,11 @@ export interface paths {
                                 kind: "resident_allowance" | "common_area" | "addon";
                                 /** @enum {string} */
                                 countingUnit: "visit" | "worker_day";
+                                /**
+                                 * @description per_resident = each resident has their own monthly free uses; society_shared = one monthly pool the whole society shares, booked by the secretary
+                                 * @enum {string}
+                                 */
+                                pooling: "per_resident" | "society_shared";
                             };
                             societyDefault: number;
                             override: {
@@ -17885,6 +18235,11 @@ export interface paths {
                                 kind: "resident_allowance" | "common_area" | "addon";
                                 /** @enum {string} */
                                 countingUnit: "visit" | "worker_day";
+                                /**
+                                 * @description per_resident = each resident has their own monthly free uses; society_shared = one monthly pool the whole society shares, booked by the secretary
+                                 * @enum {string}
+                                 */
+                                pooling: "per_resident" | "society_shared";
                             };
                             societyDefault: number;
                             override: {
@@ -18658,8 +19013,8 @@ export interface paths {
                     kind?: "standard" | "emergency";
                     societyId?: string;
                     workerId?: string;
-                    /** @description society_pool = the secretary's reserve; resident_allowance = the resident's free uses; addon_pack = a paid monthly pack */
-                    funding?: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack";
+                    /** @description society_pool = the secretary's reserve; resident_allowance = the resident's own free uses; society_group_pool = the society's shared pool (Carpentry, mason & more), booked by the secretary; addon_pack = a paid monthly pack */
+                    funding?: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack" | "society_group_pool";
                     /** @description Created on/after (YYYY-MM-DD) */
                     from?: string;
                     /** @description Created on/before (YYYY-MM-DD) */
@@ -18749,10 +19104,10 @@ export interface paths {
                                 windowStart: string | null;
                                 windowEnd: string | null;
                                 /**
-                                 * @description society_pool = the secretary's reserve; resident_allowance = the resident's free uses; addon_pack = a paid monthly pack
+                                 * @description society_pool = the secretary's reserve; resident_allowance = the resident's own free uses; society_group_pool = the society's shared pool (Carpentry, mason & more), booked by the secretary; addon_pack = a paid monthly pack
                                  * @enum {string}
                                  */
-                                funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack";
+                                funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack" | "society_group_pool";
                                 price: number;
                                 coveredAmount: number;
                                 payableAmount: number;
@@ -18956,10 +19311,10 @@ export interface paths {
                             windowStart: string | null;
                             windowEnd: string | null;
                             /**
-                             * @description society_pool = the secretary's reserve; resident_allowance = the resident's free uses; addon_pack = a paid monthly pack
+                             * @description society_pool = the secretary's reserve; resident_allowance = the resident's own free uses; society_group_pool = the society's shared pool (Carpentry, mason & more), booked by the secretary; addon_pack = a paid monthly pack
                              * @enum {string}
                              */
-                            funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack";
+                            funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack" | "society_group_pool";
                             price: number;
                             coveredAmount: number;
                             payableAmount: number;
@@ -19165,10 +19520,10 @@ export interface paths {
                                 windowStart: string | null;
                                 windowEnd: string | null;
                                 /**
-                                 * @description society_pool = the secretary's reserve; resident_allowance = the resident's free uses; addon_pack = a paid monthly pack
+                                 * @description society_pool = the secretary's reserve; resident_allowance = the resident's own free uses; society_group_pool = the society's shared pool (Carpentry, mason & more), booked by the secretary; addon_pack = a paid monthly pack
                                  * @enum {string}
                                  */
-                                funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack";
+                                funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack" | "society_group_pool";
                                 price: number;
                                 coveredAmount: number;
                                 payableAmount: number;
@@ -20053,7 +20408,7 @@ export interface paths {
                             fullName: string;
                             phone: string;
                         };
-                        /** @description Wizard: services opted, prices, free uses per resident per group, reserve. All typed by ops; nothing is defaulted */
+                        /** @description Wizard: services opted, prices, free uses per resident, shared pools, reserve. All typed by ops; nothing is defaulted */
                         config?: {
                             services?: string[];
                             prices?: {
@@ -20062,6 +20417,11 @@ export interface paths {
                                 price: number;
                             }[];
                             allowances?: {
+                                /** Format: uuid */
+                                groupId: string;
+                                monthly: number;
+                            }[];
+                            pools?: {
                                 /** Format: uuid */
                                 groupId: string;
                                 monthly: number;
@@ -20442,10 +20802,10 @@ export interface paths {
                                 windowStart: string | null;
                                 windowEnd: string | null;
                                 /**
-                                 * @description society_pool = the secretary's reserve; resident_allowance = the resident's free uses; addon_pack = a paid monthly pack
+                                 * @description society_pool = the secretary's reserve; resident_allowance = the resident's own free uses; society_group_pool = the society's shared pool (Carpentry, mason & more), booked by the secretary; addon_pack = a paid monthly pack
                                  * @enum {string}
                                  */
-                                funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack";
+                                funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack" | "society_group_pool";
                                 price: number;
                                 coveredAmount: number;
                                 payableAmount: number;
@@ -22333,10 +22693,10 @@ export interface paths {
                                 windowStart: string | null;
                                 windowEnd: string | null;
                                 /**
-                                 * @description society_pool = the secretary's reserve; resident_allowance = the resident's free uses; addon_pack = a paid monthly pack
+                                 * @description society_pool = the secretary's reserve; resident_allowance = the resident's own free uses; society_group_pool = the society's shared pool (Carpentry, mason & more), booked by the secretary; addon_pack = a paid monthly pack
                                  * @enum {string}
                                  */
-                                funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack";
+                                funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack" | "society_group_pool";
                                 price: number;
                                 coveredAmount: number;
                                 payableAmount: number;
@@ -22855,10 +23215,10 @@ export interface paths {
                                 windowStart: string | null;
                                 windowEnd: string | null;
                                 /**
-                                 * @description society_pool = the secretary's reserve; resident_allowance = the resident's free uses; addon_pack = a paid monthly pack
+                                 * @description society_pool = the secretary's reserve; resident_allowance = the resident's own free uses; society_group_pool = the society's shared pool (Carpentry, mason & more), booked by the secretary; addon_pack = a paid monthly pack
                                  * @enum {string}
                                  */
-                                funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack";
+                                funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack" | "society_group_pool";
                                 price: number;
                                 coveredAmount: number;
                                 payableAmount: number;
