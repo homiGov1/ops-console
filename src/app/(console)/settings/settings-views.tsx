@@ -5,6 +5,7 @@ import { PencilIcon, PlusIcon } from "lucide-react"
 import { useState } from "react"
 import { toast } from "sonner"
 
+import { CatalogEditor } from "@/components/settings/catalog-editor"
 import { ActivityLog } from "@/components/shared/activity-log"
 import { Field, SimpleSelect } from "@/components/shared/form"
 import { StatusBadge } from "@/components/shared/status-badge"
@@ -318,7 +319,6 @@ const groupKind = (g: { kind: string; pooling: string }) =>
   g.kind === "resident_allowance" && g.pooling === "society_shared" ? "Shared pool for the whole society · the secretary books it" : (KIND[g.kind] ?? g.kind)
 
 export function CatalogSettings() {
-  const { data, isLoading } = useQuery({ queryKey: ["catalog"], queryFn: () => call(api.GET("/v1/catalog")) })
   const { data: groups } = useQuery({ queryKey: ["admin", "groups"], queryFn: () => call(api.GET("/v1/admin/groups")) })
   return (
     <>
@@ -342,27 +342,7 @@ export function CatalogSettings() {
           </Card>
         ))}
       </div>
-      <div>
-        <h2 className="font-semibold">Catalog</h2>
-        <p className="text-sm text-muted-foreground">Services and base prices. Each society’s own prices are set on its page.</p>
-      </div>
-      {isLoading && <Skeleton className="h-40 w-full" />}
-      {data?.categories.map((c) => (
-        <Card key={c.id} size="sm">
-          <CardHeader>
-            <CardTitle>{c.name}</CardTitle>
-            <CardDescription>{c.group ? `${c.group.name} · ` : ""}{c.tagline ?? c.description} · for {label(c.allowedTargets)}</CardDescription>
-          </CardHeader>
-          <CardContent className="flex flex-col divide-y text-sm">
-            {c.items.map((i) => (
-              <div key={i.id} className="flex items-center gap-2 py-1.5">
-                <span className="flex-1">{i.name}</span>
-                <span className="w-20 text-right tabular">{money(i.price)}</span>
-              </div>
-            ))}
-          </CardContent>
-        </Card>
-      ))}
+      <CatalogEditor groups={groups?.map((g) => ({ id: g.id, name: g.name })) ?? []} />
     </>
   )
 }
