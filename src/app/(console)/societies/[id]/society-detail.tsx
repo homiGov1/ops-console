@@ -24,7 +24,7 @@ import type { TowerInput } from "@/components/societies/units"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Switch } from "@/components/ui/switch"
@@ -55,6 +55,7 @@ function useAction<T>(fn: (v: T) => Promise<unknown>, success: string) {
 function SecretaryCard({ s }: { s: SocietyDetail }) {
   const [inviteOpen, setInviteOpen] = useState(false)
   const [removing, setRemoving] = useState<SocietyDetail["secretaries"][number] | null>(null)
+  const [linking, setLinking] = useState<SocietyDetail["secretaries"][number] | null>(null)
   const [form, setForm] = useState({ fullName: "", phone: "" })
   const [err, setErr] = useState<string | null>(null)
   const qc = useQueryClient()
@@ -101,6 +102,12 @@ function SecretaryCard({ s }: { s: SocietyDetail }) {
                   {x.status === "active" ? `since ${date(x.acceptedAt)}` : "becomes active on their first sign-in to the Secretary app"}
                 </span>
               </div>
+              <p className="mt-1 text-xs text-muted-foreground">
+                {x.flat ? `Lives in ${x.flat.label}` : "No flat linked"} ·{" "}
+                <button type="button" className="text-primary underline-offset-4 hover:underline" onClick={() => setLinking(x)}>
+                  {x.flat ? "Change" : "Link their flat"}
+                </button>
+              </p>
             </div>
             <Button variant="ghost" size="icon-sm" aria-label="Remove secretary" onClick={() => setRemoving(x)}>
               <UserMinusIcon />
@@ -125,6 +132,7 @@ function SecretaryCard({ s }: { s: SocietyDetail }) {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+      <SecretaryFlatDialog s={s} seat={linking} onClose={() => setLinking(null)} />
       <ActionDialog
         open={!!removing}
         onOpenChange={(o) => !o && setRemoving(null)}
@@ -139,6 +147,57 @@ function SecretaryCard({ s }: { s: SocietyDetail }) {
         }}
       />
     </Card>
+  )
+}
+
+/** Ops link the flat the secretary lives in, so they can book for it as "My flat" in the Secretary app. */
+function SecretaryFlatDialog({ s, seat, onClose }: { s: SocietyDetail; seat: SocietyDetail["secretaries"][number] | null; onClose: () => void }) {
+  const [towerId, setTowerId] = useState("")
+  const [unitId, setUnitId] = useState("")
+  const qc = useQueryClient()
+  const link = useMutation({
+    mutationFn: () => call(api.PUT("/v1/admin/secretaries/{id}/flat", { params: { path: { id: seat!.id } }, body: { unitId } })),
+    onSuccess: async () => {
+      toast.success("Flat linked")
+      await qc.invalidateQueries({ queryKey: ["admin"] })
+      close()
+    },
+  })
+  const close = () => {
+    setTowerId("")
+    setUnitId("")
+    link.reset()
+    onClose()
+  }
+  const towers = s.towers.filter((t) => t.units.some((u) => u.isActive))
+  const tower = towers.find((t) => t.id === towerId) ?? (towers.length === 1 ? towers[0] : undefined)
+  return (
+    <Dialog open={!!seat} onOpenChange={(o) => !o && close()}>
+      <DialogContent className="sm:max-w-md">
+        <DialogHeader>
+          <DialogTitle>{seat?.name ?? "Secretary"}’s flat</DialogTitle>
+          <DialogDescription>They become its resident at once (no approval) and book for it as “My flat”.</DialogDescription>
+        </DialogHeader>
+        <div className="grid gap-3 sm:grid-cols-2">
+          <Field label="Tower">
+            <SimpleSelect value={tower?.id ?? ""} onChange={(v) => { setTowerId(v); setUnitId("") }} options={towers.map((t) => ({ value: t.id, label: t.name }))} />
+          </Field>
+          <Field label="Flat">
+            <SimpleSelect
+              value={unitId}
+              onChange={setUnitId}
+              placeholder={tower ? "Pick a flat" : "Pick a tower first"}
+              options={(tower?.units ?? []).filter((u) => u.isActive).map((u) => ({ value: u.id, label: u.number }))}
+            />
+          </Field>
+        </div>
+        {link.isError && <p className="text-sm text-destructive">{link.error.message}</p>}
+        <DialogFooter>
+          <Button variant="outline" onClick={close}>Cancel</Button>
+          <Button onClick={() => link.mutate()} disabled={!unitId || link.isPending}>{link.isPending ? "Saving…" : "Link flat"}</Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   )
 }
 

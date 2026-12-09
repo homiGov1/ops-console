@@ -67,7 +67,8 @@ export function RegisterSociety() {
   const [towers, setTowers] = useState<TowerInput[]>([])
   const onTowers = useCallback((t: TowerInput[]) => setTowers(t), [])
   const [areas, setAreas] = useState<Area[]>([{ name: "Main lobby", kind: "lobby", towerName: "" }])
-  const [sec, setSec] = useState({ fullName: "", phone: "", skip: false })
+  const [sec, setSec] = useState({ fullName: "", phone: "", skip: false, towerName: "", flat: "" })
+  const secTower = towers.find((t) => t.name === sec.towerName)
   const [activate, setActivate] = useState(true)
   const { data: catalog } = useQuery({ queryKey: ["admin", "service-catalog"], queryFn: () => call(api.GET("/v1/admin/service-catalog")), staleTime: 60_000 })
   const [edited, setSetup] = useState<Setup | null>(null)
@@ -116,7 +117,13 @@ export function RegisterSociety() {
         activate,
         towers,
         commonAreas: areas.filter((a) => a.name.trim()).map((a) => ({ name: a.name.trim(), kind: a.kind, towerName: a.towerName || undefined, isActive: true })),
-        secretary: sec.skip ? undefined : { fullName: sec.fullName.trim(), phone: toE164(sec.phone)! },
+        secretary: sec.skip
+          ? undefined
+          : {
+              fullName: sec.fullName.trim(),
+              phone: toE164(sec.phone)!,
+              flat: secTower && sec.flat ? { towerName: secTower.name, number: sec.flat } : undefined,
+            },
         config: catalog && setup ? setupInput(setup, catalog) : undefined,
       }
       return call(api.POST("/v1/admin/societies", { body }))
@@ -283,6 +290,24 @@ export function RegisterSociety() {
                   <Input id="sphone" inputMode="tel" disabled={sec.skip} value={sec.phone} onChange={(e) => setSec({ ...sec, phone: e.target.value })} placeholder="98450 12345" />
                 </Field>
               </div>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <Field label="Lives in tower (optional)" hint="Their own flat, so they can book for it as “My flat”">
+                  <SimpleSelect
+                    value={sec.towerName}
+                    onChange={(v) => setSec({ ...sec, towerName: v, flat: "" })}
+                    allowClear="Not a resident here"
+                    options={towers.map((t) => ({ value: t.name, label: t.name }))}
+                  />
+                </Field>
+                <Field label="Flat">
+                  <SimpleSelect
+                    value={sec.flat}
+                    onChange={(v) => setSec({ ...sec, flat: v })}
+                    placeholder={secTower ? "Pick their flat" : "Pick a tower first"}
+                    options={(secTower?.units ?? []).map((u) => ({ value: u.number, label: u.number }))}
+                  />
+                </Field>
+              </div>
               <label className="flex items-center gap-2 text-sm">
                 <Switch checked={sec.skip} onCheckedChange={(v) => { setSec({ ...sec, skip: v }); setErrors({}) }} />
                 Add the secretary later
@@ -316,7 +341,7 @@ export function RegisterSociety() {
                 <div><dt className="text-xs text-muted-foreground">Join code</dt><dd>{p.joinCode || "Generated when created"}</dd></div>
                 <div><dt className="text-xs text-muted-foreground">Flats</dt><dd>{towers.length} towers, {unitCount} flats</dd></div>
                 <div><dt className="text-xs text-muted-foreground">Common areas</dt><dd>{areas.filter((a) => a.name.trim()).map((a) => a.name).join(", ") || "None"}</dd></div>
-                <div><dt className="text-xs text-muted-foreground">Secretary</dt><dd>{sec.skip ? "Added later" : `${sec.fullName} · ${fmtPhone(toE164(sec.phone))}`}</dd></div>
+                <div><dt className="text-xs text-muted-foreground">Secretary</dt><dd>{sec.skip ? "Added later" : `${sec.fullName} · ${fmtPhone(toE164(sec.phone))}`}</dd>{!sec.skip && secTower && sec.flat && <dd className="text-muted-foreground">Lives in {sec.flat}, {secTower.name}</dd>}</div>
               </dl>
               {!pin && (
                 <Alert><AlertDescription>No location pin. Workers will navigate by address, which can land on the wrong gate. You can add it later from the society page.</AlertDescription></Alert>
