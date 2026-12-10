@@ -368,7 +368,7 @@ export function BookingDetailView({ id }: { id: string }) {
         open={cancelOpen}
         onOpenChange={setCancelOpen}
         title={`Cancel ${b.ref}?`}
-        description="The resident and any assigned worker are notified. A free use (or reserve visit) taken by this booking is given back."
+        description="The resident and any assigned worker are notified. A free use taken by this booking is given back."
         confirmLabel="Cancel booking"
         destructive
         reason={{ label: "Reason (shown to the resident)", required: true, placeholder: "e.g. Resident asked Homigo support to cancel" }}

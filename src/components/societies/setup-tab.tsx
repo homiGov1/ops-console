@@ -56,13 +56,13 @@ function AllowancesCard({ id, cfg, notSet }: { id: string; cfg: SocietyConfig; n
     const e = setupErrors(edit, cfg, "allowances")
     setErrors(e)
     if (Object.keys(e).length) return
-    const { allowances, pools, reservePool } = setupInput(edit, cfg)
-    save.mutate({ allowances, pools, reservePool })
+    const { allowances, pools } = setupInput(edit, cfg)
+    save.mutate({ allowances, pools })
   }
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Free uses & reserve</CardTitle>
+        <CardTitle>Free uses</CardTitle>
         <CardDescription>Shared pools are one number for the society; free uses are per resident. Changes apply to this month straight away</CardDescription>
         {!edit && (
           <CardAction>
@@ -77,7 +77,7 @@ function AllowancesCard({ id, cfg, notSet }: { id: string; cfg: SocietyConfig; n
           <dl className="grid gap-3 text-sm sm:grid-cols-2">
             {cfg.pools.map((p) => (
               <div key={p.group.id}>
-                <dt className="text-xs text-muted-foreground">{p.group.name} · shared pool</dt>
+                <dt className="text-xs text-muted-foreground">{p.group.name} · {p.group.kind === "common_area" ? "secretary only" : "shared pool"}</dt>
                 <dd className="text-lg font-medium tabular">
                   {p.set ? p.monthly : <span className="text-sm font-normal text-destructive">Not set</span>}
                   {p.set && <span className="text-xs font-normal text-muted-foreground"> {UNIT[p.group.countingUnit]} / month, whole society</span>}
@@ -96,11 +96,6 @@ function AllowancesCard({ id, cfg, notSet }: { id: string; cfg: SocietyConfig; n
                 {a.scheduled && <dd className="text-xs text-muted-foreground">{a.scheduled.monthly} from {a.scheduled.effectiveFrom}</dd>}
               </div>
             ))}
-            <div>
-              <dt className="text-xs text-muted-foreground">Society reserve</dt>
-              <dd className="text-lg font-medium tabular">{cfg.reservePool}<span className="text-xs font-normal text-muted-foreground"> visits / month</span></dd>
-              {cfg.reserveThisMonth && <dd className="text-xs text-muted-foreground">{cfg.reserveThisMonth.used} used this month</dd>}
-            </div>
             <div>
               <dt className="text-xs text-muted-foreground">Residents with their own numbers</dt>
               <dd className="text-lg font-medium tabular">{cfg.overrides}</dd>

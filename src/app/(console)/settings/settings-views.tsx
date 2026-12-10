@@ -253,13 +253,13 @@ export function AdminsSettings() {
 // ── Catalog (read-only) ─────────────────────────────────────────────────────
 const KIND: Record<string, string> = {
   resident_allowance: "Free uses per resident",
-  common_area: "Secretary only · society reserve and maintenance",
+  common_area: "Secretary only · Society services pool and maintenance",
   addon: "Paid add-ons · one-off or monthly pack",
 }
 
 /** How a group's free uses work, for the catalog cards. */
 const groupKind = (g: { kind: string; pooling: string }) =>
-  g.kind === "resident_allowance" && g.pooling === "society_shared" ? "Shared pool for the whole society · the secretary books it" : (KIND[g.kind] ?? g.kind)
+  g.pooling === "society_shared" ? (g.kind === "common_area" ? "Secretary-only shared pool · common areas and maintenance" : "Shared pool for the whole society · the secretary books it") : (KIND[g.kind] ?? g.kind)
 
 export function CatalogSettings() {
   const { data: groups } = useQuery({ queryKey: ["admin", "groups"], queryFn: () => call(api.GET("/v1/admin/groups")) })

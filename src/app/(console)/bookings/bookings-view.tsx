@@ -86,7 +86,7 @@ export function BookingsView() {
               onChange={(v) => url.set({ funding: v })}
               options={[
                 { value: "resident_allowance", label: "Free use" },
-                { value: "society_pool", label: "Society reserve" },
+                { value: "society_pool", label: "Society reserve (retired)" },
                 { value: "addon_pack", label: "Add-on pack" },
                 { value: "self_pay", label: "Self pay" },
                 { value: "society_billed", label: "Society billed" },

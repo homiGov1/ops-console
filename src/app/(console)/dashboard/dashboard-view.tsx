@@ -80,12 +80,12 @@ export function DashboardView() {
 
         <Card>
           <CardHeader>
-            <CardTitle>Society reserves this month</CardTitle>
-            <CardDescription>Visits only the secretary books</CardDescription>
+            <CardTitle>Society services this month</CardTitle>
+            <CardDescription>Common-area visits only the secretary books</CardDescription>
           </CardHeader>
           <CardContent className="flex flex-col gap-4">
             {!d && <Skeleton className="h-24 w-full" />}
-            {d?.reserves.map((p) => {
+            {d?.societyServices.map((p) => {
               const pct = p.total ? Math.round((p.used / p.total) * 100) : 0
               return (
                 <Link key={p.societyId} href={`/societies/${p.societyId}`} className="group flex flex-col gap-1.5">
@@ -99,7 +99,7 @@ export function DashboardView() {
                 </Link>
               )
             })}
-            {d && !d.reserves.length && <p className="text-sm text-muted-foreground">No active societies yet.</p>}
+            {d && !d.societyServices.length && <p className="text-sm text-muted-foreground">No active societies yet.</p>}
           </CardContent>
         </Card>
       </div>

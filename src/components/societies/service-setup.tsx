@@ -8,15 +8,14 @@ import { money } from "@/lib/format"
 
 /**
  * v3 society setup typed by ops: services opted, per-society prices, free uses per resident (per-resident groups),
- * one monthly pool for the whole society (shared groups), and the reserve.
- * Numbers are never defaulted: free uses, pools and reserve start empty and must be typed. Prices start at the base price.
+ * and one monthly pool for the whole society per shared group (Carpentry, mason & more; Society services, secretary only).
+ * Numbers are never defaulted: free uses and pools start empty and must be typed. Prices start at the base price.
  */
 export type Setup = {
   services: string[]
   prices: Record<string, string>
   allowances: Record<string, string>
   pools: Record<string, string>
-  reserve: string
 }
 
 const UNIT: Record<string, string> = { visit: "visits", worker_day: "worker-days" }
@@ -29,7 +28,6 @@ export function setupFrom(cfg: SocietyConfig, { blank }: { blank: boolean }): Se
     prices,
     allowances: Object.fromEntries(cfg.allowances.map((a) => [a.group.id, blank || !a.set ? "" : String(a.monthly)])),
     pools: Object.fromEntries(cfg.pools.map((p) => [p.group.id, blank || !p.set ? "" : String(p.monthly)])),
-    reserve: blank ? "" : String(cfg.reservePool),
   }
 }
 
@@ -46,7 +44,6 @@ export function setupErrors(s: Setup, cfg: SocietyConfig, part: "services" | "al
   if (part !== "services") {
     for (const a of cfg.allowances) if (!wholeNumber(s.allowances[a.group.id] ?? "")) e[`allowance.${a.group.id}`] = "Type a number (0 for none)"
     for (const p of cfg.pools) if (!wholeNumber(s.pools[p.group.id] ?? "")) e[`pool.${p.group.id}`] = "Type a number (0 for none)"
-    if (!wholeNumber(s.reserve)) e.reserve = "Type a number (0 for none)"
   }
   return e
 }
@@ -63,21 +60,20 @@ export function setupInput(s: Setup, cfg: SocietyConfig, since?: Setup): Society
     prices,
     allowances: cfg.allowances.map((a) => ({ groupId: a.group.id, monthly: Number(s.allowances[a.group.id]) })),
     pools: cfg.pools.map((p) => ({ groupId: p.group.id, monthly: Number(s.pools[p.group.id]) })),
-    reservePool: Number(s.reserve),
   }
 }
 
-/** Free uses (per resident), shared pools (whole society) and the reserve. */
+/** Free uses (per resident) and shared pools (whole society). */
 export function AllowancesEditor({ cfg, value, onChange, errors }: { cfg: SocietyConfig; value: Setup; onChange: (s: Setup) => void; errors: Record<string, string> }) {
   return (
     <div className="grid gap-4 sm:grid-cols-2">
       {cfg.pools.map((p) => (
         <Field
           key={p.group.id}
-          label={`${p.group.name}: shared pool / month`}
+          label={`${p.group.name}${p.group.kind === "common_area" ? " (secretary only)" : ""}: shared pool / month`}
           htmlFor={`pool-${p.group.id}`}
           error={errors[`pool.${p.group.id}`]}
-          hint={`One number for the whole society, in ${UNIT[p.group.countingUnit] ?? p.group.countingUnit}. Residents ask the secretary to book from it${p.scheduled ? ` · ${p.scheduled.monthly} from ${p.scheduled.effectiveFrom}` : ""}`}
+          hint={`One number for the whole society, in ${UNIT[p.group.countingUnit] ?? p.group.countingUnit}. ${p.group.kind === "common_area" ? "Lift, generator, sump, watchman and other common areas: only the secretary books it; it can also cover a resident who asks" : "Residents ask the secretary to book from it"}${p.scheduled ? ` · ${p.scheduled.monthly} from ${p.scheduled.effectiveFrom}` : ""}`}
         >
           <Input
             id={`pool-${p.group.id}`}
@@ -103,9 +99,6 @@ export function AllowancesEditor({ cfg, value, onChange, errors }: { cfg: Societ
           />
         </Field>
       ))}
-      <Field label="Society reserve: visits / month" htmlFor="reserve" error={errors.reserve} hint="Only the secretary books from it, for a resident who asks, or for common areas" className="sm:col-span-2">
-        <Input id="reserve" inputMode="numeric" className="sm:max-w-[12rem]" value={value.reserve} onChange={(e) => onChange({ ...value, reserve: e.target.value.replace(/\D/g, "") })} />
-      </Field>
     </div>
   )
 }

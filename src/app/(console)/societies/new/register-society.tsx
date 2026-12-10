@@ -30,7 +30,7 @@ const KINDS = ["lobby", "lift", "terrace", "parking", "garden", "office", "clubh
 type Kind = (typeof KINDS)[number]
 type Area = { name: string; kind: Kind; towerName: string }
 
-const STEPS = ["Details", "Services & prices", "Free uses & reserve", "Towers & flats", "Common areas", "Secretary", "Review"] as const
+const STEPS = ["Details", "Services & prices", "Free uses", "Towers & flats", "Common areas", "Secretary", "Review"] as const
 const S = { details: 0, services: 1, allowances: 2, towers: 3, areas: 4, secretary: 5, review: 6 } as const
 
 const details = z.object({
@@ -157,7 +157,7 @@ export function RegisterSociety() {
             {[
               "Where the society is and how workers get in. The name is what residents see.",
               "The services this society opts for, and what each costs here. Prices start at the base price. Common-area services make up the monthly maintenance each flat pays.",
-              "Free services each resident gets every month, per group, and the reserve only the secretary books from. Type every number: nothing is filled in for you.",
+              "Free services each resident gets every month, per group, and the pools the whole society shares (Society services is booked only by the secretary). Type every number: nothing is filled in for you.",
               "Every flat residents can join. You can add more later.",
               "Places only the secretary books for (lobby, lifts, terrace…).",
               "The secretary approves residents and books common areas. They sign in with this phone number.",
@@ -305,9 +305,8 @@ export function RegisterSociety() {
                   <dt className="text-xs text-muted-foreground">Free uses / month</dt>
                   <dd>{catalog?.allowances.map((a) => `${a.group.name} ${setup?.allowances[a.group.id] || 0}`).join(" · ")}</dd>
                   {catalog?.pools.map((p) => (
-                    <dd key={p.group.id}>{p.group.name} {setup?.pools[p.group.id] || 0} / month, shared by the society</dd>
+                    <dd key={p.group.id}>{p.group.name} {setup?.pools[p.group.id] || 0} / month, {p.group.kind === "common_area" ? "secretary only" : "shared by the society"}</dd>
                   ))}
-                  <dd className="text-muted-foreground">Society reserve {setup?.reserve || 0} visits / month</dd>
                 </div>
                 <div>
                   <dt className="text-xs text-muted-foreground">Monthly maintenance</dt>

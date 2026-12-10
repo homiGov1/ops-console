@@ -32,7 +32,7 @@ const columns: ColumnDef<SocietyRow>[] = [
   { accessorKey: "joinCode", header: "Join code", cell: ({ row }) => <code className="rounded bg-muted px-1.5 py-0.5 text-xs">{row.original.joinCode}</code> },
   {
     id: "pool",
-    header: "Reserve used",
+    header: "Society services used",
     accessorFn: (s) => (s.pool ? `${s.pool.used}/${s.pool.total}` : ""),
     cell: ({ row }) => (row.original.pool ? <span className="tabular">{row.original.pool.used} / {row.original.pool.total}</span> : "—"),
   },
@@ -69,7 +69,7 @@ export function SocietiesView() {
     <>
       <PageHeader
         title="Societies"
-        description="Every society on homiGo, its reserve and its secretary."
+        description="Every society on homiGo, its Society services pool and its secretary."
         actions={
           <Button render={<Link href="/societies/new" />}>
             <PlusIcon /> Register society

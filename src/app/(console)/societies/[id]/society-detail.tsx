@@ -421,8 +421,8 @@ export function SocietyDetailView({ id }: { id: string }) {
         </Card>
         <Card size="sm">
           <CardHeader>
-            <CardTitle>Society reserve</CardTitle>
-            <CardDescription>Used this month · set under Services &amp; free uses</CardDescription>
+            <CardTitle>Society services</CardTitle>
+            <CardDescription>Secretary-only pool used this month · set under Services &amp; free uses</CardDescription>
           </CardHeader>
           <CardContent className="flex flex-col gap-2">
             <span className="text-xl font-semibold tabular">{x.pool ? `${x.pool.used} / ${x.pool.total}` : "—"}</span>
