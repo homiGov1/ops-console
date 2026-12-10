@@ -124,15 +124,15 @@ function ServicesCard({ id, cfg }: { id: string; cfg: SocietyConfig }) {
     const e = setupErrors(edit.value, cfg, "services")
     setErrors(e)
     if (Object.keys(e).length) return
-    const { services, prices } = setupInput(edit.value, cfg, edit.since)
-    save.mutate({ services, prices })
+    const { services, prices, items, removedItemIds, restoredItemIds } = setupInput(edit.value, cfg, edit.since)
+    save.mutate({ services, prices, items, removedItemIds, restoredItemIds })
   }
   const opted = cfg.services.filter((s) => s.enabled)
   return (
     <Card>
       <CardHeader>
         <CardTitle>Services & prices</CardTitle>
-        <CardDescription>What residents and the secretary can book here, at this society’s prices. New prices apply from today.</CardDescription>
+        <CardDescription>What residents and the secretary can book here, at this society’s prices. Add, rename or remove sub-services for this society only. New prices apply from today.</CardDescription>
         {!edit && (
           <CardAction>
             <Button
@@ -166,7 +166,10 @@ function ServicesCard({ id, cfg }: { id: string; cfg: SocietyConfig }) {
                       <li key={c.categoryId} className="py-1.5">
                         <span>{c.name}</span>
                         <span className="block text-xs text-muted-foreground">
-                          {c.items.map((i) => `${i.name} ${money(i.price)}${i.priceSet ? "" : " (base)"}`).join(" · ")}
+                          {c.items
+                            .filter((i) => !i.removed)
+                            .map((i) => `${i.name} ${money(i.price)}${i.owned ? " (only here)" : i.priceSet ? "" : " (base)"}`)
+                            .join(" · ")}
                         </span>
                       </li>
                     ))}

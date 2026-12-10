@@ -300,6 +300,14 @@ export function RegisterSociety() {
                 <div>
                   <dt className="text-xs text-muted-foreground">Services</dt>
                   <dd>{catalog?.services.filter((c) => setup?.services.includes(c.categoryId)).map((c) => c.name).join(", ") || "None"}</dd>
+                  {setup && (setup.added.length > 0 || setup.removed.length > 0) && (
+                    <dd className="text-muted-foreground">
+                      {[
+                        setup.added.length ? `${setup.added.length} sub-service${setup.added.length === 1 ? "" : "s"} added` : null,
+                        setup.removed.length ? `${setup.removed.length} removed` : null,
+                      ].filter(Boolean).join(" · ")}
+                    </dd>
+                  )}
                 </div>
                 <div>
                   <dt className="text-xs text-muted-foreground">Free uses / month</dt>
