@@ -2626,6 +2626,13 @@ export interface paths {
                                     doneToday: boolean;
                                     /** @description Show “Finish job” instead of “Done for today” */
                                     isLastDay: boolean;
+                                    /**
+                                     * @description Multi-day jobs in progress, today: start = day 2+ not set off yet (Start travel); en_route = on the way; working; done_today
+                                     * @enum {string}
+                                     */
+                                    phase: "start" | "en_route" | "working" | "done_today";
+                                    /** @description Day 2+: when the worker arrived today (the day’s timer starts here) */
+                                    todayStartedAt: string | null;
                                 };
                                 slotWindowId: number | null;
                                 windowStart: string | null;
@@ -2898,6 +2905,13 @@ export interface paths {
                                     doneToday: boolean;
                                     /** @description Show “Finish job” instead of “Done for today” */
                                     isLastDay: boolean;
+                                    /**
+                                     * @description Multi-day jobs in progress, today: start = day 2+ not set off yet (Start travel); en_route = on the way; working; done_today
+                                     * @enum {string}
+                                     */
+                                    phase: "start" | "en_route" | "working" | "done_today";
+                                    /** @description Day 2+: when the worker arrived today (the day’s timer starts here) */
+                                    todayStartedAt: string | null;
                                 };
                                 slotWindowId: number | null;
                                 windowStart: string | null;
@@ -2998,6 +3012,13 @@ export interface paths {
                                     doneToday: boolean;
                                     /** @description Show “Finish job” instead of “Done for today” */
                                     isLastDay: boolean;
+                                    /**
+                                     * @description Multi-day jobs in progress, today: start = day 2+ not set off yet (Start travel); en_route = on the way; working; done_today
+                                     * @enum {string}
+                                     */
+                                    phase: "start" | "en_route" | "working" | "done_today";
+                                    /** @description Day 2+: when the worker arrived today (the day’s timer starts here) */
+                                    todayStartedAt: string | null;
                                 };
                                 slotWindowId: number | null;
                                 windowStart: string | null;
@@ -3138,6 +3159,13 @@ export interface paths {
                                 doneToday: boolean;
                                 /** @description Show “Finish job” instead of “Done for today” */
                                 isLastDay: boolean;
+                                /**
+                                 * @description Multi-day jobs in progress, today: start = day 2+ not set off yet (Start travel); en_route = on the way; working; done_today
+                                 * @enum {string}
+                                 */
+                                phase: "start" | "en_route" | "working" | "done_today";
+                                /** @description Day 2+: when the worker arrived today (the day’s timer starts here) */
+                                todayStartedAt: string | null;
                             };
                             slotWindowId: number | null;
                             windowStart: string | null;
@@ -3404,6 +3432,13 @@ export interface paths {
                                 doneToday: boolean;
                                 /** @description Show “Finish job” instead of “Done for today” */
                                 isLastDay: boolean;
+                                /**
+                                 * @description Multi-day jobs in progress, today: start = day 2+ not set off yet (Start travel); en_route = on the way; working; done_today
+                                 * @enum {string}
+                                 */
+                                phase: "start" | "en_route" | "working" | "done_today";
+                                /** @description Day 2+: when the worker arrived today (the day’s timer starts here) */
+                                todayStartedAt: string | null;
                             };
                             slotWindowId: number | null;
                             windowStart: string | null;
@@ -3824,6 +3859,13 @@ export interface paths {
                                 doneToday: boolean;
                                 /** @description Show “Finish job” instead of “Done for today” */
                                 isLastDay: boolean;
+                                /**
+                                 * @description Multi-day jobs in progress, today: start = day 2+ not set off yet (Start travel); en_route = on the way; working; done_today
+                                 * @enum {string}
+                                 */
+                                phase: "start" | "en_route" | "working" | "done_today";
+                                /** @description Day 2+: when the worker arrived today (the day’s timer starts here) */
+                                todayStartedAt: string | null;
                             };
                             slotWindowId: number | null;
                             windowStart: string | null;
@@ -4200,6 +4242,13 @@ export interface paths {
                                 doneToday: boolean;
                                 /** @description Show “Finish job” instead of “Done for today” */
                                 isLastDay: boolean;
+                                /**
+                                 * @description Multi-day jobs in progress, today: start = day 2+ not set off yet (Start travel); en_route = on the way; working; done_today
+                                 * @enum {string}
+                                 */
+                                phase: "start" | "en_route" | "working" | "done_today";
+                                /** @description Day 2+: when the worker arrived today (the day’s timer starts here) */
+                                todayStartedAt: string | null;
                             };
                             slotWindowId: number | null;
                             windowStart: string | null;
@@ -4476,6 +4525,13 @@ export interface paths {
                                 doneToday: boolean;
                                 /** @description Show “Finish job” instead of “Done for today” */
                                 isLastDay: boolean;
+                                /**
+                                 * @description Multi-day jobs in progress, today: start = day 2+ not set off yet (Start travel); en_route = on the way; working; done_today
+                                 * @enum {string}
+                                 */
+                                phase: "start" | "en_route" | "working" | "done_today";
+                                /** @description Day 2+: when the worker arrived today (the day’s timer starts here) */
+                                todayStartedAt: string | null;
                             };
                             slotWindowId: number | null;
                             windowStart: string | null;
@@ -4745,6 +4801,13 @@ export interface paths {
                                 doneToday: boolean;
                                 /** @description Show “Finish job” instead of “Done for today” */
                                 isLastDay: boolean;
+                                /**
+                                 * @description Multi-day jobs in progress, today: start = day 2+ not set off yet (Start travel); en_route = on the way; working; done_today
+                                 * @enum {string}
+                                 */
+                                phase: "start" | "en_route" | "working" | "done_today";
+                                /** @description Day 2+: when the worker arrived today (the day’s timer starts here) */
+                                todayStartedAt: string | null;
                             };
                             slotWindowId: number | null;
                             windowStart: string | null;
@@ -5026,6 +5089,13 @@ export interface paths {
                                 doneToday: boolean;
                                 /** @description Show “Finish job” instead of “Done for today” */
                                 isLastDay: boolean;
+                                /**
+                                 * @description Multi-day jobs in progress, today: start = day 2+ not set off yet (Start travel); en_route = on the way; working; done_today
+                                 * @enum {string}
+                                 */
+                                phase: "start" | "en_route" | "working" | "done_today";
+                                /** @description Day 2+: when the worker arrived today (the day’s timer starts here) */
+                                todayStartedAt: string | null;
                             };
                             slotWindowId: number | null;
                             windowStart: string | null;
@@ -5333,6 +5403,13 @@ export interface paths {
                                 doneToday: boolean;
                                 /** @description Show “Finish job” instead of “Done for today” */
                                 isLastDay: boolean;
+                                /**
+                                 * @description Multi-day jobs in progress, today: start = day 2+ not set off yet (Start travel); en_route = on the way; working; done_today
+                                 * @enum {string}
+                                 */
+                                phase: "start" | "en_route" | "working" | "done_today";
+                                /** @description Day 2+: when the worker arrived today (the day’s timer starts here) */
+                                todayStartedAt: string | null;
                             };
                             slotWindowId: number | null;
                             windowStart: string | null;
@@ -5609,6 +5686,13 @@ export interface paths {
                                 doneToday: boolean;
                                 /** @description Show “Finish job” instead of “Done for today” */
                                 isLastDay: boolean;
+                                /**
+                                 * @description Multi-day jobs in progress, today: start = day 2+ not set off yet (Start travel); en_route = on the way; working; done_today
+                                 * @enum {string}
+                                 */
+                                phase: "start" | "en_route" | "working" | "done_today";
+                                /** @description Day 2+: when the worker arrived today (the day’s timer starts here) */
+                                todayStartedAt: string | null;
                             };
                             slotWindowId: number | null;
                             windowStart: string | null;
@@ -5888,6 +5972,13 @@ export interface paths {
                                 doneToday: boolean;
                                 /** @description Show “Finish job” instead of “Done for today” */
                                 isLastDay: boolean;
+                                /**
+                                 * @description Multi-day jobs in progress, today: start = day 2+ not set off yet (Start travel); en_route = on the way; working; done_today
+                                 * @enum {string}
+                                 */
+                                phase: "start" | "en_route" | "working" | "done_today";
+                                /** @description Day 2+: when the worker arrived today (the day’s timer starts here) */
+                                todayStartedAt: string | null;
                             };
                             slotWindowId: number | null;
                             windowStart: string | null;
@@ -6285,6 +6376,13 @@ export interface paths {
                                     doneToday: boolean;
                                     /** @description Show “Finish job” instead of “Done for today” */
                                     isLastDay: boolean;
+                                    /**
+                                     * @description Multi-day jobs in progress, today: start = day 2+ not set off yet (Start travel); en_route = on the way; working; done_today
+                                     * @enum {string}
+                                     */
+                                    phase: "start" | "en_route" | "working" | "done_today";
+                                    /** @description Day 2+: when the worker arrived today (the day’s timer starts here) */
+                                    todayStartedAt: string | null;
                                 };
                                 slotWindowId: number | null;
                                 windowStart: string | null;
@@ -9067,6 +9165,13 @@ export interface paths {
                                     doneToday: boolean;
                                     /** @description Show “Finish job” instead of “Done for today” */
                                     isLastDay: boolean;
+                                    /**
+                                     * @description Multi-day jobs in progress, today: start = day 2+ not set off yet (Start travel); en_route = on the way; working; done_today
+                                     * @enum {string}
+                                     */
+                                    phase: "start" | "en_route" | "working" | "done_today";
+                                    /** @description Day 2+: when the worker arrived today (the day’s timer starts here) */
+                                    todayStartedAt: string | null;
                                 };
                                 slotWindowId: number | null;
                                 windowStart: string | null;
@@ -10906,6 +11011,13 @@ export interface paths {
                                 doneToday: boolean;
                                 /** @description Show “Finish job” instead of “Done for today” */
                                 isLastDay: boolean;
+                                /**
+                                 * @description Multi-day jobs in progress, today: start = day 2+ not set off yet (Start travel); en_route = on the way; working; done_today
+                                 * @enum {string}
+                                 */
+                                phase: "start" | "en_route" | "working" | "done_today";
+                                /** @description Day 2+: when the worker arrived today (the day’s timer starts here) */
+                                todayStartedAt: string | null;
                             };
                             slotWindowId: number | null;
                             windowStart: string | null;
@@ -11187,6 +11299,13 @@ export interface paths {
                                 doneToday: boolean;
                                 /** @description Show “Finish job” instead of “Done for today” */
                                 isLastDay: boolean;
+                                /**
+                                 * @description Multi-day jobs in progress, today: start = day 2+ not set off yet (Start travel); en_route = on the way; working; done_today
+                                 * @enum {string}
+                                 */
+                                phase: "start" | "en_route" | "working" | "done_today";
+                                /** @description Day 2+: when the worker arrived today (the day’s timer starts here) */
+                                todayStartedAt: string | null;
                             };
                             slotWindowId: number | null;
                             windowStart: string | null;
@@ -11513,6 +11632,13 @@ export interface paths {
                                 doneToday: boolean;
                                 /** @description Show “Finish job” instead of “Done for today” */
                                 isLastDay: boolean;
+                                /**
+                                 * @description Multi-day jobs in progress, today: start = day 2+ not set off yet (Start travel); en_route = on the way; working; done_today
+                                 * @enum {string}
+                                 */
+                                phase: "start" | "en_route" | "working" | "done_today";
+                                /** @description Day 2+: when the worker arrived today (the day’s timer starts here) */
+                                todayStartedAt: string | null;
                             };
                             slotWindowId: number | null;
                             windowStart: string | null;
@@ -11792,6 +11918,13 @@ export interface paths {
                                 doneToday: boolean;
                                 /** @description Show “Finish job” instead of “Done for today” */
                                 isLastDay: boolean;
+                                /**
+                                 * @description Multi-day jobs in progress, today: start = day 2+ not set off yet (Start travel); en_route = on the way; working; done_today
+                                 * @enum {string}
+                                 */
+                                phase: "start" | "en_route" | "working" | "done_today";
+                                /** @description Day 2+: when the worker arrived today (the day’s timer starts here) */
+                                todayStartedAt: string | null;
                             };
                             slotWindowId: number | null;
                             windowStart: string | null;
@@ -12081,6 +12214,13 @@ export interface paths {
                                 doneToday: boolean;
                                 /** @description Show “Finish job” instead of “Done for today” */
                                 isLastDay: boolean;
+                                /**
+                                 * @description Multi-day jobs in progress, today: start = day 2+ not set off yet (Start travel); en_route = on the way; working; done_today
+                                 * @enum {string}
+                                 */
+                                phase: "start" | "en_route" | "working" | "done_today";
+                                /** @description Day 2+: when the worker arrived today (the day’s timer starts here) */
+                                todayStartedAt: string | null;
                             };
                             slotWindowId: number | null;
                             windowStart: string | null;
@@ -12370,6 +12510,13 @@ export interface paths {
                                 doneToday: boolean;
                                 /** @description Show “Finish job” instead of “Done for today” */
                                 isLastDay: boolean;
+                                /**
+                                 * @description Multi-day jobs in progress, today: start = day 2+ not set off yet (Start travel); en_route = on the way; working; done_today
+                                 * @enum {string}
+                                 */
+                                phase: "start" | "en_route" | "working" | "done_today";
+                                /** @description Day 2+: when the worker arrived today (the day’s timer starts here) */
+                                todayStartedAt: string | null;
                             };
                             slotWindowId: number | null;
                             windowStart: string | null;
@@ -13783,6 +13930,13 @@ export interface paths {
                                     doneToday: boolean;
                                     /** @description Show “Finish job” instead of “Done for today” */
                                     isLastDay: boolean;
+                                    /**
+                                     * @description Multi-day jobs in progress, today: start = day 2+ not set off yet (Start travel); en_route = on the way; working; done_today
+                                     * @enum {string}
+                                     */
+                                    phase: "start" | "en_route" | "working" | "done_today";
+                                    /** @description Day 2+: when the worker arrived today (the day’s timer starts here) */
+                                    todayStartedAt: string | null;
                                 };
                                 completedAt: string | null;
                                 rating: number | null;
@@ -14388,6 +14542,13 @@ export interface paths {
                                 doneToday: boolean;
                                 /** @description Show “Finish job” instead of “Done for today” */
                                 isLastDay: boolean;
+                                /**
+                                 * @description Multi-day jobs in progress, today: start = day 2+ not set off yet (Start travel); en_route = on the way; working; done_today
+                                 * @enum {string}
+                                 */
+                                phase: "start" | "en_route" | "working" | "done_today";
+                                /** @description Day 2+: when the worker arrived today (the day’s timer starts here) */
+                                todayStartedAt: string | null;
                             };
                             completedAt: string | null;
                             rating: number | null;
@@ -14528,6 +14689,13 @@ export interface paths {
                                 doneToday: boolean;
                                 /** @description Show “Finish job” instead of “Done for today” */
                                 isLastDay: boolean;
+                                /**
+                                 * @description Multi-day jobs in progress, today: start = day 2+ not set off yet (Start travel); en_route = on the way; working; done_today
+                                 * @enum {string}
+                                 */
+                                phase: "start" | "en_route" | "working" | "done_today";
+                                /** @description Day 2+: when the worker arrived today (the day’s timer starts here) */
+                                todayStartedAt: string | null;
                             };
                             completedAt: string | null;
                             rating: number | null;
@@ -14733,6 +14901,13 @@ export interface paths {
                                 doneToday: boolean;
                                 /** @description Show “Finish job” instead of “Done for today” */
                                 isLastDay: boolean;
+                                /**
+                                 * @description Multi-day jobs in progress, today: start = day 2+ not set off yet (Start travel); en_route = on the way; working; done_today
+                                 * @enum {string}
+                                 */
+                                phase: "start" | "en_route" | "working" | "done_today";
+                                /** @description Day 2+: when the worker arrived today (the day’s timer starts here) */
+                                todayStartedAt: string | null;
                             };
                             completedAt: string | null;
                             rating: number | null;
@@ -14936,6 +15111,13 @@ export interface paths {
                                 doneToday: boolean;
                                 /** @description Show “Finish job” instead of “Done for today” */
                                 isLastDay: boolean;
+                                /**
+                                 * @description Multi-day jobs in progress, today: start = day 2+ not set off yet (Start travel); en_route = on the way; working; done_today
+                                 * @enum {string}
+                                 */
+                                phase: "start" | "en_route" | "working" | "done_today";
+                                /** @description Day 2+: when the worker arrived today (the day’s timer starts here) */
+                                todayStartedAt: string | null;
                             };
                             completedAt: string | null;
                             rating: number | null;
@@ -15139,6 +15321,435 @@ export interface paths {
                                 doneToday: boolean;
                                 /** @description Show “Finish job” instead of “Done for today” */
                                 isLastDay: boolean;
+                                /**
+                                 * @description Multi-day jobs in progress, today: start = day 2+ not set off yet (Start travel); en_route = on the way; working; done_today
+                                 * @enum {string}
+                                 */
+                                phase: "start" | "en_route" | "working" | "done_today";
+                                /** @description Day 2+: when the worker arrived today (the day’s timer starts here) */
+                                todayStartedAt: string | null;
+                            };
+                            completedAt: string | null;
+                            rating: number | null;
+                            note: string | null;
+                            address: string;
+                            /** @description Society pin to navigate to; null until ops set it */
+                            destination: {
+                                latitude: number;
+                                longitude: number;
+                            } | null;
+                            /** @description Society address for navigation, without the flat or tower */
+                            navAddress: string;
+                            /** @description Which gate to use, what to tell the guard */
+                            entryNote: string | null;
+                            resident: {
+                                name: string | null;
+                                phone: string | null;
+                            } | null;
+                            codeHolderName: string | null;
+                            codeVerifiedAt: string | null;
+                            codeAttemptsLeft: number;
+                            codeLocked: boolean;
+                            acceptedAt: string | null;
+                            enRouteAt: string | null;
+                            arrivedAt: string | null;
+                            startedAt: string | null;
+                            jobNumberInMonth: number | null;
+                            monthTarget: number;
+                            photos: {
+                                before: number;
+                                after: number;
+                            };
+                            partRequests: {
+                                /** Format: uuid */
+                                id: string;
+                                /** @enum {string} */
+                                status: "pending" | "approved" | "declined" | "cancelled";
+                                total: number;
+                                note: string | null;
+                                sentAt: string;
+                                respondedAt: string | null;
+                                items: {
+                                    /** Format: uuid */
+                                    id: string;
+                                    name: string;
+                                    brand: string | null;
+                                    quantity: number;
+                                    unitPrice: number;
+                                    lineTotal: number;
+                                }[];
+                            }[];
+                            dispute: {
+                                /** Format: uuid */
+                                id: string;
+                                ref: string;
+                                category: string;
+                                description: string | null;
+                                status: string;
+                                workerResponse: string | null;
+                                workerResponseDueAt: string | null;
+                                createdAt: string;
+                            } | null;
+                            codeLog: {
+                                at: string;
+                                succeeded: boolean;
+                            }[];
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                410: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/worker/jobs/{id}/day-trip": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Day 2+ of a multi-day job: Start travel (the job stays in progress) */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            id: string;
+                            ref: string;
+                            /** @enum {string} */
+                            kind: "standard" | "emergency";
+                            /** @enum {string} */
+                            status: "pending_payment" | "searching" | "pool_widened" | "escalated" | "assigned" | "en_route" | "arrived" | "in_progress" | "completed" | "incomplete" | "cancelled" | "worker_no_show" | "resident_no_show" | "expired";
+                            category: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                                icon: string | null;
+                                tradeLabel: string | null;
+                            };
+                            issue: string;
+                            windowStart: string | null;
+                            windowEnd: string | null;
+                            society: {
+                                name: string;
+                                locality: string | null;
+                            };
+                            /** @description "506, Tower B" or "Lobby · Tower A" */
+                            place: string;
+                            /** @description “Working · day n of N”; in lists n follows the calendar */
+                            days: {
+                                /** @description Day n */
+                                index: number;
+                                /** @description of N booked days (1 for most jobs; Civil & carpentry can add days) */
+                                total: number;
+                                endsOn: string | null;
+                                /** @description The worker tapped “Done for today” */
+                                doneToday: boolean;
+                                /** @description Show “Finish job” instead of “Done for today” */
+                                isLastDay: boolean;
+                                /**
+                                 * @description Multi-day jobs in progress, today: start = day 2+ not set off yet (Start travel); en_route = on the way; working; done_today
+                                 * @enum {string}
+                                 */
+                                phase: "start" | "en_route" | "working" | "done_today";
+                                /** @description Day 2+: when the worker arrived today (the day’s timer starts here) */
+                                todayStartedAt: string | null;
+                            };
+                            completedAt: string | null;
+                            rating: number | null;
+                            note: string | null;
+                            address: string;
+                            /** @description Society pin to navigate to; null until ops set it */
+                            destination: {
+                                latitude: number;
+                                longitude: number;
+                            } | null;
+                            /** @description Society address for navigation, without the flat or tower */
+                            navAddress: string;
+                            /** @description Which gate to use, what to tell the guard */
+                            entryNote: string | null;
+                            resident: {
+                                name: string | null;
+                                phone: string | null;
+                            } | null;
+                            codeHolderName: string | null;
+                            codeVerifiedAt: string | null;
+                            codeAttemptsLeft: number;
+                            codeLocked: boolean;
+                            acceptedAt: string | null;
+                            enRouteAt: string | null;
+                            arrivedAt: string | null;
+                            startedAt: string | null;
+                            jobNumberInMonth: number | null;
+                            monthTarget: number;
+                            photos: {
+                                before: number;
+                                after: number;
+                            };
+                            partRequests: {
+                                /** Format: uuid */
+                                id: string;
+                                /** @enum {string} */
+                                status: "pending" | "approved" | "declined" | "cancelled";
+                                total: number;
+                                note: string | null;
+                                sentAt: string;
+                                respondedAt: string | null;
+                                items: {
+                                    /** Format: uuid */
+                                    id: string;
+                                    name: string;
+                                    brand: string | null;
+                                    quantity: number;
+                                    unitPrice: number;
+                                    lineTotal: number;
+                                }[];
+                            }[];
+                            dispute: {
+                                /** Format: uuid */
+                                id: string;
+                                ref: string;
+                                category: string;
+                                description: string | null;
+                                status: string;
+                                workerResponse: string | null;
+                                workerResponseDueAt: string | null;
+                                createdAt: string;
+                            } | null;
+                            codeLog: {
+                                at: string;
+                                succeeded: boolean;
+                            }[];
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                410: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/worker/jobs/{id}/day-arrived": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Day 2+ of a multi-day job: I’ve arrived — back to work, no door code */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            id: string;
+                            ref: string;
+                            /** @enum {string} */
+                            kind: "standard" | "emergency";
+                            /** @enum {string} */
+                            status: "pending_payment" | "searching" | "pool_widened" | "escalated" | "assigned" | "en_route" | "arrived" | "in_progress" | "completed" | "incomplete" | "cancelled" | "worker_no_show" | "resident_no_show" | "expired";
+                            category: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                                icon: string | null;
+                                tradeLabel: string | null;
+                            };
+                            issue: string;
+                            windowStart: string | null;
+                            windowEnd: string | null;
+                            society: {
+                                name: string;
+                                locality: string | null;
+                            };
+                            /** @description "506, Tower B" or "Lobby · Tower A" */
+                            place: string;
+                            /** @description “Working · day n of N”; in lists n follows the calendar */
+                            days: {
+                                /** @description Day n */
+                                index: number;
+                                /** @description of N booked days (1 for most jobs; Civil & carpentry can add days) */
+                                total: number;
+                                endsOn: string | null;
+                                /** @description The worker tapped “Done for today” */
+                                doneToday: boolean;
+                                /** @description Show “Finish job” instead of “Done for today” */
+                                isLastDay: boolean;
+                                /**
+                                 * @description Multi-day jobs in progress, today: start = day 2+ not set off yet (Start travel); en_route = on the way; working; done_today
+                                 * @enum {string}
+                                 */
+                                phase: "start" | "en_route" | "working" | "done_today";
+                                /** @description Day 2+: when the worker arrived today (the day’s timer starts here) */
+                                todayStartedAt: string | null;
                             };
                             completedAt: string | null;
                             rating: number | null;
@@ -15462,6 +16073,13 @@ export interface paths {
                                 doneToday: boolean;
                                 /** @description Show “Finish job” instead of “Done for today” */
                                 isLastDay: boolean;
+                                /**
+                                 * @description Multi-day jobs in progress, today: start = day 2+ not set off yet (Start travel); en_route = on the way; working; done_today
+                                 * @enum {string}
+                                 */
+                                phase: "start" | "en_route" | "working" | "done_today";
+                                /** @description Day 2+: when the worker arrived today (the day’s timer starts here) */
+                                todayStartedAt: string | null;
                             };
                             completedAt: string | null;
                             rating: number | null;
@@ -15677,6 +16295,13 @@ export interface paths {
                                 doneToday: boolean;
                                 /** @description Show “Finish job” instead of “Done for today” */
                                 isLastDay: boolean;
+                                /**
+                                 * @description Multi-day jobs in progress, today: start = day 2+ not set off yet (Start travel); en_route = on the way; working; done_today
+                                 * @enum {string}
+                                 */
+                                phase: "start" | "en_route" | "working" | "done_today";
+                                /** @description Day 2+: when the worker arrived today (the day’s timer starts here) */
+                                todayStartedAt: string | null;
                             };
                             completedAt: string | null;
                             rating: number | null;
@@ -15887,6 +16512,13 @@ export interface paths {
                                 doneToday: boolean;
                                 /** @description Show “Finish job” instead of “Done for today” */
                                 isLastDay: boolean;
+                                /**
+                                 * @description Multi-day jobs in progress, today: start = day 2+ not set off yet (Start travel); en_route = on the way; working; done_today
+                                 * @enum {string}
+                                 */
+                                phase: "start" | "en_route" | "working" | "done_today";
+                                /** @description Day 2+: when the worker arrived today (the day’s timer starts here) */
+                                todayStartedAt: string | null;
                             };
                             completedAt: string | null;
                             rating: number | null;
@@ -16096,6 +16728,13 @@ export interface paths {
                                 doneToday: boolean;
                                 /** @description Show “Finish job” instead of “Done for today” */
                                 isLastDay: boolean;
+                                /**
+                                 * @description Multi-day jobs in progress, today: start = day 2+ not set off yet (Start travel); en_route = on the way; working; done_today
+                                 * @enum {string}
+                                 */
+                                phase: "start" | "en_route" | "working" | "done_today";
+                                /** @description Day 2+: when the worker arrived today (the day’s timer starts here) */
+                                todayStartedAt: string | null;
                             };
                             completedAt: string | null;
                             rating: number | null;
@@ -16307,6 +16946,13 @@ export interface paths {
                                 doneToday: boolean;
                                 /** @description Show “Finish job” instead of “Done for today” */
                                 isLastDay: boolean;
+                                /**
+                                 * @description Multi-day jobs in progress, today: start = day 2+ not set off yet (Start travel); en_route = on the way; working; done_today
+                                 * @enum {string}
+                                 */
+                                phase: "start" | "en_route" | "working" | "done_today";
+                                /** @description Day 2+: when the worker arrived today (the day’s timer starts here) */
+                                todayStartedAt: string | null;
                             };
                             completedAt: string | null;
                             rating: number | null;
@@ -16632,6 +17278,13 @@ export interface paths {
                                 doneToday: boolean;
                                 /** @description Show “Finish job” instead of “Done for today” */
                                 isLastDay: boolean;
+                                /**
+                                 * @description Multi-day jobs in progress, today: start = day 2+ not set off yet (Start travel); en_route = on the way; working; done_today
+                                 * @enum {string}
+                                 */
+                                phase: "start" | "en_route" | "working" | "done_today";
+                                /** @description Day 2+: when the worker arrived today (the day’s timer starts here) */
+                                todayStartedAt: string | null;
                             };
                             completedAt: string | null;
                             rating: number | null;
@@ -17086,6 +17739,13 @@ export interface paths {
                                     doneToday: boolean;
                                     /** @description Show “Finish job” instead of “Done for today” */
                                     isLastDay: boolean;
+                                    /**
+                                     * @description Multi-day jobs in progress, today: start = day 2+ not set off yet (Start travel); en_route = on the way; working; done_today
+                                     * @enum {string}
+                                     */
+                                    phase: "start" | "en_route" | "working" | "done_today";
+                                    /** @description Day 2+: when the worker arrived today (the day’s timer starts here) */
+                                    todayStartedAt: string | null;
                                 };
                                 completedAt: string | null;
                                 rating: number | null;
@@ -17703,6 +18363,11 @@ export interface paths {
                                     serviceItemId: string;
                                     name: string;
                                     basePrice: number;
+                                    estMinutes: number | null;
+                                    /** @description Only this society has it (Ops added it here); otherwise shared by every society */
+                                    owned: boolean;
+                                    /** @description Taken away from this society; can be brought back */
+                                    removed: boolean;
                                     /** @description Current society price (base price until ops sets one) */
                                     price: number;
                                     /** @description Ops has typed a price for this society */
@@ -17900,6 +18565,11 @@ export interface paths {
                                     serviceItemId: string;
                                     name: string;
                                     basePrice: number;
+                                    estMinutes: number | null;
+                                    /** @description Only this society has it (Ops added it here); otherwise shared by every society */
+                                    owned: boolean;
+                                    /** @description Taken away from this society; can be brought back */
+                                    removed: boolean;
                                     /** @description Current society price (base price until ops sets one) */
                                     price: number;
                                     /** @description Ops has typed a price for this society */
@@ -18068,6 +18738,23 @@ export interface paths {
                             groupId: string;
                             monthly: number;
                         }[];
+                        /** @description The society's own sub-services: add new ones, or rename / reprice existing ones */
+                        items?: {
+                            /**
+                             * Format: uuid
+                             * @description Leave out to add a sub-service only this society has
+                             */
+                            id?: string;
+                            /** Format: uuid */
+                            categoryId: string;
+                            name: string;
+                            price: number;
+                            estMinutes?: number | null;
+                        }[];
+                        /** @description Take sub-services away from this society (a shared one is hidden here only) */
+                        removedItemIds?: string[];
+                        /** @description Bring removed sub-services back */
+                        restoredItemIds?: string[];
                         /**
                          * Format: date
                          * @description Free uses and pools: from this month (default); prices: from today (default)
@@ -18112,6 +18799,11 @@ export interface paths {
                                     serviceItemId: string;
                                     name: string;
                                     basePrice: number;
+                                    estMinutes: number | null;
+                                    /** @description Only this society has it (Ops added it here); otherwise shared by every society */
+                                    owned: boolean;
+                                    /** @description Taken away from this society; can be brought back */
+                                    removed: boolean;
                                     /** @description Current society price (base price until ops sets one) */
                                     price: number;
                                     /** @description Ops has typed a price for this society */
@@ -20035,6 +20727,13 @@ export interface paths {
                                     doneToday: boolean;
                                     /** @description Show “Finish job” instead of “Done for today” */
                                     isLastDay: boolean;
+                                    /**
+                                     * @description Multi-day jobs in progress, today: start = day 2+ not set off yet (Start travel); en_route = on the way; working; done_today
+                                     * @enum {string}
+                                     */
+                                    phase: "start" | "en_route" | "working" | "done_today";
+                                    /** @description Day 2+: when the worker arrived today (the day’s timer starts here) */
+                                    todayStartedAt: string | null;
                                 };
                                 slotWindowId: number | null;
                                 windowStart: string | null;
@@ -20242,6 +20941,13 @@ export interface paths {
                                 doneToday: boolean;
                                 /** @description Show “Finish job” instead of “Done for today” */
                                 isLastDay: boolean;
+                                /**
+                                 * @description Multi-day jobs in progress, today: start = day 2+ not set off yet (Start travel); en_route = on the way; working; done_today
+                                 * @enum {string}
+                                 */
+                                phase: "start" | "en_route" | "working" | "done_today";
+                                /** @description Day 2+: when the worker arrived today (the day’s timer starts here) */
+                                todayStartedAt: string | null;
                             };
                             slotWindowId: number | null;
                             windowStart: string | null;
@@ -20451,6 +21157,13 @@ export interface paths {
                                     doneToday: boolean;
                                     /** @description Show “Finish job” instead of “Done for today” */
                                     isLastDay: boolean;
+                                    /**
+                                     * @description Multi-day jobs in progress, today: start = day 2+ not set off yet (Start travel); en_route = on the way; working; done_today
+                                     * @enum {string}
+                                     */
+                                    phase: "start" | "en_route" | "working" | "done_today";
+                                    /** @description Day 2+: when the worker arrived today (the day’s timer starts here) */
+                                    todayStartedAt: string | null;
                                 };
                                 slotWindowId: number | null;
                                 windowStart: string | null;
@@ -21344,22 +22057,48 @@ export interface paths {
                         };
                         /** @description Wizard: services opted, prices, free uses per resident, shared pools. All typed by ops; nothing is defaulted */
                         config?: {
+                            /** @description Every category the society opts for (others are switched off) */
                             services?: string[];
+                            /** @description Society prices; items left out keep their current price */
                             prices?: {
                                 /** Format: uuid */
                                 serviceItemId: string;
                                 price: number;
                             }[];
+                            /** @description Free uses per resident per month, for per-resident groups (Plumbing & electrical) */
                             allowances?: {
                                 /** Format: uuid */
                                 groupId: string;
                                 monthly: number;
                             }[];
+                            /** @description Free uses the whole society shares per month, for shared groups (Carpentry, mason & more; Society services = common areas, secretary only) */
                             pools?: {
                                 /** Format: uuid */
                                 groupId: string;
                                 monthly: number;
                             }[];
+                            /** @description The society's own sub-services: add new ones, or rename / reprice existing ones */
+                            items?: {
+                                /**
+                                 * Format: uuid
+                                 * @description Leave out to add a sub-service only this society has
+                                 */
+                                id?: string;
+                                /** Format: uuid */
+                                categoryId: string;
+                                name: string;
+                                price: number;
+                                estMinutes?: number | null;
+                            }[];
+                            /** @description Take sub-services away from this society (a shared one is hidden here only) */
+                            removedItemIds?: string[];
+                            /** @description Bring removed sub-services back */
+                            restoredItemIds?: string[];
+                            /**
+                             * Format: date
+                             * @description Free uses and pools: from this month (default); prices: from today (default)
+                             */
+                            effectiveFrom?: string;
                         };
                     };
                 };
@@ -21735,6 +22474,13 @@ export interface paths {
                                     doneToday: boolean;
                                     /** @description Show “Finish job” instead of “Done for today” */
                                     isLastDay: boolean;
+                                    /**
+                                     * @description Multi-day jobs in progress, today: start = day 2+ not set off yet (Start travel); en_route = on the way; working; done_today
+                                     * @enum {string}
+                                     */
+                                    phase: "start" | "en_route" | "working" | "done_today";
+                                    /** @description Day 2+: when the worker arrived today (the day’s timer starts here) */
+                                    todayStartedAt: string | null;
                                 };
                                 slotWindowId: number | null;
                                 windowStart: string | null;
@@ -23638,6 +24384,13 @@ export interface paths {
                                     doneToday: boolean;
                                     /** @description Show “Finish job” instead of “Done for today” */
                                     isLastDay: boolean;
+                                    /**
+                                     * @description Multi-day jobs in progress, today: start = day 2+ not set off yet (Start travel); en_route = on the way; working; done_today
+                                     * @enum {string}
+                                     */
+                                    phase: "start" | "en_route" | "working" | "done_today";
+                                    /** @description Day 2+: when the worker arrived today (the day’s timer starts here) */
+                                    todayStartedAt: string | null;
                                 };
                                 slotWindowId: number | null;
                                 windowStart: string | null;
@@ -24163,6 +24916,13 @@ export interface paths {
                                     doneToday: boolean;
                                     /** @description Show “Finish job” instead of “Done for today” */
                                     isLastDay: boolean;
+                                    /**
+                                     * @description Multi-day jobs in progress, today: start = day 2+ not set off yet (Start travel); en_route = on the way; working; done_today
+                                     * @enum {string}
+                                     */
+                                    phase: "start" | "en_route" | "working" | "done_today";
+                                    /** @description Day 2+: when the worker arrived today (the day’s timer starts here) */
+                                    todayStartedAt: string | null;
                                 };
                                 slotWindowId: number | null;
                                 windowStart: string | null;
