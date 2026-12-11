@@ -28,6 +28,14 @@ function Empty({ children }: { children: React.ReactNode }) {
   return <p className="rounded-lg border border-dashed p-6 text-center text-sm text-muted-foreground">{children}</p>
 }
 
+const EXTENSION_STATUS = {
+  applied: "Added",
+  pending_payment: "Waiting for payment",
+  awaiting_secretary: "Asked the secretary",
+  declined: "Secretary declined",
+  cancelled: "Cancelled",
+} as const
+
 export function BookingDetailView({ id }: { id: string }) {
   const qc = useQueryClient()
   const [assignOpen, setAssignOpen] = useState(false)
@@ -289,13 +297,15 @@ export function BookingDetailView({ id }: { id: string }) {
                   <div key={x.id} className="flex flex-col gap-0.5">
                     <div className="flex flex-wrap items-center gap-2 font-medium">
                       +{x.extraDays} {x.extraDays === 1 ? "day" : "days"}, until {date(x.newEndDate)}
-                      <StatusBadge tone={x.status === "applied" ? "success" : x.status === "pending_payment" ? "warning" : "neutral"}>
-                        {x.status === "applied" ? "Added" : x.status === "pending_payment" ? "Waiting for payment" : "Cancelled"}
+                      <StatusBadge tone={x.status === "applied" ? "success" : x.status === "pending_payment" || x.status === "awaiting_secretary" ? "warning" : "neutral"}>
+                        {EXTENSION_STATUS[x.status]}
                       </StatusBadge>
                     </div>
                     <p className="text-xs text-muted-foreground">
                       {[
-                        x.freeDays ? `${x.freeDays} from free uses` : null,
+                        x.freeDays - x.coverDays ? `${x.freeDays - x.coverDays} from free uses` : null,
+                        x.coverDays ? `${x.coverDays} covered by the secretary${x.coverPool ? ` from ${x.coverPool}` : ""}` : null,
+                        x.status === "declined" ? `declined by the secretary${x.declineNote ? `: “${x.declineNote}”` : ""}` : null,
                         x.paidDays ? `${x.paidDays} paid · ${money(x.amount)}` : null,
                         x.requestedBy ? `asked by ${x.requestedBy}` : null,
                         dateTime(x.appliedAt ?? x.createdAt),
