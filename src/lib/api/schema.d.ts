@@ -3284,8 +3284,17 @@ export interface paths {
                                 paidDays: number;
                                 /** @description Paid for the paid days */
                                 amount: number;
-                                /** @enum {string} */
-                                status: "pending_payment" | "applied" | "cancelled";
+                                /**
+                                 * @description awaiting_secretary: the resident asked the secretary to cover the days; declined: the secretary said no
+                                 * @enum {string}
+                                 */
+                                status: "pending_payment" | "awaiting_secretary" | "applied" | "cancelled" | "declined";
+                                /** @description Days the secretary covered from a shared pool */
+                                coverDays: number;
+                                /** @description The shared pool the secretary chose */
+                                coverPool: string | null;
+                                declineNote: string | null;
+                                decidedAt: string | null;
                                 newEndDate: string;
                                 createdAt: string;
                                 appliedAt: string | null;
@@ -3557,8 +3566,17 @@ export interface paths {
                                 paidDays: number;
                                 /** @description Paid for the paid days */
                                 amount: number;
-                                /** @enum {string} */
-                                status: "pending_payment" | "applied" | "cancelled";
+                                /**
+                                 * @description awaiting_secretary: the resident asked the secretary to cover the days; declined: the secretary said no
+                                 * @enum {string}
+                                 */
+                                status: "pending_payment" | "awaiting_secretary" | "applied" | "cancelled" | "declined";
+                                /** @description Days the secretary covered from a shared pool */
+                                coverDays: number;
+                                /** @description The shared pool the secretary chose */
+                                coverPool: string | null;
+                                declineNote: string | null;
+                                decidedAt: string | null;
                                 newEndDate: string;
                                 createdAt: string;
                                 appliedAt: string | null;
@@ -3984,8 +4002,17 @@ export interface paths {
                                 paidDays: number;
                                 /** @description Paid for the paid days */
                                 amount: number;
-                                /** @enum {string} */
-                                status: "pending_payment" | "applied" | "cancelled";
+                                /**
+                                 * @description awaiting_secretary: the resident asked the secretary to cover the days; declined: the secretary said no
+                                 * @enum {string}
+                                 */
+                                status: "pending_payment" | "awaiting_secretary" | "applied" | "cancelled" | "declined";
+                                /** @description Days the secretary covered from a shared pool */
+                                coverDays: number;
+                                /** @description The shared pool the secretary chose */
+                                coverPool: string | null;
+                                declineNote: string | null;
+                                decidedAt: string | null;
                                 newEndDate: string;
                                 createdAt: string;
                                 appliedAt: string | null;
@@ -4367,8 +4394,17 @@ export interface paths {
                                 paidDays: number;
                                 /** @description Paid for the paid days */
                                 amount: number;
-                                /** @enum {string} */
-                                status: "pending_payment" | "applied" | "cancelled";
+                                /**
+                                 * @description awaiting_secretary: the resident asked the secretary to cover the days; declined: the secretary said no
+                                 * @enum {string}
+                                 */
+                                status: "pending_payment" | "awaiting_secretary" | "applied" | "cancelled" | "declined";
+                                /** @description Days the secretary covered from a shared pool */
+                                coverDays: number;
+                                /** @description The shared pool the secretary chose */
+                                coverPool: string | null;
+                                declineNote: string | null;
+                                decidedAt: string | null;
                                 newEndDate: string;
                                 createdAt: string;
                                 appliedAt: string | null;
@@ -4650,8 +4686,17 @@ export interface paths {
                                 paidDays: number;
                                 /** @description Paid for the paid days */
                                 amount: number;
-                                /** @enum {string} */
-                                status: "pending_payment" | "applied" | "cancelled";
+                                /**
+                                 * @description awaiting_secretary: the resident asked the secretary to cover the days; declined: the secretary said no
+                                 * @enum {string}
+                                 */
+                                status: "pending_payment" | "awaiting_secretary" | "applied" | "cancelled" | "declined";
+                                /** @description Days the secretary covered from a shared pool */
+                                coverDays: number;
+                                /** @description The shared pool the secretary chose */
+                                coverPool: string | null;
+                                declineNote: string | null;
+                                decidedAt: string | null;
                                 newEndDate: string;
                                 createdAt: string;
                                 appliedAt: string | null;
@@ -4926,8 +4971,17 @@ export interface paths {
                                 paidDays: number;
                                 /** @description Paid for the paid days */
                                 amount: number;
-                                /** @enum {string} */
-                                status: "pending_payment" | "applied" | "cancelled";
+                                /**
+                                 * @description awaiting_secretary: the resident asked the secretary to cover the days; declined: the secretary said no
+                                 * @enum {string}
+                                 */
+                                status: "pending_payment" | "awaiting_secretary" | "applied" | "cancelled" | "declined";
+                                /** @description Days the secretary covered from a shared pool */
+                                coverDays: number;
+                                /** @description The shared pool the secretary chose */
+                                coverPool: string | null;
+                                declineNote: string | null;
+                                decidedAt: string | null;
                                 newEndDate: string;
                                 createdAt: string;
                                 appliedAt: string | null;
@@ -5214,8 +5268,17 @@ export interface paths {
                                 paidDays: number;
                                 /** @description Paid for the paid days */
                                 amount: number;
-                                /** @enum {string} */
-                                status: "pending_payment" | "applied" | "cancelled";
+                                /**
+                                 * @description awaiting_secretary: the resident asked the secretary to cover the days; declined: the secretary said no
+                                 * @enum {string}
+                                 */
+                                status: "pending_payment" | "awaiting_secretary" | "applied" | "cancelled" | "declined";
+                                /** @description Days the secretary covered from a shared pool */
+                                coverDays: number;
+                                /** @description The shared pool the secretary chose */
+                                coverPool: string | null;
+                                declineNote: string | null;
+                                decidedAt: string | null;
                                 newEndDate: string;
                                 createdAt: string;
                                 appliedAt: string | null;
@@ -5528,8 +5591,17 @@ export interface paths {
                                 paidDays: number;
                                 /** @description Paid for the paid days */
                                 amount: number;
-                                /** @enum {string} */
-                                status: "pending_payment" | "applied" | "cancelled";
+                                /**
+                                 * @description awaiting_secretary: the resident asked the secretary to cover the days; declined: the secretary said no
+                                 * @enum {string}
+                                 */
+                                status: "pending_payment" | "awaiting_secretary" | "applied" | "cancelled" | "declined";
+                                /** @description Days the secretary covered from a shared pool */
+                                coverDays: number;
+                                /** @description The shared pool the secretary chose */
+                                coverPool: string | null;
+                                declineNote: string | null;
+                                decidedAt: string | null;
                                 newEndDate: string;
                                 createdAt: string;
                                 appliedAt: string | null;
@@ -5811,8 +5883,17 @@ export interface paths {
                                 paidDays: number;
                                 /** @description Paid for the paid days */
                                 amount: number;
-                                /** @enum {string} */
-                                status: "pending_payment" | "applied" | "cancelled";
+                                /**
+                                 * @description awaiting_secretary: the resident asked the secretary to cover the days; declined: the secretary said no
+                                 * @enum {string}
+                                 */
+                                status: "pending_payment" | "awaiting_secretary" | "applied" | "cancelled" | "declined";
+                                /** @description Days the secretary covered from a shared pool */
+                                coverDays: number;
+                                /** @description The shared pool the secretary chose */
+                                coverPool: string | null;
+                                declineNote: string | null;
+                                decidedAt: string | null;
                                 newEndDate: string;
                                 createdAt: string;
                                 appliedAt: string | null;
@@ -6097,8 +6178,17 @@ export interface paths {
                                 paidDays: number;
                                 /** @description Paid for the paid days */
                                 amount: number;
-                                /** @enum {string} */
-                                status: "pending_payment" | "applied" | "cancelled";
+                                /**
+                                 * @description awaiting_secretary: the resident asked the secretary to cover the days; declined: the secretary said no
+                                 * @enum {string}
+                                 */
+                                status: "pending_payment" | "awaiting_secretary" | "applied" | "cancelled" | "declined";
+                                /** @description Days the secretary covered from a shared pool */
+                                coverDays: number;
+                                /** @description The shared pool the secretary chose */
+                                coverPool: string | null;
+                                declineNote: string | null;
+                                decidedAt: string | null;
                                 newEndDate: string;
                                 createdAt: string;
                                 appliedAt: string | null;
@@ -6197,6 +6287,10 @@ export interface paths {
                             /** @description Free uses left in the group before this */
                             freeLeft: number;
                             newEndDate: string;
+                            /** @description Some days are paid and one of the society’s shared pools could cover them all */
+                            canAskSecretary: boolean;
+                            /** @description The most any one shared pool can still give this month */
+                            societyFreeLeft: number;
                         };
                     };
                 };
@@ -6278,6 +6372,11 @@ export interface paths {
                          */
                         requestId: string;
                         /**
+                         * @description Instead of paying: ask the secretary to cover the days from a shared pool (they approve or decline)
+                         * @default false
+                         */
+                        askSecretary?: boolean;
+                        /**
                          * @description Used only when some days are paid
                          * @default upi
                          * @enum {string}
@@ -6308,8 +6407,17 @@ export interface paths {
                                 paidDays: number;
                                 /** @description Paid for the paid days */
                                 amount: number;
-                                /** @enum {string} */
-                                status: "pending_payment" | "applied" | "cancelled";
+                                /**
+                                 * @description awaiting_secretary: the resident asked the secretary to cover the days; declined: the secretary said no
+                                 * @enum {string}
+                                 */
+                                status: "pending_payment" | "awaiting_secretary" | "applied" | "cancelled" | "declined";
+                                /** @description Days the secretary covered from a shared pool */
+                                coverDays: number;
+                                /** @description The shared pool the secretary chose */
+                                coverPool: string | null;
+                                declineNote: string | null;
+                                decidedAt: string | null;
                                 newEndDate: string;
                                 createdAt: string;
                                 appliedAt: string | null;
@@ -6501,8 +6609,17 @@ export interface paths {
                                     paidDays: number;
                                     /** @description Paid for the paid days */
                                     amount: number;
-                                    /** @enum {string} */
-                                    status: "pending_payment" | "applied" | "cancelled";
+                                    /**
+                                     * @description awaiting_secretary: the resident asked the secretary to cover the days; declined: the secretary said no
+                                     * @enum {string}
+                                     */
+                                    status: "pending_payment" | "awaiting_secretary" | "applied" | "cancelled" | "declined";
+                                    /** @description Days the secretary covered from a shared pool */
+                                    coverDays: number;
+                                    /** @description The shared pool the secretary chose */
+                                    coverPool: string | null;
+                                    declineNote: string | null;
+                                    decidedAt: string | null;
                                     newEndDate: string;
                                     createdAt: string;
                                     appliedAt: string | null;
@@ -6590,6 +6707,291 @@ export interface paths {
                 };
                 /** @description Default Response */
                 503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/resident/bookings/{id}/extend/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Withdraw extra days still waiting on the secretary or on payment */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            id: string;
+                            ref: string;
+                            /** @enum {string} */
+                            kind: "standard" | "emergency";
+                            /** @enum {string} */
+                            status: "pending_payment" | "searching" | "pool_widened" | "escalated" | "assigned" | "en_route" | "arrived" | "in_progress" | "completed" | "incomplete" | "cancelled" | "worker_no_show" | "resident_no_show" | "expired";
+                            category: {
+                                /** Format: uuid */
+                                id: string;
+                                slug: string;
+                                name: string;
+                                icon: string | null;
+                                tradeLabel: string | null;
+                                group: {
+                                    slug: string;
+                                    /**
+                                     * @description addon = no automatic matching: homiGo ops assign the worker
+                                     * @enum {string}
+                                     */
+                                    kind: "resident_allowance" | "common_area" | "addon";
+                                    /** @enum {string} */
+                                    countingUnit: "visit" | "worker_day";
+                                } | null;
+                            };
+                            item: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                            } | null;
+                            emergencyType: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                            } | null;
+                            /** @description Item name, emergency type or the custom issue — whatever describes the job */
+                            issue: string;
+                            note: string | null;
+                            place: {
+                                /** @enum {string} */
+                                targetType: "unit" | "common_area";
+                                /** @description e.g. "506, Tower B" or "Lobby · Tower A" */
+                                label: string;
+                                unitNumber: string | null;
+                                tower: string | null;
+                                commonArea: string | null;
+                            };
+                            /** @enum {string} */
+                            bookedByRole: "resident" | "secretary" | "admin";
+                            scheduledDate: string | null;
+                            /** @description Multi-day jobs: 1 use = 1 worker-day */
+                            days: {
+                                /** @description Day n */
+                                index: number;
+                                /** @description of N booked days (1 for most jobs; Civil & carpentry can add days) */
+                                total: number;
+                                endsOn: string | null;
+                                /** @description The worker tapped “Done for today” */
+                                doneToday: boolean;
+                                /** @description Show “Finish job” instead of “Done for today” */
+                                isLastDay: boolean;
+                                /**
+                                 * @description Multi-day jobs in progress, today: start = day 2+ not set off yet (Start travel); en_route = on the way; working; done_today
+                                 * @enum {string}
+                                 */
+                                phase: "start" | "en_route" | "working" | "done_today";
+                                /** @description Day 2+: when the worker arrived today (the day’s timer starts here) */
+                                todayStartedAt: string | null;
+                            };
+                            slotWindowId: number | null;
+                            windowStart: string | null;
+                            windowEnd: string | null;
+                            /**
+                             * @description society_pool = the retired society reserve (history only); resident_allowance = the resident's own free uses; society_group_pool = one of the society's shared pools (Carpentry, mason & more; Society services), booked by the secretary; addon_pack = a paid monthly pack
+                             * @enum {string}
+                             */
+                            funding: "society_pool" | "self_pay" | "society_billed" | "homigo_credit" | "resident_allowance" | "addon_pack" | "society_group_pool";
+                            price: number;
+                            coveredAmount: number;
+                            payableAmount: number;
+                            worker: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string | null;
+                                phone: string | null;
+                                photoUrl: string | null;
+                                rating: number | null;
+                                ratingCount: number;
+                                jobsCompleted: number;
+                                yearsExperience: number | null;
+                            } | null;
+                            createdAt: string;
+                            acceptedAt: string | null;
+                            enRouteAt: string | null;
+                            arrivedAt: string | null;
+                            startedAt: string | null;
+                            /** @description When the worker entered the door code; the job counts as started from here */
+                            codeVerifiedAt: string | null;
+                            completedAt: string | null;
+                            cancelledAt: string | null;
+                            /** @enum {string|null} */
+                            cancelledByRole: "resident" | "secretary" | "worker" | "admin" | "system" | null;
+                            lateCancel: boolean;
+                            slaAcceptBy: string | null;
+                            slotHoldExpiresAt: string | null;
+                            /** @description For the code holder and the booker */
+                            doorCode: string | null;
+                            /** @enum {string|null} */
+                            codeHolder: "me" | "resident" | "secretary" | null;
+                            /** @description Latest pending offer expiry while searching */
+                            offerExpiresAt: string | null;
+                            workersNotified: number;
+                            escalatedAt: string | null;
+                            completionNote: string | null;
+                            incompleteReason: string | null;
+                            cancelReason: string | null;
+                            resident: {
+                                name: string | null;
+                                phone: string | null;
+                            } | null;
+                            timeline: {
+                                /** @enum {string} */
+                                status: "pending_payment" | "searching" | "pool_widened" | "escalated" | "assigned" | "en_route" | "arrived" | "in_progress" | "completed" | "incomplete" | "cancelled" | "worker_no_show" | "resident_no_show" | "expired";
+                                at: string;
+                                actorRole: string | null;
+                            }[];
+                            partRequests: {
+                                /** Format: uuid */
+                                id: string;
+                                /** @enum {string} */
+                                status: "pending" | "approved" | "declined" | "cancelled";
+                                total: number;
+                                note: string | null;
+                                sentAt: string;
+                                respondedAt: string | null;
+                                items: {
+                                    /** Format: uuid */
+                                    id: string;
+                                    name: string;
+                                    brand: string | null;
+                                    quantity: number;
+                                    unitPrice: number;
+                                    lineTotal: number;
+                                }[];
+                                photoPaths: string[];
+                            }[];
+                            rating: {
+                                stars: number;
+                                comment: string | null;
+                                createdAt: string;
+                            } | null;
+                            dispute: {
+                                /** Format: uuid */
+                                id: string;
+                                ref: string;
+                                category: string;
+                                description: string | null;
+                                status: string;
+                                outcome: string | null;
+                                resolutionNote: string | null;
+                                resolvedAt: string | null;
+                                createdAt: string;
+                                /** Format: uuid */
+                                returnBookingId: string | null;
+                                returnWindowStart: string | null;
+                                returnWindowEnd: string | null;
+                            } | null;
+                            payments: {
+                                /** Format: uuid */
+                                id: string;
+                                purpose: string;
+                                amount: number;
+                                method: string | null;
+                                status: string;
+                                paidAt: string | null;
+                                failureReason: string | null;
+                                createdAt: string;
+                            }[];
+                            extensions: {
+                                /** Format: uuid */
+                                id: string;
+                                extraDays: number;
+                                freeDays: number;
+                                paidDays: number;
+                                /** @description Paid for the paid days */
+                                amount: number;
+                                /**
+                                 * @description awaiting_secretary: the resident asked the secretary to cover the days; declined: the secretary said no
+                                 * @enum {string}
+                                 */
+                                status: "pending_payment" | "awaiting_secretary" | "applied" | "cancelled" | "declined";
+                                /** @description Days the secretary covered from a shared pool */
+                                coverDays: number;
+                                /** @description The shared pool the secretary chose */
+                                coverPool: string | null;
+                                declineNote: string | null;
+                                decidedAt: string | null;
+                                newEndDate: string;
+                                createdAt: string;
+                                appliedAt: string | null;
+                            }[];
+                            /** @description Civil & carpentry job under way, caller is the resident or code holder, nothing pending */
+                            canExtend: boolean;
+                            /** @description Problems can be reported until this time */
+                            disputeDeadline: string | null;
+                            /** @description Cancel before this to get the free visit back */
+                            cancelFreeUntil: string | null;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -9041,6 +9443,575 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/secretary/extension-requests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Residents asking the society to cover extra days on a job (oldest first) */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            id: string;
+                            /** @enum {string} */
+                            status: "awaiting_secretary" | "applied" | "declined" | "cancelled" | "pending_payment";
+                            /** Format: uuid */
+                            bookingId: string;
+                            bookingRef: string;
+                            category: string;
+                            resident: string | null;
+                            unitLabel: string;
+                            worker: string | null;
+                            extraDays: number;
+                            /** @description Free from what funded the booking (their own uses or its pool), taken first */
+                            ownFreeDays: number;
+                            /** @description Days the society would cover: all from one pool */
+                            needDays: number;
+                            pricePerDay: number;
+                            /** @description What the resident pays for those days if you decline */
+                            amountIfPaid: number;
+                            newEndDate: string;
+                            createdAt: string;
+                            coverDays: number;
+                            coverPool: string | null;
+                            declineNote: string | null;
+                            decidedAt: string | null;
+                            /** @description The society’s shared pools this month */
+                            pools: {
+                                group: {
+                                    /** Format: uuid */
+                                    id: string;
+                                    slug: string;
+                                    name: string;
+                                    /** @enum {string} */
+                                    kind: "resident_allowance" | "common_area" | "addon";
+                                    /** @enum {string} */
+                                    countingUnit: "visit" | "worker_day";
+                                    /**
+                                     * @description per_resident = each resident has their own monthly free uses; society_shared = one monthly pool the whole society shares, booked by the secretary
+                                     * @enum {string}
+                                     */
+                                    pooling: "per_resident" | "society_shared";
+                                };
+                                /** @description Set by homiGo ops; 0 until set */
+                                total: number;
+                                used: number;
+                                remaining: number;
+                                resetsOn: string;
+                            }[];
+                        }[];
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/secretary/extension-requests/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            id: string;
+                            /** @enum {string} */
+                            status: "awaiting_secretary" | "applied" | "declined" | "cancelled" | "pending_payment";
+                            /** Format: uuid */
+                            bookingId: string;
+                            bookingRef: string;
+                            category: string;
+                            resident: string | null;
+                            unitLabel: string;
+                            worker: string | null;
+                            extraDays: number;
+                            /** @description Free from what funded the booking (their own uses or its pool), taken first */
+                            ownFreeDays: number;
+                            /** @description Days the society would cover: all from one pool */
+                            needDays: number;
+                            pricePerDay: number;
+                            /** @description What the resident pays for those days if you decline */
+                            amountIfPaid: number;
+                            newEndDate: string;
+                            createdAt: string;
+                            coverDays: number;
+                            coverPool: string | null;
+                            declineNote: string | null;
+                            decidedAt: string | null;
+                            /** @description The society’s shared pools this month */
+                            pools: {
+                                group: {
+                                    /** Format: uuid */
+                                    id: string;
+                                    slug: string;
+                                    name: string;
+                                    /** @enum {string} */
+                                    kind: "resident_allowance" | "common_area" | "addon";
+                                    /** @enum {string} */
+                                    countingUnit: "visit" | "worker_day";
+                                    /**
+                                     * @description per_resident = each resident has their own monthly free uses; society_shared = one monthly pool the whole society shares, booked by the secretary
+                                     * @enum {string}
+                                     */
+                                    pooling: "per_resident" | "society_shared";
+                                };
+                                /** @description Set by homiGo ops; 0 until set */
+                                total: number;
+                                used: number;
+                                remaining: number;
+                                resetsOn: string;
+                            }[];
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/secretary/extension-requests/{id}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Cover the extra days from one shared pool; the days are added at once */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /**
+                         * Format: uuid
+                         * @description Carpentry, mason & more, or Society services
+                         */
+                        poolGroupId: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            id: string;
+                            /** @enum {string} */
+                            status: "awaiting_secretary" | "applied" | "declined" | "cancelled" | "pending_payment";
+                            /** Format: uuid */
+                            bookingId: string;
+                            bookingRef: string;
+                            category: string;
+                            resident: string | null;
+                            unitLabel: string;
+                            worker: string | null;
+                            extraDays: number;
+                            /** @description Free from what funded the booking (their own uses or its pool), taken first */
+                            ownFreeDays: number;
+                            /** @description Days the society would cover: all from one pool */
+                            needDays: number;
+                            pricePerDay: number;
+                            /** @description What the resident pays for those days if you decline */
+                            amountIfPaid: number;
+                            newEndDate: string;
+                            createdAt: string;
+                            coverDays: number;
+                            coverPool: string | null;
+                            declineNote: string | null;
+                            decidedAt: string | null;
+                            /** @description The society’s shared pools this month */
+                            pools: {
+                                group: {
+                                    /** Format: uuid */
+                                    id: string;
+                                    slug: string;
+                                    name: string;
+                                    /** @enum {string} */
+                                    kind: "resident_allowance" | "common_area" | "addon";
+                                    /** @enum {string} */
+                                    countingUnit: "visit" | "worker_day";
+                                    /**
+                                     * @description per_resident = each resident has their own monthly free uses; society_shared = one monthly pool the whole society shares, booked by the secretary
+                                     * @enum {string}
+                                     */
+                                    pooling: "per_resident" | "society_shared";
+                                };
+                                /** @description Set by homiGo ops; 0 until set */
+                                total: number;
+                                used: number;
+                                remaining: number;
+                                resetsOn: string;
+                            }[];
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/secretary/extension-requests/{id}/decline": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Decline: the resident is told and can still pay for the days */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        note?: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            id: string;
+                            /** @enum {string} */
+                            status: "awaiting_secretary" | "applied" | "declined" | "cancelled" | "pending_payment";
+                            /** Format: uuid */
+                            bookingId: string;
+                            bookingRef: string;
+                            category: string;
+                            resident: string | null;
+                            unitLabel: string;
+                            worker: string | null;
+                            extraDays: number;
+                            /** @description Free from what funded the booking (their own uses or its pool), taken first */
+                            ownFreeDays: number;
+                            /** @description Days the society would cover: all from one pool */
+                            needDays: number;
+                            pricePerDay: number;
+                            /** @description What the resident pays for those days if you decline */
+                            amountIfPaid: number;
+                            newEndDate: string;
+                            createdAt: string;
+                            coverDays: number;
+                            coverPool: string | null;
+                            declineNote: string | null;
+                            decidedAt: string | null;
+                            /** @description The society’s shared pools this month */
+                            pools: {
+                                group: {
+                                    /** Format: uuid */
+                                    id: string;
+                                    slug: string;
+                                    name: string;
+                                    /** @enum {string} */
+                                    kind: "resident_allowance" | "common_area" | "addon";
+                                    /** @enum {string} */
+                                    countingUnit: "visit" | "worker_day";
+                                    /**
+                                     * @description per_resident = each resident has their own monthly free uses; society_shared = one monthly pool the whole society shares, booked by the secretary
+                                     * @enum {string}
+                                     */
+                                    pooling: "per_resident" | "society_shared";
+                                };
+                                /** @description Set by homiGo ops; 0 until set */
+                                total: number;
+                                used: number;
+                                remaining: number;
+                                resetsOn: string;
+                            }[];
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            message: string;
+                            hint?: string;
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/secretary/home": {
         parameters: {
             query?: never;
@@ -9101,6 +10072,8 @@ export interface paths {
                             pendingRequests: number;
                             /** @description Residents asking for a booking from a shared pool */
                             pendingServiceRequests: number;
+                            /** @description Residents asking the society to cover extra days on a job */
+                            pendingExtensionRequests: number;
                             oldestPendingAt: string | null;
                             residentsJoined: number;
                             recent: {
@@ -11136,8 +12109,17 @@ export interface paths {
                                 paidDays: number;
                                 /** @description Paid for the paid days */
                                 amount: number;
-                                /** @enum {string} */
-                                status: "pending_payment" | "applied" | "cancelled";
+                                /**
+                                 * @description awaiting_secretary: the resident asked the secretary to cover the days; declined: the secretary said no
+                                 * @enum {string}
+                                 */
+                                status: "pending_payment" | "awaiting_secretary" | "applied" | "cancelled" | "declined";
+                                /** @description Days the secretary covered from a shared pool */
+                                coverDays: number;
+                                /** @description The shared pool the secretary chose */
+                                coverPool: string | null;
+                                declineNote: string | null;
+                                decidedAt: string | null;
                                 newEndDate: string;
                                 createdAt: string;
                                 appliedAt: string | null;
@@ -11757,8 +12739,17 @@ export interface paths {
                                 paidDays: number;
                                 /** @description Paid for the paid days */
                                 amount: number;
-                                /** @enum {string} */
-                                status: "pending_payment" | "applied" | "cancelled";
+                                /**
+                                 * @description awaiting_secretary: the resident asked the secretary to cover the days; declined: the secretary said no
+                                 * @enum {string}
+                                 */
+                                status: "pending_payment" | "awaiting_secretary" | "applied" | "cancelled" | "declined";
+                                /** @description Days the secretary covered from a shared pool */
+                                coverDays: number;
+                                /** @description The shared pool the secretary chose */
+                                coverPool: string | null;
+                                declineNote: string | null;
+                                decidedAt: string | null;
                                 newEndDate: string;
                                 createdAt: string;
                                 appliedAt: string | null;
@@ -12043,8 +13034,17 @@ export interface paths {
                                 paidDays: number;
                                 /** @description Paid for the paid days */
                                 amount: number;
-                                /** @enum {string} */
-                                status: "pending_payment" | "applied" | "cancelled";
+                                /**
+                                 * @description awaiting_secretary: the resident asked the secretary to cover the days; declined: the secretary said no
+                                 * @enum {string}
+                                 */
+                                status: "pending_payment" | "awaiting_secretary" | "applied" | "cancelled" | "declined";
+                                /** @description Days the secretary covered from a shared pool */
+                                coverDays: number;
+                                /** @description The shared pool the secretary chose */
+                                coverPool: string | null;
+                                declineNote: string | null;
+                                decidedAt: string | null;
                                 newEndDate: string;
                                 createdAt: string;
                                 appliedAt: string | null;
@@ -12339,8 +13339,17 @@ export interface paths {
                                 paidDays: number;
                                 /** @description Paid for the paid days */
                                 amount: number;
-                                /** @enum {string} */
-                                status: "pending_payment" | "applied" | "cancelled";
+                                /**
+                                 * @description awaiting_secretary: the resident asked the secretary to cover the days; declined: the secretary said no
+                                 * @enum {string}
+                                 */
+                                status: "pending_payment" | "awaiting_secretary" | "applied" | "cancelled" | "declined";
+                                /** @description Days the secretary covered from a shared pool */
+                                coverDays: number;
+                                /** @description The shared pool the secretary chose */
+                                coverPool: string | null;
+                                declineNote: string | null;
+                                decidedAt: string | null;
                                 newEndDate: string;
                                 createdAt: string;
                                 appliedAt: string | null;
@@ -12635,8 +13644,17 @@ export interface paths {
                                 paidDays: number;
                                 /** @description Paid for the paid days */
                                 amount: number;
-                                /** @enum {string} */
-                                status: "pending_payment" | "applied" | "cancelled";
+                                /**
+                                 * @description awaiting_secretary: the resident asked the secretary to cover the days; declined: the secretary said no
+                                 * @enum {string}
+                                 */
+                                status: "pending_payment" | "awaiting_secretary" | "applied" | "cancelled" | "declined";
+                                /** @description Days the secretary covered from a shared pool */
+                                coverDays: number;
+                                /** @description The shared pool the secretary chose */
+                                coverPool: string | null;
+                                declineNote: string | null;
+                                decidedAt: string | null;
                                 newEndDate: string;
                                 createdAt: string;
                                 appliedAt: string | null;
@@ -21330,8 +22348,17 @@ export interface paths {
                                 paidDays: number;
                                 /** @description Paid for the paid days */
                                 amount: number;
-                                /** @enum {string} */
-                                status: "pending_payment" | "applied" | "cancelled";
+                                /**
+                                 * @description awaiting_secretary: the resident asked the secretary to cover the days; declined: the secretary said no
+                                 * @enum {string}
+                                 */
+                                status: "pending_payment" | "awaiting_secretary" | "applied" | "cancelled" | "declined";
+                                /** @description Days the secretary covered from a shared pool */
+                                coverDays: number;
+                                /** @description The shared pool the secretary chose */
+                                coverPool: string | null;
+                                declineNote: string | null;
+                                decidedAt: string | null;
                                 newEndDate: string;
                                 createdAt: string;
                                 appliedAt: string | null;
