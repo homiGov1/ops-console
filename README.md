@@ -30,6 +30,19 @@ More admins: Settings → Admin users (super admins only).
 - `src/app/api/v1/[...path]/route.ts` forwards `/api/v1/*` to the API with the admin's token and refreshes it.
 - `src/lib/api/client.ts` is the typed client (`openapi-fetch`); regenerate types after API changes with `npm run gen:api`.
 
+## Deploy (Vercel)
+
+| Branch | Talks to |
+|---|---|
+| `develop` | the development API on Railway |
+| `staging` | the staging API on Railway |
+| `main` | not built yet: there is no production API |
+
+Each branch gets its own URL. `HOMIGO_API_URL` is set per branch in the Vercel project. This repository is
+public, so never commit keys, real customer data or internal URLs.
+
+Work flows feature branch → `develop` → `staging` → pull request to `main`.
+
 ## Roles
 
 | Role | Can |
