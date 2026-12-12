@@ -1,9 +1,7 @@
 import type { NextConfig } from "next";
 
+// Every console page is per-admin and dynamic (session cookie), so no prerendering/cache components.
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
   turbopack: {
     rules: {
       "*.css": {
